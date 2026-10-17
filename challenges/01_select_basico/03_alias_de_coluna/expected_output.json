@@ -1,0 +1,82 @@
+[
+  {
+    "produto": "Fone Bluetooth",
+    "preco_unitario": 150.0
+  },
+  {
+    "produto": "Smartphone X10",
+    "preco_unitario": 2200.0
+  },
+  {
+    "produto": "Notebook Pro",
+    "preco_unitario": 4800.0
+  },
+  {
+    "produto": "Carregador USB-C",
+    "preco_unitario": 60.0
+  },
+  {
+    "produto": "Livro SQL Essencial",
+    "preco_unitario": 89.9
+  },
+  {
+    "produto": "Livro Clean Code",
+    "preco_unitario": 120.0
+  },
+  {
+    "produto": "Livro Python Fluente",
+    "preco_unitario": 110.0
+  },
+  {
+    "produto": "Gibi Aventuras",
+    "preco_unitario": 15.0
+  },
+  {
+    "produto": "Panela Antiaderente",
+    "preco_unitario": 95.0
+  },
+  {
+    "produto": "Jogo de Toalhas",
+    "preco_unitario": 70.0
+  },
+  {
+    "produto": "Aspirador Robô",
+    "preco_unitario": 1200.0
+  },
+  {
+    "produto": "Luminária LED",
+    "preco_unitario": 80.0
+  },
+  {
+    "produto": "Bola de Futebol",
+    "preco_unitario": 55.0
+  },
+  {
+    "produto": "Tênis de Corrida",
+    "preco_unitario": 320.0
+  },
+  {
+    "produto": "Bicicleta Aro 29",
+    "preco_unitario": 2100.0
+  },
+  {
+    "produto": "Carrinho Controle Remoto",
+    "preco_unitario": 180.0
+  },
+  {
+    "produto": "Quebra-cabeça 1000 peças",
+    "preco_unitario": 45.0
+  },
+  {
+    "produto": "Camiseta Básica",
+    "preco_unitario": 39.9
+  },
+  {
+    "produto": "Jaqueta Jeans",
+    "preco_unitario": 199.9
+  },
+  {
+    "produto": "Boné Esportivo",
+    "preco_unitario": 49.9
+  }
+]
