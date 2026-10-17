@@ -1,0 +1,82 @@
+[
+  {
+    "produto": "Fone Bluetooth",
+    "valor_em_estoque": 6000.0
+  },
+  {
+    "produto": "Smartphone X10",
+    "valor_em_estoque": 33000.0
+  },
+  {
+    "produto": "Notebook Pro",
+    "valor_em_estoque": 38400.0
+  },
+  {
+    "produto": "Carregador USB-C",
+    "valor_em_estoque": 6000.0
+  },
+  {
+    "produto": "Livro SQL Essencial",
+    "valor_em_estoque": 2697.0
+  },
+  {
+    "produto": "Livro Clean Code",
+    "valor_em_estoque": 3000.0
+  },
+  {
+    "produto": "Livro Python Fluente",
+    "valor_em_estoque": 2200.0
+  },
+  {
+    "produto": "Gibi Aventuras",
+    "valor_em_estoque": 900.0
+  },
+  {
+    "produto": "Panela Antiaderente",
+    "valor_em_estoque": 3325.0
+  },
+  {
+    "produto": "Jogo de Toalhas",
+    "valor_em_estoque": 3150.0
+  },
+  {
+    "produto": "Aspirador Robô",
+    "valor_em_estoque": 12000.0
+  },
+  {
+    "produto": "Luminária LED",
+    "valor_em_estoque": 4000.0
+  },
+  {
+    "produto": "Bola de Futebol",
+    "valor_em_estoque": 3850.0
+  },
+  {
+    "produto": "Tênis de Corrida",
+    "valor_em_estoque": 12800.0
+  },
+  {
+    "produto": "Bicicleta Aro 29",
+    "valor_em_estoque": 25200.0
+  },
+  {
+    "produto": "Carrinho Controle Remoto",
+    "valor_em_estoque": 4500.0
+  },
+  {
+    "produto": "Quebra-cabeça 1000 peças",
+    "valor_em_estoque": 2700.0
+  },
+  {
+    "produto": "Camiseta Básica",
+    "valor_em_estoque": 3990.0
+  },
+  {
+    "produto": "Jaqueta Jeans",
+    "valor_em_estoque": 5997.0
+  },
+  {
+    "produto": "Boné Esportivo",
+    "valor_em_estoque": 3992.0
+  }
+]
