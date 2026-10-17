@@ -27,6 +27,13 @@ pytest challenges/01_select_basico/01_select_tudo -v
 4. Quando passar, siga o fluxo descrito em `docs/workflow-git.md` para subir
    sua solução via Pull Request.
 
+## O banco de dados
+
+Os desafios usam um banco de dados fictício de uma loja. As tabelas e colunas estão
+definidas em `data/loja/schema.sql`, e os dados de exemplo em `data/loja/seed.sql`.
+Consulte esses arquivos para saber os nomes exatos das tabelas e colunas antes de
+escrever sua query.
+
 ## Ver seu progresso
 
 ```bash

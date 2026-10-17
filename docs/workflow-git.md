@@ -38,6 +38,12 @@ Para cada desafio que você for resolver:
 
 7. Abra um Pull Request no GitHub da sua branch para a `master`. O GitHub
    Actions vai rodar os testes automaticamente e mostrar ✅ ou ❌ no PR.
+   Atenção: essa verificação roda a suíte **inteira**, com todos os desafios do
+   repositório — então é normal ver ❌ enquanto os outros desafios ainda não
+   foram resolvidos, mesmo que a sua resposta esteja correta. Em vez de olhar a
+   cor da verificação, abra o log do Actions e procure a linha do teste do seu
+   desafio (por exemplo
+   `challenges/01_select_basico/01_select_tudo/test_answer.py`).
 
 8. Aguarde a revisão. Se pedirem ajustes, edite o `answer.sql` de novo, comite
    e suba (`git push`) na mesma branch — o PR atualiza automaticamente.
