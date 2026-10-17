@@ -49,12 +49,13 @@ def _value_sort_key(value) -> tuple[str, object]:
 
     Números inteiros e de ponto flutuante caem no mesmo grupo (``"num"``) para
     que ``10`` e ``10.0`` ordenem na mesma posição; o prefixo de tipo evita
-    comparar ``str`` com ``float``.
+    comparar ``str`` com ``float``. ``bool`` entra no mesmo grupo numérico de
+    propósito: a comparação final usa ``==``, e em Python ``True == 1`` e
+    ``False == 0`` — se a ordenação separasse os dois, linhas equivalentes não
+    se emparelhariam e a comparação falharia sem motivo.
     """
     if value is None:
         return ("null", "")
-    if isinstance(value, bool):
-        return ("bool", str(value))
     if isinstance(value, (int, float)):
         return ("num", float(value))
     if isinstance(value, (bytes, bytearray)):

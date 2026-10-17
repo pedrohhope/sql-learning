@@ -76,6 +76,23 @@ def test_assert_same_result_treats_int_and_float_as_equal():
     )
 
 
+def test_assert_same_result_treats_bool_and_int_as_equal():
+    # Em Python, True == 1 e False == 0, e a comparação final de linhas usa ==.
+    # A ordenação interna precisa concordar com isso, senão linhas equivalentes
+    # não se emparelham e a comparação falha sem motivo.
+    assert_same_result([{"ativo": True}], [{"ativo": 1}], ordered=False)
+
+    assert_same_result(
+        [{"ativo": True}, {"ativo": 0}],
+        [{"ativo": 1}, {"ativo": False}],
+        ordered=False,
+    )
+
+    # Mas True e 0 continuam diferentes.
+    with pytest.raises(AssertionError):
+        assert_same_result([{"ativo": True}], [{"ativo": 0}], ordered=False)
+
+
 def test_assert_same_result_handles_null_values():
     actual = [{"apelido": None}]
     expected = [{"apelido": None}]
