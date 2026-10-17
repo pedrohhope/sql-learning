@@ -1,0 +1,11 @@
+[
+  {
+    "status": "pago"
+  },
+  {
+    "status": "pendente"
+  },
+  {
+    "status": "cancelado"
+  }
+]
