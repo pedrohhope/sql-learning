@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Eletrônicos"
+  },
+  {
+    "id": 2,
+    "name": "Livros"
+  },
+  {
+    "id": 3,
+    "name": "Casa"
+  },
+  {
+    "id": 4,
+    "name": "Esportes"
+  },
+  {
+    "id": 5,
+    "name": "Brinquedos"
+  },
+  {
+    "id": 6,
+    "name": "Roupas"
+  }
+]
