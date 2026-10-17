@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Fone Bluetooth",
+    "price": 150.0
+  },
+  {
+    "name": "Smartphone X10",
+    "price": 2200.0
+  },
+  {
+    "name": "Notebook Pro",
+    "price": 4800.0
+  },
+  {
+    "name": "Carregador USB-C",
+    "price": 60.0
+  },
+  {
+    "name": "Livro SQL Essencial",
+    "price": 89.9
+  },
+  {
+    "name": "Livro Clean Code",
+    "price": 120.0
+  },
+  {
+    "name": "Livro Python Fluente",
+    "price": 110.0
+  },
+  {
+    "name": "Gibi Aventuras",
+    "price": 15.0
+  },
+  {
+    "name": "Panela Antiaderente",
+    "price": 95.0
+  },
+  {
+    "name": "Jogo de Toalhas",
+    "price": 70.0
+  },
+  {
+    "name": "Aspirador Robô",
+    "price": 1200.0
+  },
+  {
+    "name": "Luminária LED",
+    "price": 80.0
+  },
+  {
+    "name": "Bola de Futebol",
+    "price": 55.0
+  },
+  {
+    "name": "Tênis de Corrida",
+    "price": 320.0
+  },
+  {
+    "name": "Bicicleta Aro 29",
+    "price": 2100.0
+  },
+  {
+    "name": "Carrinho Controle Remoto",
+    "price": 180.0
+  },
+  {
+    "name": "Quebra-cabeça 1000 peças",
+    "price": 45.0
+  },
+  {
+    "name": "Camiseta Básica",
+    "price": 39.9
+  },
+  {
+    "name": "Jaqueta Jeans",
+    "price": 199.9
+  },
+  {
+    "name": "Boné Esportivo",
+    "price": 49.9
+  }
+]
