@@ -1218,7 +1218,7 @@ python scripts/generate_expected.py solutions/05_distinct_simples.sql \
     --out challenges/01_select_basico/05_distinct_simples/expected_output.json
 ```
 
-Expected: `Gerado ... com 9 linha(s).` (São Paulo, Rio de Janeiro, Belo Horizonte, Curitiba, Porto Alegre, Salvador, Recife, Fortaleza — São Paulo aparece 1x mesmo repetindo entre clientes, então 8 cidades distintas; conte ao rodar e confirme o número exibido pelo script).
+Expected: `Gerado ... com 8 linha(s).` (cidades distintas nos 15 clientes do seed: São Paulo, Rio de Janeiro, Belo Horizonte, Curitiba, Porto Alegre, Salvador, Recife, Fortaleza).
 
 - [ ] **Step 5: `answer.sql`**
 
