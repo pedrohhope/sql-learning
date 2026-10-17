@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Fone Bluetooth",
+    "category_id": 1,
+    "price": 150.0,
+    "stock": 40
+  },
+  {
+    "id": 2,
+    "name": "Smartphone X10",
+    "category_id": 1,
+    "price": 2200.0,
+    "stock": 15
+  },
+  {
+    "id": 3,
+    "name": "Notebook Pro",
+    "category_id": 1,
+    "price": 4800.0,
+    "stock": 8
+  },
+  {
+    "id": 4,
+    "name": "Carregador USB-C",
+    "category_id": 1,
+    "price": 60.0,
+    "stock": 100
+  },
+  {
+    "id": 5,
+    "name": "Livro SQL Essencial",
+    "category_id": 2,
+    "price": 89.9,
+    "stock": 30
+  }
+]
