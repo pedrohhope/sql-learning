@@ -5,7 +5,7 @@ Para cada desafio que você for resolver:
 1. Atualize sua branch principal:
 
    ```bash
-   git checkout master
+   git checkout main
    git pull
    ```
 
@@ -36,7 +36,7 @@ Para cada desafio que você for resolver:
    git push -u origin desafio-01-select-tudo
    ```
 
-7. Abra um Pull Request no GitHub da sua branch para a `master`. O GitHub
+7. Abra um Pull Request no GitHub da sua branch para a `main`. O GitHub
    Actions vai rodar os testes automaticamente e mostrar ✅ ou ❌ no PR.
    Atenção: essa verificação roda a suíte **inteira**, com todos os desafios do
    repositório — então é normal ver ❌ enquanto os outros desafios ainda não
