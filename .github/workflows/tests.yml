@@ -10,10 +10,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Instalar dependências
         run: pip install -r requirements.txt
-      - name: Rodar testes
+      - name: Descobrir desafios alterados
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch origin "${{ github.base_ref }}" --depth=1
+            BASE_SHA=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+            CHANGED_ALL=$(git diff --name-only "$BASE_SHA" HEAD)
+            CHANGED_ANSWERS=$(echo "$CHANGED_ALL" | grep -E '^challenges/.*/answer\.sql$' || true)
+            CHANGED_OTHER=$(echo "$CHANGED_ALL" | grep -vE '^challenges/.*/answer\.sql$' || true)
+          else
+            CHANGED_ANSWERS=""
+            CHANGED_OTHER="non-empty"
+          fi
+
+          if [ -n "$CHANGED_OTHER" ] || [ -z "$CHANGED_ANSWERS" ]; then
+            echo "Alterações fora de answer.sql (ou nenhum answer.sql alterado): rodando suíte completa."
+            echo "targets=" >> "$GITHUB_OUTPUT"
+          else
+            DIRS=$(echo "$CHANGED_ANSWERS" | xargs -n1 dirname | sort -u | tr '\n' ' ')
+            echo "Desafios alterados: $DIRS"
+            echo "targets=$DIRS" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rodar testes dos desafios alterados
+        if: steps.changed.outputs.targets != ''
+        run: pytest -v ${{ steps.changed.outputs.targets }}
+      - name: Rodar suíte completa
+        if: steps.changed.outputs.targets == ''
         run: pytest -v
