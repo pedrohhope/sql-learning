@@ -1,2 +1,2 @@
 -- escreva sua query aqui
-SELECT name FROM categories
+SELECT id, name FROM categories
