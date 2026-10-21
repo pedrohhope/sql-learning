@@ -5,7 +5,10 @@ INSERT INTO categories (id, name) VALUES
     (4, 'Esportes'),
     (5, 'Brinquedos'),
     (6, 'Roupas'),
-    (7, 'Alimentos');
+    (7, 'Alimentos'),
+    (8, 'Bebidas'),
+    (9, 'Beleza'),
+    (10, 'Saúde');
 
 INSERT INTO products (id, name, category_id, price, stock) VALUES
     (1, 'Fone Bluetooth', 1, 150.00, 40),
