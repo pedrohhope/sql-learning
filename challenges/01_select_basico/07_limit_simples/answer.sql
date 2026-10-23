@@ -1,1 +1,3 @@
--- escreva sua query aqui
+select *
+from products
+where products.id < 6;
