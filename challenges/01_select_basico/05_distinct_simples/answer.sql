@@ -1,1 +1,3 @@
--- escreva sua query aqui
+select distinct
+city
+from customers;
