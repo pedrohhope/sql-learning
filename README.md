@@ -29,7 +29,23 @@ pip install -r requirements.txt
 > `python scripts/progresso.py` são exatamente os mesmos do Linux/Mac — a
 > diferença fica só na ativação da venv acima.
 
-## Como resolver um desafio
+## Resolver pelo navegador (painel)
+
+```bash
+python scripts/painel.py
+```
+
+Abre `http://127.0.0.1:8765` com a lista de todos os desafios (os concluídos
+ficam marcados com ✓), o enunciado, as tabelas do banco e um editor. Escreva a
+query, aperte **Ctrl + Enter** e o painel mostra o seu resultado lado a lado com
+o esperado, marcando as linhas que sobram ou faltam. Quando estiver certa, o
+botão **Salvar no answer.sql** grava a resposta no arquivo do desafio e mostra os
+comandos de git para você fazer o commit e o push — essa parte continua sendo sua.
+
+O painel só usa a biblioteca padrão do Python e só aceita conexões da sua própria
+máquina. Para parar, `Ctrl + C` no terminal.
+
+## Como resolver um desafio (pelo terminal)
 
 1. Veja a lista de pastas em `challenges/`. Cada uma tem um `README.md` com o
    enunciado.

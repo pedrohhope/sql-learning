@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Learning</title>
+<script>
+  try { document.documentElement.dataset.tema = localStorage.getItem("painel:tema") === "claro" ? "claro" : "escuro"; }
+  catch { document.documentElement.dataset.tema = "escuro"; }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root, [data-tema="escuro"] {
+    color-scheme: dark;
+    --bg: #0E1117;
+    --surface: #161A22;
+    --surface-2: #1C212B;
+    --line: #262C38;
+    --line-strong: #353D4C;
+    --ink: #E7EAF0;
+    --ink-2: #AEB6C4;
+    --ink-3: #737D8F;
+    --accent: #7C6CF2;
+    --accent-hover: #8E80F5;
+    --accent-ink: #B4AAFF;
+    --accent-soft: rgba(124, 108, 242, .16);
+    --ok: #2FBF71;
+    --ok-ink: #6FDCA1;
+    --ok-soft: rgba(47, 191, 113, .12);
+    --ok-line: rgba(47, 191, 113, .35);
+    --warn: #E5A13A;
+    --err: #EF5E68;
+    --err-ink: #FF9AA1;
+    --err-soft: rgba(239, 94, 104, .13);
+    --row-ok: rgba(47, 191, 113, .07);
+    --facil: #6FDCA1; --medio: #F2C26B; --dificil: #FF9AA1;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4);
+    --editor-bg: #0B0E13;
+    --editor-gutter: #090B0F;
+    --editor-line: #1F2530;
+  }
+  [data-tema="claro"] {
+    color-scheme: light;
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #F9FAFB;
+    --line: #E3E6EB;
+    --line-strong: #CDD2DA;
+    --ink: #172033;
+    --ink-2: #4A5568;
+    --ink-3: #8A94A6;
+    --accent: #5B4BDB;
+    --accent-hover: #4C3DC9;
+    --accent-ink: #5B4BDB;
+    --accent-soft: #EEECFC;
+    --ok: #12A150;
+    --ok-ink: #0E6E38;
+    --ok-soft: #E6F6EC;
+    --ok-line: #BFE6CD;
+    --warn: #D97706;
+    --err: #DC3545;
+    --err-ink: #9F1D2A;
+    --err-soft: #FDECEE;
+    --row-ok: #F3FBF6;
+    --facil: #17794A; --medio: #A15C07; --dificil: #B4232F;
+    --sombra: 0 1px 2px rgba(23, 32, 51, .08);
+    --editor-bg: #161B26;
+    --editor-gutter: #11151E;
+    --editor-line: #232A38;
+  }
+  :root {
+    --editor-ink: #D6DCE8;
+    --editor-mute: #8B95A9;
+    --ui: "Geist", "Segoe UI", system-ui, sans-serif;
+    --mono: "Geist Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+    --r: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 15px/1.55 var(--ui); color: var(--ink); background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr; -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ---------- topo ---------- */
+  header.topo {
+    display: flex; align-items: center; gap: 20px; padding: 0 20px; height: 56px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+  .logo {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font: 600 12px var(--mono);
+  }
+  .progresso { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-2); }
+  .nivel { font-weight: 600; color: var(--ink); }
+  .barra { width: 200px; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .barra i { display: block; height: 100%; background: var(--accent); width: 0; border-radius: 99px; transition: width .6s ease; }
+  .pts { font-variant-numeric: tabular-nums; }
+  .tema { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+  .tema button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 4px 10px; border-radius: 6px; font-size: 13px; color: var(--ink-3); }
+  .tema button:hover { color: var(--ink); }
+  .tema button[aria-checked="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--sombra); }
+  body, .painel, header.topo { transition: background-color .2s, border-color .2s, color .2s; }
+
+  /* ---------- layout ---------- */
+  .bancada {
+    display: grid; grid-template-columns: 300px minmax(340px, 1fr) minmax(420px, 1.3fr);
+    gap: 12px; padding: 12px; min-height: 0;
+  }
+  .bancada > * { min-width: 0; min-height: 0; }
+  .painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+
+  /* ---------- lista ---------- */
+  aside.lista { overflow: auto; padding: 8px; }
+  .modulo + .modulo { margin-top: 4px; }
+  .modulo > button {
+    width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px;
+    padding: 10px; border: 0; background: none; text-align: left; border-radius: 8px;
+  }
+  .modulo > button:hover { background: var(--surface-2); }
+  .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform .15s; }
+  .modulo[data-fechado="0"] .chev { transform: rotate(90deg); }
+  .modulo-nome { font-weight: 600; font-size: 14px; }
+  .modulo-nome small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; }
+  .modulo-cont { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+  .modulo-cont.completo { color: var(--ok-ink); border-color: var(--ok-line); background: var(--ok-soft); }
+  .modulo ol { list-style: none; margin: 2px 0 6px; padding: 0; }
+  .modulo[data-fechado="1"] ol { display: none; }
+  .modulo li button {
+    width: 100%; display: flex; gap: 10px; align-items: center; text-align: left;
+    padding: 7px 10px 7px 12px; border: 0; background: none; border-radius: 8px; font-size: 14px; color: var(--ink-2);
+  }
+  .modulo li button:hover { background: var(--surface-2); color: var(--ink); }
+  .modulo li button[aria-current="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .num { font-family: var(--mono); font-size: 12px; color: var(--ink-3); min-width: 18px; }
+  .modulo li button[aria-current="true"] .num { color: var(--accent-ink); }
+  .tit { flex: 1; }
+  .sit { flex: none; width: 16px; height: 16px; }
+
+  /* ---------- enunciado ---------- */
+  section.enunciado { overflow: auto; padding: 28px 32px 40px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); }
+  .chip.facil, .chip.medio, .chip.dificil { color: var(--c); border-color: color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 11%, transparent); }
+  .chip.facil { --c: var(--facil); }
+  .chip.medio { --c: var(--medio); }
+  .chip.dificil { --c: var(--dificil); }
+  .chip.feito { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-ink); }
+  .md { max-width: 70ch; }
+  .md h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 16px; }
+  .md h2, .md h3 { font-size: 17px; margin: 24px 0 8px; }
+  .md p { margin: 0 0 12px; color: var(--ink-2); }
+  .md li { color: var(--ink-2); margin-bottom: 4px; }
+  .md strong { color: var(--ink); }
+  .md code { font-family: var(--mono); font-size: .85em; background: var(--surface-2); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; color: var(--ink); }
+  .md pre { background: var(--editor-bg); color: var(--editor-ink); padding: 12px 14px; border-radius: 8px; overflow: auto; }
+  .md pre code { background: none; border: 0; color: inherit; }
+  .md table { border-collapse: separate; border-spacing: 0; margin: 4px 0 16px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: 100%; }
+  .md th, .md td { padding: 7px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .md tr:last-child td { border-bottom: 0; }
+  .md th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--ink-2); }
+  .md td { color: var(--ink-2); }
+
+  details.esquema { max-width: 70ch; margin-top: 28px; border: 1px solid var(--line); border-radius: var(--r); }
+  details.esquema summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.esquema summary::-webkit-details-marker { display: none; }
+  details.esquema[open] summary .chev { transform: rotate(90deg); }
+  .tabelas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 0 16px 16px; }
+  .tabela-esq { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .tabela-esq header { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); font: 500 13px var(--mono); }
+  .tabela-esq header small { font: 12px var(--ui); color: var(--ink-3); }
+  .tabela-esq ul { list-style: none; margin: 0; padding: 6px 10px 8px; font: 12.5px/1.7 var(--mono); }
+  .tabela-esq li { display: flex; justify-content: space-between; gap: 8px; }
+  .tabela-esq li span { color: var(--ink-3); }
+  .tabela-esq li.pk { color: var(--accent-ink); }
+
+  /* ---------- trabalho ---------- */
+  section.trabalho { display: grid; grid-template-rows: minmax(200px, 44%) 1fr; gap: 12px; background: none; border: 0; overflow: visible; }
+  .editor-box { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); background: var(--editor-bg); border-radius: var(--r); overflow: hidden; min-height: 0; }
+  .editor-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--editor-gutter); border-bottom: 1px solid var(--editor-line); }
+  .editor-bar .arquivo { font: 12.5px var(--mono); color: var(--editor-mute); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .editor-bar .espaco { flex: 1; }
+  .atalho { font-size: 12px; color: var(--editor-mute); white-space: nowrap; }
+  .atalho kbd { font: 11px var(--mono); border: 1px solid #2E3647; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: #C5CCDA; background: rgba(255,255,255,.04); }
+  .btn { border: 1px solid var(--line-strong); background: var(--surface); padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover:not(:disabled) { border-color: var(--ink-3); }
+  .btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primario:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.escuro { background: #232A38; border-color: #2E3647; color: #E3E7EF; }
+  .btn.escuro:hover:not(:disabled) { border-color: #4A5468; }
+  .btn.sucesso { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  .code { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 0; overflow: hidden; }
+  .gutter { padding: 14px 10px 14px 14px; font: 13.5px/1.65 var(--mono); color: #4E586C; text-align: right; user-select: none; background: var(--editor-bg); overflow: hidden; white-space: pre; }
+  .code-area { position: relative; min-width: 0; min-height: 0; }
+  .code-area pre, .code-area textarea {
+    position: absolute; inset: 0; margin: 0; padding: 14px 16px 14px 6px; border: 0;
+    font: 13.5px/1.65 var(--mono); white-space: pre; overflow: auto; tab-size: 4;
+  }
+  .code-area pre { color: var(--editor-ink); pointer-events: none; }
+  .code-area textarea { resize: none; background: transparent; color: transparent; caret-color: #fff; outline: none; }
+  .code-area textarea::selection { background: rgba(124, 108, 255, .35); }
+  .code-area textarea::placeholder { color: #4E586C; }
+  .tk-kw { color: #A99BFF; font-weight: 500; }
+  .tk-fn { color: #6FC8F2; }
+  .tk-str { color: #F2C66F; }
+  .tk-num { color: #F59E8B; }
+  .tk-com { color: #5E6A80; font-style: italic; }
+
+  .resultado { overflow: auto; padding: 16px 18px 28px; }
+  .placeholder { color: var(--ink-3); display: grid; place-items: center; height: 100%; text-align: center; font-size: 14px; }
+  .banner { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+  .banner svg { flex: none; margin-top: 2px; }
+  .banner.ok { background: var(--ok-soft); color: var(--ok-ink); }
+  .banner.erro { background: var(--err-soft); color: var(--err-ink); }
+  .banner .corpo { flex: 1; }
+  .banner strong { display: block; color: inherit; }
+  .banner ul { margin: 4px 0 0; padding-left: 18px; }
+  .banner pre { margin: 6px 0 0; white-space: pre-wrap; font: 12.5px var(--mono); }
+  .banner .btn { flex: none; }
+
+  .abas { display: inline-flex; gap: 2px; background: var(--surface-2); border: 1px solid var(--line); padding: 3px; border-radius: 8px; margin-bottom: 10px; }
+  .abas button { border: 0; background: none; padding: 4px 12px; border-radius: 6px; font-size: 13px; color: var(--ink-2); }
+  .abas button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--sombra); }
+
+  .tabela-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 100%; }
+  table.res { border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 100%; }
+  table.res th, table.res td { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: left; }
+  table.res th { position: sticky; top: 0; background: var(--surface-2); font: 600 12px var(--ui); color: var(--ink-2); z-index: 1; }
+  table.res td { font-family: var(--mono); font-size: 12.5px; }
+  table.res tr:last-child td { border-bottom: 0; }
+  table.res td.idx, table.res th.idx { color: var(--ink-3); text-align: right; width: 1%; padding-right: 6px; }
+  table.res td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.res td.nulo { color: var(--ink-3); font-style: italic; }
+  table.res tbody tr:hover td { background: var(--surface-2); }
+  table.res tr.certa td { background: var(--row-ok); }
+  table.res tr.sobra td { background: var(--err-soft); color: var(--err-ink); }
+  table.res tr.falta td { background: var(--err-soft); color: var(--err-ink); text-decoration: line-through; }
+  .ok-enter { animation: entrar .35s ease both; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(-4px); } }
+
+  .git { margin: -4px 0 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .git header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .git header .corpo { flex: 1; overflow-wrap: anywhere; }
+  .git pre { margin: 0; font: 12.5px/1.7 var(--mono); background: var(--editor-bg); color: var(--editor-ink); padding: 12px 14px; overflow: auto; }
+  .git pre .p { color: #5E6A80; user-select: none; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  @media (max-width: 1100px) {
+    body { height: auto; }
+    header.topo { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px 16px; }
+    .progresso { margin-left: 0; flex-wrap: wrap; }
+    .barra { width: 120px; }
+    .bancada { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 8px; }
+    aside.lista { max-height: 45vh; }
+    section.trabalho { grid-template-rows: 320px auto; }
+    section.enunciado { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" style="fill:var(--ok)"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-andamento" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" style="stroke:var(--warn)" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" style="fill:var(--warn)"/></symbol>
+  <symbol id="i-pendente" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" style="stroke:var(--line-strong)" stroke-width="1.6"/></symbol>
+  <symbol id="i-erro" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" style="fill:var(--err)"/><path d="M8 4.5v4.2M8 11.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="marca"><span class="logo" aria-hidden="true">SQL</span>SQL Learning</div>
+  <div class="progresso" aria-live="polite">
+    <span class="nivel" id="nivel">Carregando…</span>
+    <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+    <span class="pts" id="pontos"></span>
+  </div>
+  <div class="tema" role="radiogroup" aria-label="Tema">
+    <button role="radio" data-tema="escuro" title="Tema escuro"><svg width="15" height="15" aria-hidden="true"><use href="#i-lua"/></svg>Escuro</button>
+    <button role="radio" data-tema="claro" title="Tema claro"><svg width="15" height="15" aria-hidden="true"><use href="#i-sol"/></svg>Claro</button>
+  </div>
+</header>
+
+<main class="bancada">
+  <aside class="lista painel" aria-label="Desafios"><nav id="lista"></nav></aside>
+
+  <section class="enunciado painel" aria-label="Enunciado">
+    <article id="ficha"><p class="placeholder">Escolha um desafio na lista.</p></article>
+  </section>
+
+  <section class="trabalho" aria-label="Sua resposta">
+    <div class="editor-box">
+      <div class="editor-bar">
+        <span class="arquivo" id="arquivo">answer.sql</span>
+        <span class="espaco"></span>
+        <span class="atalho"><kbd>Ctrl</kbd> <kbd>Enter</kbd></span>
+        <button class="btn primario" id="rodar" disabled><svg width="12" height="12"><use href="#i-play"/></svg>Rodar</button>
+      </div>
+      <div class="code">
+        <div class="gutter" id="gutter" aria-hidden="true">1</div>
+        <div class="code-area">
+          <pre id="destaque" aria-hidden="true"></pre>
+          <label for="sql" class="sr">Sua query SQL</label>
+          <textarea id="sql" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" disabled
+            placeholder="Escolha um desafio para começar."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="resultado painel" id="resultado" aria-live="polite">
+      <p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const state = { desafios: [], atual: null, certoSql: null, fechados: new Set() };
+try { (JSON.parse(localStorage.getItem("painel:fechados")) || []).forEach((m) => state.fechados.add(m)); } catch {}
+const icone = (id, size = 16) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+/* ---------------- markdown ---------------- */
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+}
+function markdown(src) {
+  const lines = src.replace(/\r/g, "").split("\n");
+  let html = "", i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (l.startsWith("```")) {
+      const buf = []; i++;
+      while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
+      html += `<pre><code>${destacar(buf.join("\n"))}</code></pre>`; i++; continue;
+    }
+    const h = l.match(/^(#{1,3})\s+(.*)/);
+    if (h) { html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
+    if (l.trim().startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(lines[i++]);
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const body = rows.filter((r, k) => !(k === 1 && /^\s*\|?\s*:?-{2,}/.test(r)));
+      html += "<table><thead><tr>" + cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>";
+      body.slice(1).forEach((r) => { html += "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>"; });
+      html += "</tbody></table>"; continue;
+    }
+    if (/^\s*(\d+\.|-)\s+/.test(l)) {
+      const ordered = /^\s*\d+\./.test(l); const items = [];
+      while (i < lines.length && (/^\s*(\d+\.|-)\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length))) {
+        if (/^\s*(\d+\.|-)\s+/.test(lines[i])) items.push(lines[i].replace(/^\s*(\d+\.|-)\s+/, ""));
+        else items[items.length - 1] += " " + lines[i].trim();
+        i++;
+      }
+      const tag = ordered ? "ol" : "ul";
+      html += `<${tag}>` + items.map((t) => `<li>${inline(t)}</li>`).join("") + `</${tag}>`; continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#|\||```|\s*(\d+\.|-)\s)/.test(lines[i])) buf.push(lines[i++]);
+    html += `<p>${inline(buf.join(" "))}</p>`;
+  }
+  return html;
+}
+
+/* ---------------- destaque de sintaxe SQL ---------------- */
+const KW = new Set(("select from where and or not in is null as on join inner left right full outer cross group by order having limit offset " +
+  "distinct case when then else end with recursive union all except intersect insert into values update set delete create table " +
+  "between like exists asc desc over partition rows range preceding following current row unbounded filter cast nulls first last " +
+  "true false primary key references integer text real").split(" "));
+const TOKEN = /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|([A-Za-z_][A-Za-z0-9_]*)/g;
+function destacar(sql) {
+  let out = "", last = 0, m;
+  TOKEN.lastIndex = 0;
+  while ((m = TOKEN.exec(sql))) {
+    out += esc(sql.slice(last, m.index));
+    const [t, com, str, num, fn, word] = m;
+    if (com) out += `<span class="tk-com">${esc(t)}</span>`;
+    else if (str) out += `<span class="tk-str">${esc(t)}</span>`;
+    else if (num) out += `<span class="tk-num">${t}</span>`;
+    else if (fn) out += KW.has(fn.toLowerCase()) ? `<span class="tk-kw">${esc(t)}</span>` : `<span class="tk-fn">${esc(t)}</span>`;
+    else if (word && KW.has(word.toLowerCase())) out += `<span class="tk-kw">${esc(t)}</span>`;
+    else out += esc(t);
+    last = TOKEN.lastIndex;
+  }
+  return out + esc(sql.slice(last));
+}
+
+/* ---------------- API ---------------- */
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.erro || "Erro no painel.");
+  return data;
+}
+
+/* ---------------- lista ---------------- */
+const BANCOS = { loja: "Loja", escola: "Escola", streaming: "Streaming", eventos: "Eventos",
+  logistica: "Logística", varejo: "Varejo", saas: "SaaS" };
+const TEMAS = { select_basico: "SELECT básico", joins_group_by: "Joins e group by", window_functions: "Window functions",
+  ctes_e_sessoes: "CTEs e sessões", qualidade_de_dados: "Qualidade de dados",
+  modelagem_dimensional: "Modelagem dimensional", metricas: "Métricas" };
+function nomeModulo(m) {
+  const resto = m.split("_").slice(1);
+  if (TEMAS[resto.join("_")]) return { titulo: TEMAS[resto.join("_")], banco: "Loja" };
+  const banco = resto[0], tema = resto.slice(1).join("_");
+  return { titulo: TEMAS[tema] || tema.replace(/_/g, " "), banco: BANCOS[banco] || banco };
+}
+const ROTULO = { concluido: "concluído", em_andamento: "resposta salva, mas incorreta", pendente: "pendente" };
+const ICONE_SIT = { concluido: "ok", em_andamento: "andamento", pendente: "pendente" };
+
+function desenharLista() {
+  const porModulo = new Map();
+  state.desafios.forEach((d) => { if (!porModulo.has(d.modulo)) porModulo.set(d.modulo, []); porModulo.get(d.modulo).push(d); });
+  const nav = $("#lista"); nav.innerHTML = "";
+  for (const [mod, itens] of porModulo) {
+    const feitos = itens.filter((d) => d.situacao === "concluido").length;
+    const { titulo, banco } = nomeModulo(mod);
+    const fechado = state.fechados.has(mod);
+    const div = document.createElement("div");
+    div.className = "modulo"; div.dataset.fechado = fechado ? "1" : "0";
+    div.innerHTML = `
+      <button aria-expanded="${!fechado}">
+        <svg class="chev"><use href="#i-chev"/></svg>
+        <span class="modulo-nome">${esc(titulo)}<small>Módulo ${esc(mod.split("_")[0])}, banco ${esc(banco)}</small></span>
+        <span class="modulo-cont ${feitos === itens.length ? "completo" : ""}">${feitos}/${itens.length}</span>
+      </button>
+      <ol>${itens.map((d) => `
+        <li><button data-id="${esc(d.id)}" aria-current="${!!state.atual && state.atual.id === d.id}">
+          <span class="num">${esc(d.numero)}</span><span class="tit">${esc(d.titulo)}</span>
+          <span class="sit" title="${ROTULO[d.situacao]}" aria-label="${ROTULO[d.situacao]}">${icone(ICONE_SIT[d.situacao])}</span>
+        </button></li>`).join("")}</ol>`;
+    div.querySelector(":scope > button").onclick = () => {
+      fechado ? state.fechados.delete(mod) : state.fechados.add(mod);
+      try { localStorage.setItem("painel:fechados", JSON.stringify([...state.fechados])); } catch {}
+      desenharLista();
+    };
+    div.querySelectorAll("li button").forEach((b) => (b.onclick = () => abrir(b.dataset.id)));
+    nav.appendChild(div);
+  }
+}
+
+async function carregarLista() {
+  const data = await api("/api/desafios");
+  state.desafios = data.desafios;
+  $("#nivel").textContent = `${data.nivel.nome}, nível ${data.nivel.numero} de ${data.nivel.de}`;
+  $("#pontos").textContent = `${data.pontos} de ${data.total} pontos`;
+  $("#barra").style.width = `${(100 * data.pontos) / data.total}%`;
+  desenharLista();
+}
+
+/* ---------------- desafio ---------------- */
+const rascunho = (id) => `painel:rascunho:${id}`;
+const DIF = { facil: "Fácil", medio: "Médio", dificil: "Difícil", misto: "Misto" };
+async function abrir(id) {
+  const d = await api(`/api/desafio?id=${encodeURIComponent(id)}`);
+  state.atual = d; state.certoSql = null;
+  history.replaceState(null, "", `#${id}`);
+  desenharLista();
+  const resumo = state.desafios.find((x) => x.id === id);
+  $("#ficha").innerHTML = `
+    <div class="chips">
+      <span class="chip ${d.dificuldade}">${DIF[d.dificuldade] || d.dificuldade}</span>
+      <span class="chip">${d.pontos} pontos</span>
+      <span class="chip">Banco ${esc(d.dominio)}</span>
+      ${d.ordenado ? '<span class="chip">A ordem importa</span>' : ""}
+      ${resumo && resumo.situacao === "concluido" ? '<span class="chip feito">Concluído</span>' : ""}
+    </div>
+    <div class="md">${markdown(d.readme)}</div>
+    <details class="esquema">
+      <summary><svg class="chev" width="16" height="16"><use href="#i-chev"/></svg>Tabelas do banco ${esc(d.dominio)}</summary>
+      <div class="tabelas">${d.tabelas.map((t) => `
+        <div class="tabela-esq"><header>${esc(t.nome)}<small>${t.linhas} linhas</small></header>
+        <ul>${t.colunas.map((c) => `<li class="${c.pk ? "pk" : ""}">${esc(c.nome)}<span>${esc(c.tipo.toLowerCase())}</span></li>`).join("")}</ul></div>`).join("")}
+      </div>
+    </details>`;
+  $("#ficha").parentElement.scrollTop = 0;
+  $("#arquivo").textContent = `${d.slug}/answer.sql`;
+  $("#arquivo").title = `challenges/${d.modulo}/${d.slug}/answer.sql`;
+
+  let texto = d.answer;
+  try { texto = localStorage.getItem(rascunho(id)) ?? d.answer; } catch {}
+  ta.disabled = false; ta.value = texto; ta.placeholder = "-- escreva sua query aqui";
+  atualizarEditor();
+  $("#rodar").disabled = false;
+  $("#resultado").innerHTML = '<p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>';
+  ta.focus();
+}
+
+/* ---------------- resultado ---------------- */
+function celula(v) {
+  if (v === null) return '<td class="nulo">NULL</td>';
+  if (typeof v === "number") return `<td class="n">${esc(v)}</td>`;
+  return `<td>${esc(v)}</td>`;
+}
+function tabela(colunas, linhas, classe) {
+  if (!colunas.length) return '<p class="placeholder">Nenhuma linha.</p>';
+  return `<div class="tabela-wrap"><table class="res"><thead><tr><th class="idx">#</th>${colunas.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${linhas.map((r, i) => `<tr class="${classe ? classe(i) : ""}"><td class="idx">${i + 1}</td>${colunas.map((c) => celula(r[c])).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function mostrarResultado(r) {
+  const box = $("#resultado");
+  if (r.status === "erro" || r.status === "vazio") {
+    box.innerHTML = `<div class="banner erro ok-enter">${icone("erro", 18)}<div class="corpo">
+      <strong>${r.status === "vazio" ? "Nada para rodar" : "Erro de SQL"}</strong><pre>${esc(r.erro)}</pre></div></div>`;
+    return;
+  }
+  const certo = r.status === "certo";
+  const plural = (n) => `${n} linha${n === 1 ? "" : "s"}`;
+  const faltando = new Set(r.faltando);
+  box.innerHTML = `
+    ${certo
+      ? `<div class="banner ok ok-enter">${icone("ok", 18)}<div class="corpo"><strong>Resposta correta</strong>Salve no answer.sql e depois faça o commit.</div>
+           <button class="btn sucesso" id="salvar">Salvar no answer.sql</button></div>`
+      : `<div class="banner erro ok-enter">${icone("erro", 18)}<div class="corpo"><strong>Ainda não bate com o esperado</strong>
+           <ul>${r.dicas.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div></div>`}
+    <div class="abas" role="tablist">
+      <button role="tab" aria-selected="true" data-aba="sua">Seu resultado, ${plural(r.total_linhas)}</button>
+      ${certo ? "" : `<button role="tab" aria-selected="false" data-aba="esp">Esperado, ${plural(r.total_esperado)}</button>`}
+    </div>
+    <div id="aba-sua">${tabela(r.colunas, r.linhas, (i) => (certo ? "certa" : r.marcas[i] === "sobra" ? "sobra" : ""))}</div>
+    <div id="aba-esp" hidden>${tabela(r.colunas_esperadas, r.esperado, (i) => (faltando.has(i) ? "falta" : ""))}</div>`;
+  box.querySelectorAll("[role=tab]").forEach((b) => (b.onclick = () => {
+    box.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
+    $("#aba-sua").hidden = b.dataset.aba !== "sua"; $("#aba-esp").hidden = b.dataset.aba !== "esp";
+  }));
+  if (certo) $("#salvar").onclick = salvar;
+}
+
+async function rodar() {
+  if (!state.atual) return;
+  const sql = ta.value, btn = $("#rodar");
+  btn.disabled = true;
+  try {
+    const r = await api("/api/rodar", { id: state.atual.id, sql });
+    state.certoSql = r.status === "certo" ? sql : null;
+    mostrarResultado(r);
+  } catch (e) {
+    $("#resultado").innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo"><strong>Sem conexão com o painel</strong>
+      <pre>${esc(e.message)}\nConfira se o terminal com o painel ainda está aberto.</pre></div></div>`;
+  } finally { btn.disabled = false; }
+}
+
+async function salvar() {
+  if (!state.certoSql) return;
+  const btn = $("#salvar"); btn.disabled = true;
+  const r = await api("/api/salvar", { id: state.atual.id, sql: state.certoSql });
+  if (!r.salvo) { btn.disabled = false; $("#resultado").insertAdjacentHTML("afterbegin", `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(r.erro)}</div></div>`); return; }
+  try { localStorage.removeItem(rascunho(state.atual.id)); } catch {}
+  btn.textContent = "Salvo";
+  $("#resultado .banner.ok").insertAdjacentHTML("afterend", `
+    <div class="git ok-enter">
+      <header><span class="corpo" title="${esc(r.arquivo)}"><strong>Resposta salva.</strong> Agora é com você no terminal:</span>
+        <button class="btn" id="copiar">Copiar</button></header>
+      <pre>${r.git.map((c) => `<span class="p">$ </span>${esc(c)}`).join("\n")}</pre>
+    </div>`);
+  $("#copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(r.git.join("\n")); $("#copiar").textContent = "Copiado"; }
+    catch { $("#copiar").textContent = "Copie manualmente"; }
+  };
+  $("#resultado").scrollTop = 0;
+  await carregarLista();
+}
+
+/* ---------------- editor ---------------- */
+const ta = $("#sql"), pre = $("#destaque"), gutter = $("#gutter");
+function atualizarEditor() {
+  pre.innerHTML = destacar(ta.value) + "\n";
+  const n = ta.value.split("\n").length;
+  gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+  sincronizarScroll();
+}
+function sincronizarScroll() { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop; }
+ta.addEventListener("scroll", sincronizarScroll);
+ta.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); rodar(); return; }
+  if (e.key === "Tab" && !e.shiftKey) {
+    e.preventDefault();
+    ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end");
+    ta.dispatchEvent(new Event("input"));
+  }
+});
+ta.addEventListener("input", () => {
+  atualizarEditor();
+  if (!state.atual) return;
+  try { localStorage.setItem(rascunho(state.atual.id), ta.value); } catch {}
+  if (state.certoSql !== null && ta.value !== state.certoSql) {
+    state.certoSql = null;
+    const s = $("#salvar"); if (s) { s.disabled = true; s.title = "A query mudou. Rode de novo para salvar."; }
+  }
+});
+$("#rodar").onclick = rodar;
+
+/* ---------------- tema ----------------
+   A preferência fica salva pelo servidor em .painel.json (vale para qualquer
+   navegador/endereço); o localStorage é só um cache para não piscar ao abrir. */
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  document.querySelectorAll(".tema button").forEach((b) => b.setAttribute("aria-checked", b.dataset.tema === tema));
+  try { localStorage.setItem("painel:tema", tema); } catch {}
+}
+document.querySelectorAll(".tema button").forEach((b) => (b.onclick = () => {
+  aplicarTema(b.dataset.tema);
+  api("/api/preferencias", { tema: b.dataset.tema }).catch(() => {});
+}));
+aplicarTema(document.documentElement.dataset.tema || "escuro");
+api("/api/preferencias").then((p) => aplicarTema(p.tema)).catch(() => {});
+
+carregarLista().then(() => {
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const alvo = state.desafios.find((d) => d.id === hash) || state.desafios.find((d) => d.situacao !== "concluido");
+  if (alvo) abrir(alvo.id);
+}).catch((e) => { $("#lista").innerHTML = `<p class="placeholder" style="padding:16px">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

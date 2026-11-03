@@ -26,8 +26,22 @@ data/<domínio>/schema.sql, seed.sql  # bancos SQLite montados em memória
 solutions/<módulo>/<NN>_<nome>.sql   # gabaritos do mentor (git-ignored, NUNCA commitar)
 support/runner.py                    # run_query + assert_same_result
 scripts/                             # run_query.py, generate_expected.py, progresso.py
+scripts/painel.py + painel.html      # painel no navegador (stdlib, só 127.0.0.1)
 tests/                               # testes do próprio projeto
 ```
+
+## Painel no navegador
+
+- `scripts/painel.py` só usa a biblioteca padrão, escuta só em `127.0.0.1` e só
+  grava `answer.sql` quando a query está **certa**. Commit e push ficam com o
+  aluno (é o treino de Git) — o painel apenas mostra os comandos.
+- Cada execução roda numa cópia nova do banco (`backup` de um template em
+  memória), com limite de tempo. A lógica fica na classe `Painel`, testada em
+  `tests/test_painel.py`; o HTML é um arquivo único, sem dependências além das fontes.
+- Preferências do painel (tema: `escuro`, o padrão, ou `claro`) ficam em
+  `.painel.json` na raiz, gravado pelo servidor e fora do git.
+- Desafio novo aparece no painel automaticamente (lê `challenges/*/*/meta.json`
+  e o título da 1ª linha do README: `# Desafio NN — Título`).
 
 ## Padrão de nomes
 
