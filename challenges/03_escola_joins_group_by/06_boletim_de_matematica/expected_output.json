@@ -1,0 +1,218 @@
+[
+  {
+    "turma": "1A",
+    "aluno": "Alice Moreira",
+    "b1": 7.5,
+    "b2": 6.5,
+    "b3": 6.0,
+    "b4": 7.0,
+    "media": 6.75
+  },
+  {
+    "turma": "1A",
+    "aluno": "Bernardo Freitas",
+    "b1": 5.5,
+    "b2": 4.0,
+    "b3": 7.0,
+    "b4": 6.0,
+    "media": 5.63
+  },
+  {
+    "turma": "1A",
+    "aluno": "Cecília Ramos",
+    "b1": 5.0,
+    "b2": 3.0,
+    "b3": 4.0,
+    "b4": 4.5,
+    "media": 4.13
+  },
+  {
+    "turma": "1A",
+    "aluno": "Davi Monteiro",
+    "b1": 8.0,
+    "b2": 8.0,
+    "b3": 7.5,
+    "b4": 8.0,
+    "media": 7.88
+  },
+  {
+    "turma": "1A",
+    "aluno": "Eduarda Pinto",
+    "b1": 6.5,
+    "b2": 7.5,
+    "b3": 6.5,
+    "b4": 8.5,
+    "media": 7.25
+  },
+  {
+    "turma": "1A",
+    "aluno": "Felipe Araújo",
+    "b1": 3.5,
+    "b2": 4.5,
+    "b3": 4.0,
+    "b4": 5.0,
+    "media": 4.25
+  },
+  {
+    "turma": "1B",
+    "aluno": "Gabriela Castro",
+    "b1": 5.5,
+    "b2": 6.0,
+    "b3": 6.5,
+    "b4": null,
+    "media": 6.0
+  },
+  {
+    "turma": "1B",
+    "aluno": "Heitor Mendes",
+    "b1": 6.5,
+    "b2": 5.5,
+    "b3": 8.0,
+    "b4": null,
+    "media": 6.67
+  },
+  {
+    "turma": "1B",
+    "aluno": "Helena Barbosa",
+    "b1": 7.5,
+    "b2": 8.0,
+    "b3": 6.0,
+    "b4": null,
+    "media": 7.17
+  },
+  {
+    "turma": "1B",
+    "aluno": "Igor Fernandes",
+    "b1": 9.0,
+    "b2": 7.0,
+    "b3": 8.5,
+    "b4": null,
+    "media": 8.17
+  },
+  {
+    "turma": "1B",
+    "aluno": "Júlia Correia",
+    "b1": 7.0,
+    "b2": 9.0,
+    "b3": 9.0,
+    "b4": null,
+    "media": 8.33
+  },
+  {
+    "turma": "1B",
+    "aluno": "Kauã Nascimento",
+    "b1": 5.5,
+    "b2": 5.5,
+    "b3": 6.0,
+    "b4": null,
+    "media": 5.67
+  },
+  {
+    "turma": "2A",
+    "aluno": "Laura Vieira",
+    "b1": 8.0,
+    "b2": 7.5,
+    "b3": 10.0,
+    "b4": 8.5,
+    "media": 8.5
+  },
+  {
+    "turma": "2A",
+    "aluno": "Miguel Batista",
+    "b1": 9.0,
+    "b2": 9.5,
+    "b3": 9.0,
+    "b4": 10.0,
+    "media": 9.38
+  },
+  {
+    "turma": "2A",
+    "aluno": "Natália Rezende",
+    "b1": 7.5,
+    "b2": 5.5,
+    "b3": 7.0,
+    "b4": 5.5,
+    "media": 6.38
+  },
+  {
+    "turma": "2A",
+    "aluno": "Otávio Cunha",
+    "b1": 6.5,
+    "b2": 5.0,
+    "b3": 8.0,
+    "b4": 6.0,
+    "media": 6.38
+  },
+  {
+    "turma": "2A",
+    "aluno": "Pietra Santana",
+    "b1": 5.0,
+    "b2": 7.0,
+    "b3": 7.5,
+    "b4": 6.0,
+    "media": 6.38
+  },
+  {
+    "turma": "2A",
+    "aluno": "Rafael Duarte",
+    "b1": 7.5,
+    "b2": 6.5,
+    "b3": 8.0,
+    "b4": 8.0,
+    "media": 7.5
+  },
+  {
+    "turma": "2B",
+    "aluno": "Sofia Carvalho",
+    "b1": 4.5,
+    "b2": 6.0,
+    "b3": 4.5,
+    "b4": null,
+    "media": 5.0
+  },
+  {
+    "turma": "2B",
+    "aluno": "Thiago Brandão",
+    "b1": 5.0,
+    "b2": 4.5,
+    "b3": 5.0,
+    "b4": null,
+    "media": 4.83
+  },
+  {
+    "turma": "2B",
+    "aluno": "Valentina Rocha",
+    "b1": 7.0,
+    "b2": 8.5,
+    "b3": 8.0,
+    "b4": null,
+    "media": 7.83
+  },
+  {
+    "turma": "2B",
+    "aluno": "Wesley Matos",
+    "b1": 4.0,
+    "b2": 3.0,
+    "b3": 3.0,
+    "b4": null,
+    "media": 3.33
+  },
+  {
+    "turma": "2B",
+    "aluno": "Yasmin Farias",
+    "b1": 5.0,
+    "b2": 4.5,
+    "b3": 4.0,
+    "b4": null,
+    "media": 4.5
+  },
+  {
+    "turma": "2B",
+    "aluno": "Zeca Antunes",
+    "b1": 8.5,
+    "b2": 6.5,
+    "b3": 9.0,
+    "b4": null,
+    "media": 8.0
+  }
+]

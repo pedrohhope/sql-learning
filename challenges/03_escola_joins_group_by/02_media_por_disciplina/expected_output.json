@@ -1,0 +1,44 @@
+[
+  {
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "qtd_alunos": 24,
+    "media": 6.52
+  },
+  {
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "qtd_alunos": 23,
+    "media": 6.42
+  },
+  {
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "qtd_alunos": 24,
+    "media": 7.35
+  },
+  {
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "qtd_alunos": 24,
+    "media": 7.57
+  },
+  {
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "qtd_alunos": 24,
+    "media": 7.5
+  },
+  {
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "qtd_alunos": 12,
+    "media": 7.3
+  },
+  {
+    "disciplina": "Química",
+    "professor": "Sérgio Tavares",
+    "qtd_alunos": 12,
+    "media": 7.05
+  }
+]

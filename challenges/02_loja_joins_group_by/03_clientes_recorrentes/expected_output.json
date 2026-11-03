@@ -1,0 +1,23 @@
+[
+  {
+    "cliente": "Bruno Costa",
+    "qtd_pedidos": 3,
+    "qtd_categorias": 2,
+    "total_gasto": 5189.7,
+    "ticket_medio": 1729.9
+  },
+  {
+    "cliente": "Ana Silva",
+    "qtd_pedidos": 3,
+    "qtd_categorias": 1,
+    "total_gasto": 2980.0,
+    "ticket_medio": 993.33
+  },
+  {
+    "cliente": "Carla Souza",
+    "qtd_pedidos": 2,
+    "qtd_categorias": 2,
+    "total_gasto": 2470.0,
+    "ticket_medio": 1235.0
+  }
+]

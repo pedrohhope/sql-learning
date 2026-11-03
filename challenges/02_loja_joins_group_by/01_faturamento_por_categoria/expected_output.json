@@ -1,0 +1,32 @@
+[
+  {
+    "categoria": "Eletrônicos",
+    "qtd_pedidos": 4,
+    "itens_vendidos": 9,
+    "faturamento": 9830.0
+  },
+  {
+    "categoria": "Esportes",
+    "qtd_pedidos": 1,
+    "itens_vendidos": 1,
+    "faturamento": 2100.0
+  },
+  {
+    "categoria": "Livros",
+    "qtd_pedidos": 4,
+    "itens_vendidos": 9,
+    "faturamento": 664.7
+  },
+  {
+    "categoria": "Roupas",
+    "qtd_pedidos": 3,
+    "itens_vendidos": 7,
+    "faturamento": 459.3
+  },
+  {
+    "categoria": "Casa",
+    "qtd_pedidos": 2,
+    "itens_vendidos": 4,
+    "faturamento": 340.0
+  }
+]

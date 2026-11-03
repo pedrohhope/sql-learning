@@ -22,3 +22,10 @@ def loja_db():
     conn = _build_db("loja")
     yield conn
     conn.close()
+
+
+@pytest.fixture
+def escola_db():
+    conn = _build_db("escola")
+    yield conn
+    conn.close()

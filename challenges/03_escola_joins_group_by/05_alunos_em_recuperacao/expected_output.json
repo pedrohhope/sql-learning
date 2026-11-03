@@ -1,0 +1,218 @@
+[
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 5.63
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 5.5
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 4.13
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 4.13
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 5.25
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 5.5
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 5.0
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 4.25
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 3.38
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 4.38
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 4.38
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 5.0
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 4.25
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 5.67
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 4.83
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 5.33
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 5.33
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 5.0
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 5.5
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 4.83
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 5.0
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 5.17
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 5.5
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 4.83
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 3.33
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 3.5
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 4.17
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 4.67
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 5.33
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 5.0
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 4.5
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 4.17
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 5.67
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 5.17
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 4.17
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 4.5
+  }
+]

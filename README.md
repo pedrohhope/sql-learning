@@ -49,12 +49,44 @@ pytest challenges/01_select_basico/01_select_tudo -v
 5. Quando passar, siga o fluxo descrito em `docs/workflow-git.md` para subir
    sua solução via Pull Request.
 
-## O banco de dados
+## Os bancos de dados
 
-Os desafios usam um banco de dados fictício de uma loja. As tabelas e colunas estão
-definidas em `data/loja/schema.sql`, e os dados de exemplo em `data/loja/seed.sql`.
+Cada desafio diz no `meta.json` (campo `domain`) qual banco usa. As tabelas e
+colunas ficam em `data/<domínio>/schema.sql` e os dados em `data/<domínio>/seed.sql`.
 Consulte esses arquivos para saber os nomes exatos das tabelas e colunas antes de
 escrever sua query.
+
+- **`loja`** — e-commerce: `categories`, `products`, `customers`, `orders`, `order_items`.
+- **`escola`** — escola: `classes` (turmas), `teachers` (professores), `courses`
+  (disciplinas), `students` (alunos), `enrollments` (matrículas) e `grades` (notas
+  e faltas por bimestre).
+
+  ```
+  classes ─< students ─< enrollments >─ courses >─ teachers
+                              │
+                              └─< grades (term, score, absences)
+  ```
+
+## Módulos
+
+Cada módulo usa um "lugar" (banco de dados) e um tema, no padrão
+`NN_<banco>_<tema>`.
+
+| Módulo | Banco | Assunto | Desafios |
+|---|---|---|---|
+| `01_select_basico` | loja | SELECT, alias, DISTINCT, LIMIT | 10 (fácil) |
+| `02_loja_joins_group_by` | loja | JOIN de várias tabelas, GROUP BY/HAVING, matriz cidade × status | 3 (médio/difícil) |
+| `03_escola_joins_group_by` | escola | JOINs de até 6 tabelas, HAVING, matrizes (pivô com `CASE WHEN`), `CROSS JOIN` | 13 (médio/difícil) |
+
+"Matriz" quer dizer transformar linhas em colunas: uma linha por
+turma/cidade/aluno e uma coluna por bimestre/status/disciplina, usando agregação
+condicional como `SUM(CASE WHEN ... THEN ... ELSE 0 END)`.
+
+## Para o mentor: gabaritos
+
+Os gabaritos ficam em `solutions/<módulo>/<desafio>.sql` (pasta fora do git).
+Com a pasta presente, `pytest tests/test_solutions.py` confere cada gabarito
+contra o `expected_output.json` do desafio. Sem ela, esses testes são pulados.
 
 ## Ver seu progresso
 

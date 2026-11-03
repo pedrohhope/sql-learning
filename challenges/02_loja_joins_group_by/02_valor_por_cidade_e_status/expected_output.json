@@ -1,0 +1,58 @@
+[
+  {
+    "cidade": "Belo Horizonte",
+    "valor_pago": 4570.0,
+    "valor_pendente": 0.0,
+    "valor_cancelado": 0.0,
+    "valor_total": 4570.0
+  },
+  {
+    "cidade": "Curitiba",
+    "valor_pago": 275.0,
+    "valor_pendente": 0.0,
+    "valor_cancelado": 0.0,
+    "valor_total": 275.0
+  },
+  {
+    "cidade": "Fortaleza",
+    "valor_pago": 70.0,
+    "valor_pendente": 0.0,
+    "valor_cancelado": 0.0,
+    "valor_total": 70.0
+  },
+  {
+    "cidade": "Porto Alegre",
+    "valor_pago": 0.0,
+    "valor_pendente": 180.0,
+    "valor_cancelado": 0.0,
+    "valor_total": 180.0
+  },
+  {
+    "cidade": "Recife",
+    "valor_pago": 0.0,
+    "valor_pendente": 0.0,
+    "valor_cancelado": 45.0,
+    "valor_total": 45.0
+  },
+  {
+    "cidade": "Rio de Janeiro",
+    "valor_pago": 5189.7,
+    "valor_pendente": 110.0,
+    "valor_cancelado": 0.0,
+    "valor_total": 5299.7
+  },
+  {
+    "cidade": "Salvador",
+    "valor_pago": 99.8,
+    "valor_pendente": 0.0,
+    "valor_cancelado": 0.0,
+    "valor_total": 99.8
+  },
+  {
+    "cidade": "São Paulo",
+    "valor_pago": 3189.5,
+    "valor_pendente": 1350.0,
+    "valor_cancelado": 320.0,
+    "valor_total": 4859.5
+  }
+]

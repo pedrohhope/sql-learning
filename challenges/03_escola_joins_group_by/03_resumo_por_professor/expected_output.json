@@ -1,0 +1,37 @@
+[
+  {
+    "professor": "Marta Ribeiro",
+    "departamento": "Exatas",
+    "qtd_disciplinas": 1,
+    "qtd_alunos": 24,
+    "total_matriculas": 24
+  },
+  {
+    "professor": "Paulo Henrique",
+    "departamento": "Linguagens",
+    "qtd_disciplinas": 1,
+    "qtd_alunos": 24,
+    "total_matriculas": 24
+  },
+  {
+    "professor": "Renata Moura",
+    "departamento": "Humanas",
+    "qtd_disciplinas": 2,
+    "qtd_alunos": 24,
+    "total_matriculas": 36
+  },
+  {
+    "professor": "Sérgio Tavares",
+    "departamento": "Exatas",
+    "qtd_disciplinas": 2,
+    "qtd_alunos": 24,
+    "total_matriculas": 35
+  },
+  {
+    "professor": "Tânia Lopes",
+    "departamento": "Linguagens",
+    "qtd_disciplinas": 1,
+    "qtd_alunos": 24,
+    "total_matriculas": 24
+  }
+]

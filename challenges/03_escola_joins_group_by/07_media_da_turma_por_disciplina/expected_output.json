@@ -1,0 +1,42 @@
+[
+  {
+    "turma": "1A",
+    "matematica": 5.98,
+    "fisica": 5.77,
+    "portugues": 6.69,
+    "ingles": 7.19,
+    "historia": 7.13,
+    "geografia": 6.88,
+    "quimica": null
+  },
+  {
+    "turma": "1B",
+    "matematica": 7.0,
+    "fisica": 7.17,
+    "portugues": 7.81,
+    "ingles": 7.97,
+    "historia": 7.72,
+    "geografia": 7.86,
+    "quimica": null
+  },
+  {
+    "turma": "2A",
+    "matematica": 7.42,
+    "fisica": 7.15,
+    "portugues": 8.5,
+    "ingles": 8.35,
+    "historia": 8.17,
+    "geografia": null,
+    "quimica": 7.71
+  },
+  {
+    "turma": "2B",
+    "matematica": 5.58,
+    "fisica": 5.72,
+    "portugues": 6.25,
+    "ingles": 6.61,
+    "historia": 6.89,
+    "geografia": null,
+    "quimica": 6.17
+  }
+]

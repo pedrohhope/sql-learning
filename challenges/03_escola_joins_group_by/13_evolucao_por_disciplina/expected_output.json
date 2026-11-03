@@ -1,0 +1,44 @@
+[
+  {
+    "disciplina": "Geografia",
+    "media_b1": 7.21,
+    "media_b3": 7.67,
+    "evolucao": 0.46
+  },
+  {
+    "disciplina": "Inglês",
+    "media_b1": 7.33,
+    "media_b3": 7.67,
+    "evolucao": 0.33
+  },
+  {
+    "disciplina": "Matemática",
+    "media_b1": 6.44,
+    "media_b3": 6.75,
+    "evolucao": 0.31
+  },
+  {
+    "disciplina": "Física",
+    "media_b1": 6.37,
+    "media_b3": 6.57,
+    "evolucao": 0.2
+  },
+  {
+    "disciplina": "Português",
+    "media_b1": 7.23,
+    "media_b3": 7.42,
+    "evolucao": 0.19
+  },
+  {
+    "disciplina": "História",
+    "media_b1": 7.46,
+    "media_b3": 7.5,
+    "evolucao": 0.04
+  },
+  {
+    "disciplina": "Química",
+    "media_b1": 7.08,
+    "media_b3": 7.04,
+    "evolucao": -0.04
+  }
+]

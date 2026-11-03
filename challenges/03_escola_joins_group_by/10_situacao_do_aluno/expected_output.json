@@ -1,0 +1,1146 @@
+[
+  {
+    "aluno": "Alice Moreira",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 6.75,
+    "total_faltas": 10,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Alice Moreira",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 7.5,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Alice Moreira",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 9.0,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Alice Moreira",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 7.25,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Alice Moreira",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 8.25,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Alice Moreira",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 8.25,
+    "total_faltas": 9,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 5.63,
+    "total_faltas": 8,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 5.5,
+    "total_faltas": 3,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 6.13,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 6.75,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 6.75,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 6.13,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 4.13,
+    "total_faltas": 5,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 4.13,
+    "total_faltas": 7,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 5.25,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 6.75,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 5.5,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 5.0,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 7.88,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 7.25,
+    "total_faltas": 9,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 7.38,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 9.13,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 8.5,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 9.38,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 7.25,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 6.88,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 8.0,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 8.88,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 8.75,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 8.25,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "media": 4.25,
+    "total_faltas": 7,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Física",
+    "media": 3.38,
+    "total_faltas": 9,
+    "situacao": "reprovado"
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Português",
+    "media": 4.38,
+    "total_faltas": 8,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "media": 4.38,
+    "total_faltas": 5,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "História",
+    "media": 5.0,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "media": 4.25,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Gabriela Castro",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 6.0,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Gabriela Castro",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 7.5,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Gabriela Castro",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 8.0,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Gabriela Castro",
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "media": 8.17,
+    "total_faltas": 0,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Gabriela Castro",
+    "turma": "1B",
+    "disciplina": "História",
+    "media": 7.5,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Gabriela Castro",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 8.0,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Heitor Mendes",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 6.67,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Heitor Mendes",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 7.17,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Heitor Mendes",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 7.0,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Heitor Mendes",
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "media": 7.33,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Heitor Mendes",
+    "turma": "1B",
+    "disciplina": "História",
+    "media": 7.67,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Heitor Mendes",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 7.83,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Helena Barbosa",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 7.17,
+    "total_faltas": 24,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Helena Barbosa",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 6.5,
+    "total_faltas": 24,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Helena Barbosa",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 8.0,
+    "total_faltas": 19,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Helena Barbosa",
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "media": 8.17,
+    "total_faltas": 26,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Helena Barbosa",
+    "turma": "1B",
+    "disciplina": "História",
+    "media": 7.17,
+    "total_faltas": 21,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Helena Barbosa",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 8.83,
+    "total_faltas": 18,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Igor Fernandes",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 8.17,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Igor Fernandes",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 8.17,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Igor Fernandes",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 9.0,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Igor Fernandes",
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "media": 9.17,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Igor Fernandes",
+    "turma": "1B",
+    "disciplina": "História",
+    "media": 9.0,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Igor Fernandes",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 8.5,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Júlia Correia",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 8.33,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Júlia Correia",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 8.83,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Júlia Correia",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 9.5,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Júlia Correia",
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "media": 8.67,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Júlia Correia",
+    "turma": "1B",
+    "disciplina": "História",
+    "media": 9.0,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Júlia Correia",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 8.67,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "media": 5.67,
+    "total_faltas": 1,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Física",
+    "media": 4.83,
+    "total_faltas": 5,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Português",
+    "media": 5.33,
+    "total_faltas": 2,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "media": 6.33,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "História",
+    "media": 6.0,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Kauã Nascimento",
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "media": 5.33,
+    "total_faltas": 2,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Laura Vieira",
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "media": 8.5,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Laura Vieira",
+    "turma": "2A",
+    "disciplina": "Física",
+    "media": 8.13,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Laura Vieira",
+    "turma": "2A",
+    "disciplina": "Português",
+    "media": 10.0,
+    "total_faltas": 10,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Laura Vieira",
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "media": 9.63,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Laura Vieira",
+    "turma": "2A",
+    "disciplina": "História",
+    "media": 9.25,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Laura Vieira",
+    "turma": "2A",
+    "disciplina": "Química",
+    "media": 8.75,
+    "total_faltas": 9,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Miguel Batista",
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "media": 9.38,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Miguel Batista",
+    "turma": "2A",
+    "disciplina": "Física",
+    "media": 8.63,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Miguel Batista",
+    "turma": "2A",
+    "disciplina": "Português",
+    "media": 8.63,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Miguel Batista",
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "media": 9.5,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Miguel Batista",
+    "turma": "2A",
+    "disciplina": "História",
+    "media": 8.63,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Miguel Batista",
+    "turma": "2A",
+    "disciplina": "Química",
+    "media": 9.25,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Natália Rezende",
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "media": 6.38,
+    "total_faltas": 9,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Natália Rezende",
+    "turma": "2A",
+    "disciplina": "Física",
+    "media": 6.13,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Natália Rezende",
+    "turma": "2A",
+    "disciplina": "Português",
+    "media": 7.13,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Natália Rezende",
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "media": 7.38,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Natália Rezende",
+    "turma": "2A",
+    "disciplina": "História",
+    "media": 7.75,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Natália Rezende",
+    "turma": "2A",
+    "disciplina": "Química",
+    "media": 6.38,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Otávio Cunha",
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "media": 6.38,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Otávio Cunha",
+    "turma": "2A",
+    "disciplina": "Português",
+    "media": 8.25,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Otávio Cunha",
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "media": 7.25,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Otávio Cunha",
+    "turma": "2A",
+    "disciplina": "História",
+    "media": 7.25,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Otávio Cunha",
+    "turma": "2A",
+    "disciplina": "Química",
+    "media": 6.63,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Pietra Santana",
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "media": 6.38,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Pietra Santana",
+    "turma": "2A",
+    "disciplina": "Física",
+    "media": 6.75,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Pietra Santana",
+    "turma": "2A",
+    "disciplina": "Português",
+    "media": 8.75,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Pietra Santana",
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "media": 7.5,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Pietra Santana",
+    "turma": "2A",
+    "disciplina": "História",
+    "media": 7.5,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Pietra Santana",
+    "turma": "2A",
+    "disciplina": "Química",
+    "media": 8.13,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Rafael Duarte",
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "media": 7.5,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Rafael Duarte",
+    "turma": "2A",
+    "disciplina": "Física",
+    "media": 6.13,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Rafael Duarte",
+    "turma": "2A",
+    "disciplina": "Português",
+    "media": 8.25,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Rafael Duarte",
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "media": 8.88,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Rafael Duarte",
+    "turma": "2A",
+    "disciplina": "História",
+    "media": 8.63,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Rafael Duarte",
+    "turma": "2A",
+    "disciplina": "Química",
+    "media": 7.13,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 5.0,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 6.67,
+    "total_faltas": 8,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 5.5,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 7.0,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 7.17,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Sofia Carvalho",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 6.33,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 4.83,
+    "total_faltas": 22,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 5.0,
+    "total_faltas": 21,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 5.17,
+    "total_faltas": 19,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 5.5,
+    "total_faltas": 21,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 6.67,
+    "total_faltas": 16,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Thiago Brandão",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 4.83,
+    "total_faltas": 19,
+    "situacao": "reprovado por falta"
+  },
+  {
+    "aluno": "Valentina Rocha",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 7.83,
+    "total_faltas": 4,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Valentina Rocha",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 6.83,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Valentina Rocha",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 8.33,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Valentina Rocha",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 9.0,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Valentina Rocha",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 9.17,
+    "total_faltas": 5,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Valentina Rocha",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 7.67,
+    "total_faltas": 1,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 3.33,
+    "total_faltas": 5,
+    "situacao": "reprovado"
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 3.5,
+    "total_faltas": 6,
+    "situacao": "reprovado"
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 4.17,
+    "total_faltas": 7,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 4.67,
+    "total_faltas": 4,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 5.33,
+    "total_faltas": 5,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Wesley Matos",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 5.0,
+    "total_faltas": 6,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 4.5,
+    "total_faltas": 8,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 4.17,
+    "total_faltas": 8,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 5.67,
+    "total_faltas": 2,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 5.17,
+    "total_faltas": 7,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 4.17,
+    "total_faltas": 4,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Yasmin Farias",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 4.5,
+    "total_faltas": 3,
+    "situacao": "recuperacao"
+  },
+  {
+    "aluno": "Zeca Antunes",
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "media": 8.0,
+    "total_faltas": 1,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Zeca Antunes",
+    "turma": "2B",
+    "disciplina": "Física",
+    "media": 8.17,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Zeca Antunes",
+    "turma": "2B",
+    "disciplina": "Português",
+    "media": 8.67,
+    "total_faltas": 7,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Zeca Antunes",
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "media": 8.33,
+    "total_faltas": 2,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Zeca Antunes",
+    "turma": "2B",
+    "disciplina": "História",
+    "media": 8.83,
+    "total_faltas": 6,
+    "situacao": "aprovado"
+  },
+  {
+    "aluno": "Zeca Antunes",
+    "turma": "2B",
+    "disciplina": "Química",
+    "media": 8.67,
+    "total_faltas": 3,
+    "situacao": "aprovado"
+  }
+]

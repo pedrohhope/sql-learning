@@ -1,0 +1,34 @@
+[
+  {
+    "turma": "1A",
+    "aprovado": 23,
+    "recuperacao": 12,
+    "reprovado": 1,
+    "reprovado_por_falta": 0,
+    "total": 36
+  },
+  {
+    "turma": "1B",
+    "aprovado": 26,
+    "recuperacao": 4,
+    "reprovado": 0,
+    "reprovado_por_falta": 6,
+    "total": 36
+  },
+  {
+    "turma": "2A",
+    "aprovado": 35,
+    "recuperacao": 0,
+    "reprovado": 0,
+    "reprovado_por_falta": 0,
+    "total": 35
+  },
+  {
+    "turma": "2B",
+    "aprovado": 16,
+    "recuperacao": 12,
+    "reprovado": 2,
+    "reprovado_por_falta": 6,
+    "total": 36
+  }
+]

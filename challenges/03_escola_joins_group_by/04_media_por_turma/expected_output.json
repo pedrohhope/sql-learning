@@ -1,0 +1,26 @@
+[
+  {
+    "turma": "2A",
+    "turno": "manha",
+    "qtd_alunos": 6,
+    "media_geral": 7.9
+  },
+  {
+    "turma": "1B",
+    "turno": "tarde",
+    "qtd_alunos": 6,
+    "media_geral": 7.59
+  },
+  {
+    "turma": "1A",
+    "turno": "manha",
+    "qtd_alunos": 6,
+    "media_geral": 6.6
+  },
+  {
+    "turma": "2B",
+    "turno": "tarde",
+    "qtd_alunos": 6,
+    "media_geral": 6.2
+  }
+]

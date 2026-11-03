@@ -1,0 +1,162 @@
+[
+  {
+    "turma": "1A",
+    "disciplina": "Filosofia",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "1A",
+    "disciplina": "Física",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1A",
+    "disciplina": "Geografia",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1A",
+    "disciplina": "História",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1A",
+    "disciplina": "Inglês",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1A",
+    "disciplina": "Matemática",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1A",
+    "disciplina": "Português",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1A",
+    "disciplina": "Química",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Filosofia",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Física",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Geografia",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1B",
+    "disciplina": "História",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Inglês",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Matemática",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Português",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "1B",
+    "disciplina": "Química",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Filosofia",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Física",
+    "qtd_matriculas": 5
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Geografia",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "2A",
+    "disciplina": "História",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Inglês",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Matemática",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Português",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2A",
+    "disciplina": "Química",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Filosofia",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Física",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Geografia",
+    "qtd_matriculas": 0
+  },
+  {
+    "turma": "2B",
+    "disciplina": "História",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Inglês",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Matemática",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Português",
+    "qtd_matriculas": 6
+  },
+  {
+    "turma": "2B",
+    "disciplina": "Química",
+    "qtd_matriculas": 6
+  }
+]

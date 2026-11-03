@@ -1,0 +1,22 @@
+[
+  {
+    "turma": "1A",
+    "aluno": "Davi Monteiro",
+    "media_geral": 8.25
+  },
+  {
+    "turma": "1B",
+    "aluno": "Júlia Correia",
+    "media_geral": 8.83
+  },
+  {
+    "turma": "2A",
+    "aluno": "Laura Vieira",
+    "media_geral": 9.04
+  },
+  {
+    "turma": "2B",
+    "aluno": "Zeca Antunes",
+    "media_geral": 8.44
+  }
+]

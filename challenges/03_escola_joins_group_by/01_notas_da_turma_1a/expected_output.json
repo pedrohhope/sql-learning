@@ -1,0 +1,218 @@
+[
+  {
+    "aluno": "Alice Moreira",
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Alice Moreira",
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "nota": 7.0
+  },
+  {
+    "aluno": "Alice Moreira",
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Alice Moreira",
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "nota": 6.5
+  },
+  {
+    "aluno": "Alice Moreira",
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "nota": 7.5
+  },
+  {
+    "aluno": "Alice Moreira",
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "nota": 7.5
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "nota": 6.5
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "nota": 5.0
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "nota": 6.5
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "nota": 7.0
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "nota": 5.5
+  },
+  {
+    "aluno": "Bernardo Freitas",
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "nota": 7.0
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "nota": 4.0
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "nota": 6.0
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "nota": 5.5
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "nota": 7.0
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "nota": 5.0
+  },
+  {
+    "aluno": "Cecília Ramos",
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "nota": 4.5
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "nota": 7.0
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "nota": 10.0
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "nota": 8.5
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Davi Monteiro",
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "nota": 6.5
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "nota": 8.0
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "nota": 9.0
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "nota": 6.5
+  },
+  {
+    "aluno": "Eduarda Pinto",
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "nota": 7.5
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "disciplina": "Física",
+    "professor": "Sérgio Tavares",
+    "nota": 3.5
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "disciplina": "Geografia",
+    "professor": "Renata Moura",
+    "nota": 6.0
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "disciplina": "História",
+    "professor": "Renata Moura",
+    "nota": 6.0
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "disciplina": "Inglês",
+    "professor": "Tânia Lopes",
+    "nota": 5.5
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "disciplina": "Matemática",
+    "professor": "Marta Ribeiro",
+    "nota": 3.5
+  },
+  {
+    "aluno": "Felipe Araújo",
+    "disciplina": "Português",
+    "professor": "Paulo Henrique",
+    "nota": 5.5
+  }
+]
