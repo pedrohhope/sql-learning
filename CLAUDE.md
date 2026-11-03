@@ -40,6 +40,11 @@ tests/                               # testes do próprio projeto
   `tests/test_painel.py`; o HTML é um arquivo único, sem dependências além das fontes.
 - Preferências do painel (tema: `escuro`, o padrão, ou `claro`) ficam em
   `.painel.json` na raiz, gravado pelo servidor e fora do git.
+- "Caminho dos dados": `scripts/caminho.py` quebra a query nas etapas lógicas
+  (heurística por cláusulas de nível superior, sem parser completo) e o painel
+  conta as linhas de cada etapa. Formas não suportadas (UNION, SELECT sem FROM)
+  mostram só o resultado. Todo gabarito novo deve rodar em todas as etapas sem
+  erro — confira ao criar desafios.
 - Desafio novo aparece no painel automaticamente (lê `challenges/*/*/meta.json`
   e o título da 1ª linha do README: `# Desafio NN — Título`).
 

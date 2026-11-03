@@ -84,6 +84,14 @@ def test_salvar_so_aceita_resposta_certa(copia):
     assert painel.list_challenges()["desafios"][0]["situacao"] == "concluido"
 
 
+def test_caminho_dos_dados_conta_linhas_por_etapa(copia):
+    r = Painel(copia).path(CHALLENGE, "SELECT COUNT(*) AS total_produtos FROM products WHERE price > 100")
+
+    assert [(e["tipo"], e["linhas"]) for e in r["etapas"]] == [("from", 20), ("where", 10), ("select", 1)]
+    assert r["etapas"][-1]["final"] is True
+    assert len(r["etapas"][0]["amostra"]) <= 6
+
+
 def test_tema_padrao_e_escuro_e_fica_salvo_em_arquivo(copia):
     painel = Painel(copia)
     assert painel.get_prefs() == {"tema": "escuro"}

@@ -42,6 +42,13 @@ o esperado, marcando as linhas que sobram ou faltam. Quando estiver certa, o
 botão **Salvar no answer.sql** grava a resposta no arquivo do desafio e mostra os
 comandos de git para você fazer o commit e o push — essa parte continua sendo sua.
 
+Depois de rodar, a aba **Caminho dos dados** mostra a query na ordem em que o
+banco executa (CTEs → FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT →
+ORDER BY → LIMIT), com quantas linhas existem depois de cada etapa e o que mudou
+("+30 pela junção", "−12 filtradas", "500 linhas viraram 7 grupos"). Clique numa
+etapa para ver as linhas daquele ponto. Ótimo para entender por que um JOIN
+multiplica linhas ou por que o filtro deveria estar no `HAVING`.
+
 O painel só usa a biblioteca padrão do Python e só aceita conexões da sua própria
 máquina. Para parar, `Ctrl + C` no terminal.
 

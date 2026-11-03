@@ -14,8 +14,10 @@ Só usa a biblioteca padrão do Python e só aceita conexões da própria máqui
 
 import argparse
 import json
+import os
 import pathlib
 import re
+import socket
 import sqlite3
 import sys
 import threading
@@ -27,12 +29,14 @@ from urllib.parse import parse_qs, urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scripts.caminho import etapas  # noqa: E402
 from scripts.progresso import LEVELS, level_for_points  # noqa: E402
 from support.runner import _normalize_row, _row_sort_key, assert_same_result, run_query  # noqa: E402
 
 HTML_FILE = pathlib.Path(__file__).with_name("painel.html")
 QUERY_TIMEOUT_S = 5.0
 MAX_ROWS_SHOWN = 500
+AMOSTRA = 6  # linhas de exemplo por etapa no "caminho dos dados"
 PLACEHOLDER = "-- escreva sua query aqui\n"
 PREFS_FILE = ".painel.json"  # preferências locais do painel (fora do git)
 TEMAS = ("escuro", "claro")
@@ -244,6 +248,35 @@ class Painel:
             "dicas": dicas,
         }
 
+    def path(self, challenge_id: str, sql: str) -> dict:
+        """Caminho dos dados: quantas linhas existem depois de cada etapa da query."""
+        d = self._resolve(challenge_id)
+        info = self._info(d)
+        if not _strip_sql_comments(sql):
+            return {"etapas": [], "erro": "Escreva uma query antes."}
+        conn = self._fresh_db(info["dominio"])
+        out = []
+        try:
+            for e in etapas(sql):
+                item = {k: e.get(k) for k in ("tipo", "titulo", "trecho")}
+                item["final"] = bool(e.get("final"))
+                try:
+                    cur = conn.execute(e["sql"])
+                    rows = cur.fetchall()
+                    item["colunas"] = [c[0] for c in cur.description or []]
+                    item["linhas"] = len(rows)
+                    item["amostra"] = [list(r) for r in rows[:AMOSTRA]]
+                except sqlite3.Error as ex:
+                    if "interrupted" in str(ex):
+                        return {"etapas": out, "erro": "A query passou do tempo limite."}
+                    if item["final"]:
+                        return {"etapas": out, "erro": str(ex)}
+                    continue  # etapa que não dá para isolar (ex.: alias usado no WHERE)
+                out.append(item)
+        finally:
+            conn.close()
+        return {"etapas": out}
+
     def save(self, challenge_id: str, sql: str) -> dict:
         d = self._resolve(challenge_id)
         info = self._info(d)
@@ -313,6 +346,8 @@ def make_handler(painel: Painel):
                 cid, sql = str(data.get("id", "")), str(data.get("sql", ""))
                 if self.path == "/api/rodar":
                     return self._json(200, painel.run(cid, sql))
+                if self.path == "/api/caminho":
+                    return self._json(200, painel.path(cid, sql))
                 if self.path == "/api/salvar":
                     return self._json(200, painel.save(cid, sql))
                 return self._json(404, {"erro": "Rota não encontrada."})
@@ -326,13 +361,36 @@ def make_handler(painel: Painel):
     return Handler
 
 
+class _Servidor(ThreadingHTTPServer):
+    """Não deixa dois painéis dividirem a mesma porta.
+
+    No Windows, `allow_reuse_address` (ligado por padrão no http.server) permite
+    que um segundo processo escute na mesma porta sem erro — e as requisições
+    podem cair no painel antigo, com código desatualizado.
+    """
+
+    allow_reuse_address = os.name != "nt"
+    daemon_threads = True
+
+    def server_bind(self):
+        if os.name == "nt" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Painel no navegador para resolver os desafios.")
     parser.add_argument("--porta", type=int, default=8765)
     parser.add_argument("--sem-navegador", action="store_true", help="não abre o navegador sozinho")
     args = parser.parse_args()
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.porta), make_handler(Painel()))
+    try:
+        server = _Servidor(("127.0.0.1", args.porta), make_handler(Painel()))
+    except OSError:
+        print(f"A porta {args.porta} já está em uso — provavelmente um painel antigo ainda está aberto.\n"
+              "Feche o outro terminal (Ctrl + C nele) e rode de novo, ou use outra porta:\n"
+              f"  python scripts/painel.py --porta {args.porta + 1}")
+        sys.exit(1)
     url = f"http://127.0.0.1:{args.porta}"
     print(f"Painel rodando em {url}  (Ctrl+C para parar)")
     if not args.sem_navegador:

@@ -252,6 +252,47 @@
   .git pre { margin: 0; font: 12.5px/1.7 var(--mono); background: var(--editor-bg); color: var(--editor-ink); padding: 12px 14px; overflow: auto; }
   .git pre .p { color: #5E6A80; user-select: none; }
 
+
+  /* ---------- caminho dos dados ---------- */
+  .fluxo { max-width: 720px; }
+  .fluxo-intro { color: var(--ink-2); font-size: 14px; margin: 0 0 14px; }
+  .fluxo-secao { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 14px 0 8px; }
+  .etapa {
+    width: 100%; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center;
+    text-align: left; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); position: relative;
+  }
+  .etapa:hover { border-color: var(--line-strong); }
+  .etapa[aria-expanded="true"] { border-color: var(--accent); }
+  .etapa.final { border-color: var(--ok-line); background: var(--ok-soft); }
+  .etapa-icone {
+    width: 44px; height: 44px; border-radius: 9px; display: grid; place-items: center;
+    font: 600 10.5px var(--mono); letter-spacing: .02em; color: var(--accent-ink); background: var(--accent-soft);
+  }
+  .etapa.final .etapa-icone { color: var(--ok-ink); background: color-mix(in srgb, var(--ok) 18%, transparent); }
+  .etapa-corpo { min-width: 0; }
+  .etapa-corpo strong { display: block; font-size: 14px; }
+  .etapa-corpo code { display: block; font: 12px var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .etapa-corpo small { display: block; color: var(--ink-3); font-size: 12.5px; margin-top: 2px; }
+  .etapa-num { text-align: right; white-space: nowrap; }
+  .etapa-num b { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .etapa-num span { font-size: 12px; color: var(--ink-3); }
+  .delta { display: block; font-size: 12px; font-weight: 600; margin-top: 2px; }
+  .delta.menos { color: var(--err-ink); }
+  .delta.mais { color: var(--accent-ink); }
+  .delta.neutro { color: var(--ink-3); font-weight: 500; }
+  .etapa-amostra { margin: 6px 0 0 56px; }
+  .etapa-amostra p { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+
+  .cano { position: relative; height: 46px; margin-left: 31px; width: var(--larg, 6px); transform: translateX(-50%); }
+  .cano::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .cano.quebra::before { background: none; border-left: 2px dashed var(--line-strong); left: 50%; width: 0; }
+  .cano i {
+    position: absolute; left: 50%; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+    background: var(--accent); opacity: 0; animation: descer 1.6s linear infinite; animation-delay: var(--d);
+  }
+  @keyframes descer { 0% { transform: translateY(-2px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(44px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cano i { opacity: 1; animation: none; top: calc(var(--k) * 6px); } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   @media (max-width: 1100px) {
     body { height: auto; }
@@ -401,6 +442,8 @@ function destacar(sql) {
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   const data = await r.json();
+  if (r.status === 404 && data.erro === "Rota não encontrada.")
+    throw new Error("O servidor do painel está desatualizado. Feche o terminal onde ele está rodando (Ctrl + C) e rode de novo: python scripts/painel.py");
   if (!r.ok) throw new Error(data.erro || "Erro no painel.");
   return data;
 }
@@ -529,12 +572,15 @@ function mostrarResultado(r) {
     <div class="abas" role="tablist">
       <button role="tab" aria-selected="true" data-aba="sua">Seu resultado, ${plural(r.total_linhas)}</button>
       ${certo ? "" : `<button role="tab" aria-selected="false" data-aba="esp">Esperado, ${plural(r.total_esperado)}</button>`}
+      <button role="tab" aria-selected="false" data-aba="caminho">Caminho dos dados</button>
     </div>
     <div id="aba-sua">${tabela(r.colunas, r.linhas, (i) => (certo ? "certa" : r.marcas[i] === "sobra" ? "sobra" : ""))}</div>
-    <div id="aba-esp" hidden>${tabela(r.colunas_esperadas, r.esperado, (i) => (faltando.has(i) ? "falta" : ""))}</div>`;
+    <div id="aba-esp" hidden>${tabela(r.colunas_esperadas, r.esperado, (i) => (faltando.has(i) ? "falta" : ""))}</div>
+    <div id="aba-caminho" hidden></div>`;
   box.querySelectorAll("[role=tab]").forEach((b) => (b.onclick = () => {
     box.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
-    $("#aba-sua").hidden = b.dataset.aba !== "sua"; $("#aba-esp").hidden = b.dataset.aba !== "esp";
+    ["sua", "esp", "caminho"].forEach((a) => { const el = $(`#aba-${a}`); if (el) el.hidden = b.dataset.aba !== a; });
+    if (b.dataset.aba === "caminho") mostrarCaminho();
   }));
   if (certo) $("#salvar").onclick = salvar;
 }
@@ -546,6 +592,7 @@ async function rodar() {
   try {
     const r = await api("/api/rodar", { id: state.atual.id, sql });
     state.certoSql = r.status === "certo" ? sql : null;
+    state.rodado = sql; state.caminho = null;
     mostrarResultado(r);
   } catch (e) {
     $("#resultado").innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo"><strong>Sem conexão com o painel</strong>
@@ -572,6 +619,97 @@ async function salvar() {
   };
   $("#resultado").scrollTop = 0;
   await carregarLista();
+}
+
+
+/* ---------------- caminho dos dados ---------------- */
+const EXPLICA = {
+  cte: "Resultado intermediário com nome. Fica pronto antes da query principal.",
+  from: "Ponto de partida: todas as linhas da tabela.",
+  join: "Cada linha procura par na outra tabela. Uma linha com 3 pares vira 3 linhas.",
+  where: "Filtra linha a linha. Só passa o que for verdadeiro.",
+  group: "Junta as linhas em grupos e calcula as agregações (uma linha por grupo).",
+  having: "Filtra grupos, depois da agregação.",
+  select: "Escolhe e calcula as colunas de saída.",
+  order: "Ordena. A quantidade de linhas não muda.",
+  limit: "Corta o resultado nas primeiras linhas.",
+  resultado: "O que a sua query devolve.",
+};
+const SIGLA = { cte: "CTE", from: "FROM", join: "JOIN", where: "WHERE", group: "GROUP", having: "HAVING",
+  select: "SELECT", order: "ORDER", limit: "LIMIT", resultado: "FIM" };
+
+function delta(e, ant) {
+  if (!ant || e.tipo === "cte" || (e.tipo === "from" && ant.tipo === "cte")) return "";
+  const d = e.linhas - ant.linhas, abs = Math.abs(d);
+  const linhas = (n) => `${n} linha${n === 1 ? "" : "s"}`;
+  switch (e.tipo) {
+    case "join":
+      return d > 0 ? `<span class="delta mais">+${abs} pela junção</span>`
+        : d < 0 ? `<span class="delta menos">−${linhas(abs)} sem par</span>`
+        : `<span class="delta neutro">cada linha achou 1 par</span>`;
+    case "where": case "having":
+      return d < 0 ? `<span class="delta menos">−${abs} filtrada${abs === 1 ? "" : "s"}</span>` : `<span class="delta neutro">nenhuma filtrada</span>`;
+    case "group":
+      return `<span class="delta ${d < 0 ? "menos" : "neutro"}">${linhas(ant.linhas)} viraram ${e.linhas} grupo${e.linhas === 1 ? "" : "s"}</span>`;
+    case "limit":
+      return d < 0 ? `<span class="delta menos">−${abs} cortada${abs === 1 ? "" : "s"}</span>` : "";
+    case "order":
+      return `<span class="delta neutro">nova ordem</span>`;
+    default:
+      return d ? `<span class="delta ${d < 0 ? "menos" : "mais"}">${d > 0 ? "+" : "−"}${abs}</span>` : "";
+  }
+}
+
+function cano(nAntes, quebra) {
+  if (quebra) return '<div class="cano quebra" aria-hidden="true"></div>';
+  const qtd = Math.max(1, Math.min(5, Math.ceil(Math.log10(nAntes + 1) * 1.8)));
+  const larg = 4 + Math.min(14, Math.log10(nAntes + 1) * 4.5);
+  const bolas = Array.from({ length: nAntes ? qtd : 0 }, (_, k) => `<i style="--d:${(-1.6 * k) / qtd}s;--k:${k}"></i>`).join("");
+  return `<div class="cano" style="--larg:${larg.toFixed(1)}px" aria-hidden="true">${bolas}</div>`;
+}
+
+function amostra(e) {
+  if (!e.colunas.length) return "<p>Sem colunas.</p>";
+  const linhas = e.amostra.map((r) => Object.fromEntries(e.colunas.map((c, i) => [`${i}`, r[i]])));
+  const cols = e.colunas.map((_, i) => `${i}`);
+  const html = tabela(cols, linhas).replace(/<th>(\d+)<\/th>/g, (_, i) => `<th>${esc(e.colunas[+i])}</th>`);
+  return html + (e.linhas > e.amostra.length ? `<p>Mostrando ${e.amostra.length} de ${e.linhas} linhas.</p>` : "");
+}
+
+async function mostrarCaminho() {
+  const box = $("#aba-caminho");
+  if (state.caminho) return;
+  box.innerHTML = '<p class="placeholder">Montando o caminho…</p>';
+  let r;
+  try { r = await api("/api/caminho", { id: state.atual.id, sql: state.rodado }); }
+  catch (e) { box.innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(e.message)}</div></div>`; return; }
+  state.caminho = r;
+  if (!r.etapas.length) { box.innerHTML = `<p class="placeholder">${esc(r.erro || "Nada para mostrar.")}</p>`; return; }
+  const temCte = r.etapas.some((e) => e.tipo === "cte");
+  const unica = r.etapas.length === 1;
+  let html = `<div class="fluxo"><p class="fluxo-intro">${unica
+    ? "Esta query usa uma forma (como UNION ou subqueries no SELECT) que não dá para quebrar em etapas. Este é o resultado final."
+    : "A ordem em que o banco executa a query, com quantas linhas existem depois de cada etapa. Clique numa etapa para ver as linhas."}</p>`;
+  r.etapas.forEach((e, i) => {
+    const ant = r.etapas[i - 1];
+    if (temCte && i === 0) html += '<div class="fluxo-secao">CTEs (WITH)</div>';
+    if (temCte && e.tipo === "from") html += '<div class="fluxo-secao">Query principal</div>';
+    if (ant) html += cano(ant.linhas, e.tipo === "cte" || (e.tipo === "from" && ant.tipo === "cte"));
+    html += `
+      <button class="etapa ${e.final ? "final" : ""}" aria-expanded="false" data-i="${i}">
+        <span class="etapa-icone">${SIGLA[e.tipo] || "SQL"}</span>
+        <span class="etapa-corpo"><strong>${esc(e.final && e.tipo !== "resultado" ? `${e.titulo} (resultado final)` : e.titulo)}</strong>
+          ${e.trecho ? `<code>${destacar(e.trecho)}</code>` : ""}<small>${EXPLICA[e.tipo] || ""}</small></span>
+        <span class="etapa-num"><b>${e.linhas}</b><span>linha${e.linhas === 1 ? "" : "s"}</span>${delta(e, ant)}</span>
+      </button>
+      <div class="etapa-amostra" id="amostra-${i}" hidden></div>`;
+  });
+  box.innerHTML = html + (r.erro ? `<div class="banner erro" style="margin-top:12px">${icone("erro", 18)}<div class="corpo">${esc(r.erro)}</div></div>` : "") + "</div>";
+  box.querySelectorAll(".etapa").forEach((b) => (b.onclick = () => {
+    const alvo = $(`#amostra-${b.dataset.i}`), abrir = alvo.hidden;
+    if (abrir && !alvo.innerHTML) alvo.innerHTML = amostra(r.etapas[+b.dataset.i]);
+    alvo.hidden = !abrir; b.setAttribute("aria-expanded", abrir);
+  }));
 }
 
 /* ---------------- editor ---------------- */
