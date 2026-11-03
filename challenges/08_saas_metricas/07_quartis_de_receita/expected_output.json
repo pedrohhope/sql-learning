@@ -1,0 +1,34 @@
+[
+  {
+    "quartil": 1,
+    "clientes": 10,
+    "receita_min": 3894.0,
+    "receita_max": 9786.0,
+    "receita_total": 66791.0,
+    "pct_da_receita": 57.88
+  },
+  {
+    "quartil": 2,
+    "clientes": 10,
+    "receita_min": 2093.0,
+    "receita_max": 3887.0,
+    "receita_total": 29101.0,
+    "pct_da_receita": 25.22
+  },
+  {
+    "quartil": 3,
+    "clientes": 9,
+    "receita_min": 1196.0,
+    "receita_max": 1998.0,
+    "receita_total": 13746.0,
+    "pct_da_receita": 11.91
+  },
+  {
+    "quartil": 4,
+    "clientes": 9,
+    "receita_min": 396.0,
+    "receita_max": 1196.0,
+    "receita_total": 5754.0,
+    "pct_da_receita": 4.99
+  }
+]

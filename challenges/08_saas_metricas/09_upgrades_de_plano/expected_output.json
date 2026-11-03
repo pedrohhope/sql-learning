@@ -1,0 +1,58 @@
+[
+  {
+    "empresa": "Ômega Dados",
+    "plano_anterior": "basic",
+    "plano_novo": "pro",
+    "mes_upgrade": "2024-07-01",
+    "aumento_mrr": 200.0
+  },
+  {
+    "empresa": "Bravo Sistemas",
+    "plano_anterior": "pro",
+    "plano_novo": "enterprise",
+    "mes_upgrade": "2024-10-01",
+    "aumento_mrr": 700.0
+  },
+  {
+    "empresa": "Jade Tech",
+    "plano_anterior": "basic",
+    "plano_novo": "pro",
+    "mes_upgrade": "2024-10-01",
+    "aumento_mrr": 200.0
+  },
+  {
+    "empresa": "Sigma Sistemas",
+    "plano_anterior": "pro",
+    "plano_novo": "enterprise",
+    "mes_upgrade": "2025-01-01",
+    "aumento_mrr": 700.0
+  },
+  {
+    "empresa": "Ômega Dados",
+    "plano_anterior": "pro",
+    "plano_novo": "enterprise",
+    "mes_upgrade": "2025-01-01",
+    "aumento_mrr": 700.0
+  },
+  {
+    "empresa": "Gama Digital",
+    "plano_anterior": "pro",
+    "plano_novo": "enterprise",
+    "mes_upgrade": "2025-03-01",
+    "aumento_mrr": 700.0
+  },
+  {
+    "empresa": "Hélice Labs",
+    "plano_anterior": "basic",
+    "plano_novo": "pro",
+    "mes_upgrade": "2025-03-01",
+    "aumento_mrr": 200.0
+  },
+  {
+    "empresa": "Ultra Tech",
+    "plano_anterior": "pro",
+    "plano_novo": "enterprise",
+    "mes_upgrade": "2025-06-01",
+    "aumento_mrr": 700.0
+  }
+]

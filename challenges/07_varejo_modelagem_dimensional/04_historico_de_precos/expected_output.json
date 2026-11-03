@@ -1,0 +1,50 @@
+[
+  {
+    "product_id": "P01",
+    "produto": "Cafeteira Elétrica",
+    "versoes": 2,
+    "primeiro_preco": 189.9,
+    "preco_atual": 209.9,
+    "variacao_pct": 10.53
+  },
+  {
+    "product_id": "P03",
+    "produto": "Jogo de Panelas",
+    "versoes": 3,
+    "primeiro_preco": 349.0,
+    "preco_atual": 339.0,
+    "variacao_pct": -2.87
+  },
+  {
+    "product_id": "P06",
+    "produto": "Toalha de Banho",
+    "versoes": 2,
+    "primeiro_preco": 39.9,
+    "preco_atual": 44.9,
+    "variacao_pct": 12.53
+  },
+  {
+    "product_id": "P07",
+    "produto": "Luminária de Mesa",
+    "versoes": 2,
+    "primeiro_preco": 89.9,
+    "preco_atual": 99.9,
+    "variacao_pct": 11.12
+  },
+  {
+    "product_id": "P09",
+    "produto": "Air Fryer",
+    "versoes": 2,
+    "primeiro_preco": 399.0,
+    "preco_atual": 449.0,
+    "variacao_pct": 12.53
+  },
+  {
+    "product_id": "P10",
+    "produto": "Garrafa Térmica",
+    "versoes": 2,
+    "primeiro_preco": 79.9,
+    "preco_atual": 79.9,
+    "variacao_pct": 0.0
+  }
+]

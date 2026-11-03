@@ -1,0 +1,44 @@
+[
+  {
+    "dia_semana": "domingo",
+    "vendas": 358,
+    "itens": 717,
+    "ticket_medio": 374.68
+  },
+  {
+    "dia_semana": "segunda",
+    "vendas": 274,
+    "itens": 561,
+    "ticket_medio": 344.65
+  },
+  {
+    "dia_semana": "terça",
+    "vendas": 269,
+    "itens": 530,
+    "ticket_medio": 359.25
+  },
+  {
+    "dia_semana": "quarta",
+    "vendas": 283,
+    "itens": 572,
+    "ticket_medio": 346.77
+  },
+  {
+    "dia_semana": "quinta",
+    "vendas": 264,
+    "itens": 566,
+    "ticket_medio": 355.79
+  },
+  {
+    "dia_semana": "sexta",
+    "vendas": 259,
+    "itens": 555,
+    "ticket_medio": 350.81
+  },
+  {
+    "dia_semana": "sábado",
+    "vendas": 428,
+    "itens": 860,
+    "ticket_medio": 330.82
+  }
+]

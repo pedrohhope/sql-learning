@@ -1,0 +1,38 @@
+[
+  {
+    "mes": 1,
+    "nome_mes": "janeiro",
+    "receita": 117130.8,
+    "pct_do_semestre": 15.62
+  },
+  {
+    "mes": 2,
+    "nome_mes": "fevereiro",
+    "receita": 122309.9,
+    "pct_do_semestre": 16.31
+  },
+  {
+    "mes": 3,
+    "nome_mes": "março",
+    "receita": 120914.5,
+    "pct_do_semestre": 16.13
+  },
+  {
+    "mes": 4,
+    "nome_mes": "abril",
+    "receita": 114457.1,
+    "pct_do_semestre": 15.27
+  },
+  {
+    "mes": 5,
+    "nome_mes": "maio",
+    "receita": 140374.3,
+    "pct_do_semestre": 18.72
+  },
+  {
+    "mes": 6,
+    "nome_mes": "junho",
+    "receita": 134536.5,
+    "pct_do_semestre": 17.94
+  }
+]

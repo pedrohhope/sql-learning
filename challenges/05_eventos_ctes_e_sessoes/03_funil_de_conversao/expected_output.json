@@ -1,0 +1,32 @@
+[
+  {
+    "ordem": 1,
+    "etapa": "app_open",
+    "usuarios": 30,
+    "pct_do_topo": 100.0
+  },
+  {
+    "ordem": 2,
+    "etapa": "view_product",
+    "usuarios": 30,
+    "pct_do_topo": 100.0
+  },
+  {
+    "ordem": 3,
+    "etapa": "add_to_cart",
+    "usuarios": 29,
+    "pct_do_topo": 96.67
+  },
+  {
+    "ordem": 4,
+    "etapa": "checkout",
+    "usuarios": 19,
+    "pct_do_topo": 63.33
+  },
+  {
+    "ordem": 5,
+    "etapa": "purchase",
+    "usuarios": 12,
+    "pct_do_topo": 40.0
+  }
+]

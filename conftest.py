@@ -29,3 +29,38 @@ def escola_db():
     conn = _build_db("escola")
     yield conn
     conn.close()
+
+
+@pytest.fixture
+def streaming_db():
+    conn = _build_db("streaming")
+    yield conn
+    conn.close()
+
+
+@pytest.fixture
+def eventos_db():
+    conn = _build_db("eventos")
+    yield conn
+    conn.close()
+
+
+@pytest.fixture
+def logistica_db():
+    conn = _build_db("logistica")
+    yield conn
+    conn.close()
+
+
+@pytest.fixture
+def varejo_db():
+    conn = _build_db("varejo")
+    yield conn
+    conn.close()
+
+
+@pytest.fixture
+def saas_db():
+    conn = _build_db("saas")
+    yield conn
+    conn.close()

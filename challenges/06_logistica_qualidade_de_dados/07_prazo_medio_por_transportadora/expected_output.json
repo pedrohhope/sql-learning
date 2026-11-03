@@ -1,0 +1,17 @@
+[
+  {
+    "transportadora": "Correios",
+    "entregas_validas": 8,
+    "prazo_medio_dias": 5.38
+  },
+  {
+    "transportadora": "Jadlog",
+    "entregas_validas": 16,
+    "prazo_medio_dias": 4.81
+  },
+  {
+    "transportadora": "Loggi",
+    "entregas_validas": 18,
+    "prazo_medio_dias": 2.89
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "mes": "2024-01",
+    "cobrancas": 3,
+    "falhas": 0,
+    "valor_falhado": 0.0,
+    "taxa_falha_pct": 0.0
+  },
+  {
+    "mes": "2024-02",
+    "cobrancas": 5,
+    "falhas": 0,
+    "valor_falhado": 0.0,
+    "taxa_falha_pct": 0.0
+  },
+  {
+    "mes": "2024-03",
+    "cobrancas": 7,
+    "falhas": 0,
+    "valor_falhado": 0.0,
+    "taxa_falha_pct": 0.0
+  },
+  {
+    "mes": "2024-04",
+    "cobrancas": 9,
+    "falhas": 0,
+    "valor_falhado": 0.0,
+    "taxa_falha_pct": 0.0
+  },
+  {
+    "mes": "2024-05",
+    "cobrancas": 10,
+    "falhas": 2,
+    "valor_falhado": 398.0,
+    "taxa_falha_pct": 20.0
+  },
+  {
+    "mes": "2024-06",
+    "cobrancas": 14,
+    "falhas": 1,
+    "valor_falhado": 299.0,
+    "taxa_falha_pct": 7.14
+  },
+  {
+    "mes": "2024-07",
+    "cobrancas": 16,
+    "falhas": 1,
+    "valor_falhado": 299.0,
+    "taxa_falha_pct": 6.25
+  },
+  {
+    "mes": "2024-08",
+    "cobrancas": 14,
+    "falhas": 0,
+    "valor_falhado": 0.0,
+    "taxa_falha_pct": 0.0
+  },
+  {
+    "mes": "2024-09",
+    "cobrancas": 18,
+    "falhas": 1,
+    "valor_falhado": 299.0,
+    "taxa_falha_pct": 5.56
+  },
+  {
+    "mes": "2024-10",
+    "cobrancas": 23,
+    "falhas": 2,
+    "valor_falhado": 1298.0,
+    "taxa_falha_pct": 8.7
+  },
+  {
+    "mes": "2024-11",
+    "cobrancas": 22,
+    "falhas": 3,
+    "valor_falhado": 697.0,
+    "taxa_falha_pct": 13.64
+  },
+  {
+    "mes": "2024-12",
+    "cobrancas": 24,
+    "falhas": 1,
+    "valor_falhado": 299.0,
+    "taxa_falha_pct": 4.17
+  },
+  {
+    "mes": "2025-01",
+    "cobrancas": 25,
+    "falhas": 1,
+    "valor_falhado": 299.0,
+    "taxa_falha_pct": 4.0
+  },
+  {
+    "mes": "2025-02",
+    "cobrancas": 26,
+    "falhas": 3,
+    "valor_falhado": 1597.0,
+    "taxa_falha_pct": 11.54
+  },
+  {
+    "mes": "2025-03",
+    "cobrancas": 30,
+    "falhas": 3,
+    "valor_falhado": 1597.0,
+    "taxa_falha_pct": 10.0
+  },
+  {
+    "mes": "2025-04",
+    "cobrancas": 29,
+    "falhas": 1,
+    "valor_falhado": 999.0,
+    "taxa_falha_pct": 3.45
+  },
+  {
+    "mes": "2025-05",
+    "cobrancas": 30,
+    "falhas": 5,
+    "valor_falhado": 1995.0,
+    "taxa_falha_pct": 16.67
+  },
+  {
+    "mes": "2025-06",
+    "cobrancas": 29,
+    "falhas": 2,
+    "valor_falhado": 598.0,
+    "taxa_falha_pct": 6.9
+  }
+]

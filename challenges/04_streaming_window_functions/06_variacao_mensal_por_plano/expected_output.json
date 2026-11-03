@@ -1,0 +1,44 @@
+[
+  {
+    "plano": "free",
+    "mes": "2025-01",
+    "minutos": 267.02,
+    "minutos_mes_anterior": null,
+    "variacao_pct": null
+  },
+  {
+    "plano": "free",
+    "mes": "2025-02",
+    "minutos": 277.95,
+    "minutos_mes_anterior": 267.02,
+    "variacao_pct": 4.09
+  },
+  {
+    "plano": "free",
+    "mes": "2025-03",
+    "minutos": 232.78,
+    "minutos_mes_anterior": 277.95,
+    "variacao_pct": -16.25
+  },
+  {
+    "plano": "premium",
+    "mes": "2025-01",
+    "minutos": 700.45,
+    "minutos_mes_anterior": null,
+    "variacao_pct": null
+  },
+  {
+    "plano": "premium",
+    "mes": "2025-02",
+    "minutos": 573.95,
+    "minutos_mes_anterior": 700.45,
+    "variacao_pct": -18.06
+  },
+  {
+    "plano": "premium",
+    "mes": "2025-03",
+    "minutos": 644.67,
+    "minutos_mes_anterior": 573.95,
+    "variacao_pct": 12.32
+  }
+]

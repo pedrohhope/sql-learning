@@ -1,0 +1,102 @@
+[
+  {
+    "usuario": "William",
+    "minutos_totais": 294.15,
+    "quartil": 1
+  },
+  {
+    "usuario": "Elaine",
+    "minutos_totais": 250.5,
+    "quartil": 1
+  },
+  {
+    "usuario": "Fernando",
+    "minutos_totais": 248.77,
+    "quartil": 1
+  },
+  {
+    "usuario": "Danilo",
+    "minutos_totais": 215.45,
+    "quartil": 1
+  },
+  {
+    "usuario": "Breno",
+    "minutos_totais": 180.88,
+    "quartil": 1
+  },
+  {
+    "usuario": "Nicolas",
+    "minutos_totais": 167.45,
+    "quartil": 2
+  },
+  {
+    "usuario": "Sabrina",
+    "minutos_totais": 143.7,
+    "quartil": 2
+  },
+  {
+    "usuario": "Ingrid",
+    "minutos_totais": 137.08,
+    "quartil": 2
+  },
+  {
+    "usuario": "Paula",
+    "minutos_totais": 135.5,
+    "quartil": 2
+  },
+  {
+    "usuario": "Marina",
+    "minutos_totais": 122.15,
+    "quartil": 2
+  },
+  {
+    "usuario": "Jonas",
+    "minutos_totais": 104.8,
+    "quartil": 3
+  },
+  {
+    "usuario": "Camila",
+    "minutos_totais": 95.18,
+    "quartil": 3
+  },
+  {
+    "usuario": "Ricardo",
+    "minutos_totais": 89.63,
+    "quartil": 3
+  },
+  {
+    "usuario": "Gisele",
+    "minutos_totais": 88.92,
+    "quartil": 3
+  },
+  {
+    "usuario": "Tiago",
+    "minutos_totais": 80.7,
+    "quartil": 3
+  },
+  {
+    "usuario": "Leandro",
+    "minutos_totais": 80.52,
+    "quartil": 4
+  },
+  {
+    "usuario": "Henrique",
+    "minutos_totais": 79.57,
+    "quartil": 4
+  },
+  {
+    "usuario": "Vanessa",
+    "minutos_totais": 69.98,
+    "quartil": 4
+  },
+  {
+    "usuario": "Kelly",
+    "minutos_totais": 56.2,
+    "quartil": 4
+  },
+  {
+    "usuario": "Amanda",
+    "minutos_totais": 55.68,
+    "quartil": 4
+  }
+]

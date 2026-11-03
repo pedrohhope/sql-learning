@@ -1,0 +1,122 @@
+[
+  {
+    "staging_id": 1,
+    "sale_date": "2025-02-28",
+    "product_id": "P01",
+    "product_key": 1,
+    "preco_vigente": 189.9,
+    "total": 379.8
+  },
+  {
+    "staging_id": 2,
+    "sale_date": "2025-03-01",
+    "product_id": "P01",
+    "product_key": 2,
+    "preco_vigente": 209.9,
+    "total": 209.9
+  },
+  {
+    "staging_id": 3,
+    "sale_date": "2025-05-10",
+    "product_id": "P03",
+    "product_key": 6,
+    "preco_vigente": 339.0,
+    "total": 339.0
+  },
+  {
+    "staging_id": 4,
+    "sale_date": "2025-06-30",
+    "product_id": "P01",
+    "product_key": 2,
+    "preco_vigente": 209.9,
+    "total": 629.7
+  },
+  {
+    "staging_id": 5,
+    "sale_date": "2025-05-07",
+    "product_id": "P07",
+    "product_key": 12,
+    "preco_vigente": 99.9,
+    "total": 99.9
+  },
+  {
+    "staging_id": 6,
+    "sale_date": "2025-01-06",
+    "product_id": "P02",
+    "product_key": 3,
+    "preco_vigente": 129.9,
+    "total": 259.8
+  },
+  {
+    "staging_id": 7,
+    "sale_date": "2025-04-02",
+    "product_id": "P02",
+    "product_key": 3,
+    "preco_vigente": 129.9,
+    "total": 129.9
+  },
+  {
+    "staging_id": 8,
+    "sale_date": "2025-05-04",
+    "product_id": "P03",
+    "product_key": 5,
+    "preco_vigente": 319.0,
+    "total": 957.0
+  },
+  {
+    "staging_id": 9,
+    "sale_date": "2025-01-23",
+    "product_id": "P10",
+    "product_key": 16,
+    "preco_vigente": 79.9,
+    "total": 159.8
+  },
+  {
+    "staging_id": 10,
+    "sale_date": "2025-02-25",
+    "product_id": "P02",
+    "product_key": 3,
+    "preco_vigente": 129.9,
+    "total": 129.9
+  },
+  {
+    "staging_id": 11,
+    "sale_date": "2025-02-26",
+    "product_id": "P10",
+    "product_key": 16,
+    "preco_vigente": 79.9,
+    "total": 79.9
+  },
+  {
+    "staging_id": 12,
+    "sale_date": "2025-02-14",
+    "product_id": "P10",
+    "product_key": 16,
+    "preco_vigente": 79.9,
+    "total": 239.7
+  },
+  {
+    "staging_id": 13,
+    "sale_date": "2025-02-21",
+    "product_id": "P09",
+    "product_key": 14,
+    "preco_vigente": 399.0,
+    "total": 798.0
+  },
+  {
+    "staging_id": 14,
+    "sale_date": "2025-01-09",
+    "product_id": "P03",
+    "product_key": 4,
+    "preco_vigente": 349.0,
+    "total": 1047.0
+  },
+  {
+    "staging_id": 15,
+    "sale_date": "2025-04-04",
+    "product_id": "P07",
+    "product_key": 11,
+    "preco_vigente": 89.9,
+    "total": 359.6
+  }
+]

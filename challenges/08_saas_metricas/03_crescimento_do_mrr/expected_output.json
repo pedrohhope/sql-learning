@@ -1,0 +1,110 @@
+[
+  {
+    "mes": "2024-01-01",
+    "mrr": 697.0,
+    "mrr_mes_anterior": null,
+    "crescimento_pct": null
+  },
+  {
+    "mes": "2024-02-01",
+    "mrr": 1295.0,
+    "mrr_mes_anterior": 697.0,
+    "crescimento_pct": 85.8
+  },
+  {
+    "mes": "2024-03-01",
+    "mrr": 1493.0,
+    "mrr_mes_anterior": 1295.0,
+    "crescimento_pct": 15.29
+  },
+  {
+    "mes": "2024-04-01",
+    "mrr": 1891.0,
+    "mrr_mes_anterior": 1493.0,
+    "crescimento_pct": 26.66
+  },
+  {
+    "mes": "2024-05-01",
+    "mrr": 1891.0,
+    "mrr_mes_anterior": 1891.0,
+    "crescimento_pct": 0.0
+  },
+  {
+    "mes": "2024-06-01",
+    "mrr": 2887.0,
+    "mrr_mes_anterior": 1891.0,
+    "crescimento_pct": 52.67
+  },
+  {
+    "mes": "2024-07-01",
+    "mrr": 3685.0,
+    "mrr_mes_anterior": 2887.0,
+    "crescimento_pct": 27.64
+  },
+  {
+    "mes": "2024-08-01",
+    "mrr": 3386.0,
+    "mrr_mes_anterior": 3685.0,
+    "crescimento_pct": -8.11
+  },
+  {
+    "mes": "2024-09-01",
+    "mrr": 5082.0,
+    "mrr_mes_anterior": 3386.0,
+    "crescimento_pct": 50.09
+  },
+  {
+    "mes": "2024-10-01",
+    "mrr": 7779.0,
+    "mrr_mes_anterior": 5082.0,
+    "crescimento_pct": 53.07
+  },
+  {
+    "mes": "2024-11-01",
+    "mrr": 8578.0,
+    "mrr_mes_anterior": 7779.0,
+    "crescimento_pct": 10.27
+  },
+  {
+    "mes": "2024-12-01",
+    "mrr": 8677.0,
+    "mrr_mes_anterior": 8578.0,
+    "crescimento_pct": 1.15
+  },
+  {
+    "mes": "2025-01-01",
+    "mrr": 10576.0,
+    "mrr_mes_anterior": 8677.0,
+    "crescimento_pct": 21.89
+  },
+  {
+    "mes": "2025-02-01",
+    "mrr": 10675.0,
+    "mrr_mes_anterior": 10576.0,
+    "crescimento_pct": 0.94
+  },
+  {
+    "mes": "2025-03-01",
+    "mrr": 12272.0,
+    "mrr_mes_anterior": 10675.0,
+    "crescimento_pct": 14.96
+  },
+  {
+    "mes": "2025-04-01",
+    "mrr": 12272.0,
+    "mrr_mes_anterior": 12272.0,
+    "crescimento_pct": 0.0
+  },
+  {
+    "mes": "2025-05-01",
+    "mrr": 12272.0,
+    "mrr_mes_anterior": 12272.0,
+    "crescimento_pct": 0.0
+  },
+  {
+    "mes": "2025-06-01",
+    "mrr": 12673.0,
+    "mrr_mes_anterior": 12272.0,
+    "crescimento_pct": 3.27
+  }
+]

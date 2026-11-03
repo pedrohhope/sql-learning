@@ -1,0 +1,32 @@
+[
+  {
+    "email_normalizado": "ana.paula@email.com",
+    "cadastros": 2,
+    "primeiro_id": 1,
+    "ultimo_id": 19
+  },
+  {
+    "email_normalizado": "dani.reis@email.com",
+    "cadastros": 3,
+    "primeiro_id": 4,
+    "ultimo_id": 21
+  },
+  {
+    "email_normalizado": "helena.p@email.com",
+    "cadastros": 2,
+    "primeiro_id": 8,
+    "ultimo_id": 22
+  },
+  {
+    "email_normalizado": "lucas.m@email.com",
+    "cadastros": 2,
+    "primeiro_id": 11,
+    "ultimo_id": 23
+  },
+  {
+    "email_normalizado": "pedro.h@email.com",
+    "cadastros": 2,
+    "primeiro_id": 15,
+    "ultimo_id": 24
+  }
+]

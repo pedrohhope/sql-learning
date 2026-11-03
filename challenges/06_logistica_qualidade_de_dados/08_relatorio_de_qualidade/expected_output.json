@@ -1,0 +1,30 @@
+[
+  {
+    "regra": "cliente_email_duplicado",
+    "qtd": 6
+  },
+  {
+    "regra": "cliente_sem_email",
+    "qtd": 1
+  },
+  {
+    "regra": "entrega_antes_do_envio",
+    "qtd": 3
+  },
+  {
+    "regra": "pedido_duplicado",
+    "qtd": 4
+  },
+  {
+    "regra": "pedido_orfao",
+    "qtd": 4
+  },
+  {
+    "regra": "pedido_sem_entrega",
+    "qtd": 6
+  },
+  {
+    "regra": "pedido_total_invalido",
+    "qtd": 7
+  }
+]

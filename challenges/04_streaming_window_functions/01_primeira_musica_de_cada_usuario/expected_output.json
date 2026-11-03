@@ -1,0 +1,122 @@
+[
+  {
+    "usuario": "Amanda",
+    "faixa": "Tempo Perdido",
+    "artista": "Caio & Davi",
+    "played_at": "2025-01-01 06:14:00"
+  },
+  {
+    "usuario": "Breno",
+    "faixa": "Mar Sem Fim",
+    "artista": "Pulso",
+    "played_at": "2025-01-02 12:35:00"
+  },
+  {
+    "usuario": "Camila",
+    "faixa": "Fogo de Verão",
+    "artista": "Pulso",
+    "played_at": "2025-01-08 11:32:00"
+  },
+  {
+    "usuario": "Danilo",
+    "faixa": "Luz Antiga",
+    "artista": "Maré Alta",
+    "played_at": "2025-01-06 10:47:00"
+  },
+  {
+    "usuario": "Elaine",
+    "faixa": "Caminho Antiga",
+    "artista": "Dupla Estrada",
+    "played_at": "2025-01-01 15:33:00"
+  },
+  {
+    "usuario": "Fernando",
+    "faixa": "Caminho do Sul",
+    "artista": "Luna Azul",
+    "played_at": "2025-01-02 06:14:00"
+  },
+  {
+    "usuario": "Gisele",
+    "faixa": "Sonho Nova",
+    "artista": "Pulso",
+    "played_at": "2025-01-02 06:35:00"
+  },
+  {
+    "usuario": "Henrique",
+    "faixa": "Luz Antiga",
+    "artista": "Maré Alta",
+    "played_at": "2025-01-03 18:07:00"
+  },
+  {
+    "usuario": "Ingrid",
+    "faixa": "Sonho Nova",
+    "artista": "Pulso",
+    "played_at": "2025-01-03 09:23:00"
+  },
+  {
+    "usuario": "Jonas",
+    "faixa": "Sonho Nova",
+    "artista": "Pulso",
+    "played_at": "2025-01-05 11:55:00"
+  },
+  {
+    "usuario": "Kelly",
+    "faixa": "Lua Sem Fim",
+    "artista": "Neon Club",
+    "played_at": "2025-01-02 18:56:00"
+  },
+  {
+    "usuario": "Leandro",
+    "faixa": "Caminho do Sul",
+    "artista": "Luna Azul",
+    "played_at": "2025-01-04 08:24:00"
+  },
+  {
+    "usuario": "Marina",
+    "faixa": "Sonho Nova",
+    "artista": "Pulso",
+    "played_at": "2025-01-03 11:14:00"
+  },
+  {
+    "usuario": "Nicolas",
+    "faixa": "Caminho Sem Fim",
+    "artista": "Luna Azul",
+    "played_at": "2025-01-06 18:39:00"
+  },
+  {
+    "usuario": "Paula",
+    "faixa": "Estrela Perdido",
+    "artista": "Trio Sereno",
+    "played_at": "2025-01-06 06:38:00"
+  },
+  {
+    "usuario": "Ricardo",
+    "faixa": "Tempo Perdido",
+    "artista": "Caio & Davi",
+    "played_at": "2025-01-05 17:23:00"
+  },
+  {
+    "usuario": "Sabrina",
+    "faixa": "Cidade Antiga",
+    "artista": "Maré Alta",
+    "played_at": "2025-01-02 10:57:00"
+  },
+  {
+    "usuario": "Tiago",
+    "faixa": "Mar de Verão",
+    "artista": "Luna Azul",
+    "played_at": "2025-01-04 10:28:00"
+  },
+  {
+    "usuario": "Vanessa",
+    "faixa": "Céu Perdido",
+    "artista": "Trio Sereno",
+    "played_at": "2025-01-03 12:44:00"
+  },
+  {
+    "usuario": "William",
+    "faixa": "Caminho do Sul",
+    "artista": "Luna Azul",
+    "played_at": "2025-01-01 10:26:00"
+  }
+]

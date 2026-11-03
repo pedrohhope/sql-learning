@@ -1,0 +1,74 @@
+[
+  {
+    "usuario": "Ulisses",
+    "primeiro_evento": "2025-03-02 08:12:00",
+    "primeira_compra": "2025-03-02 08:33:00",
+    "horas_ate_comprar": 0.35
+  },
+  {
+    "usuario": "Yara",
+    "primeiro_evento": "2025-03-19 09:19:00",
+    "primeira_compra": "2025-03-19 09:43:00",
+    "horas_ate_comprar": 0.4
+  },
+  {
+    "usuario": "Rafaela",
+    "primeiro_evento": "2025-03-04 09:45:00",
+    "primeira_compra": "2025-03-04 10:23:00",
+    "horas_ate_comprar": 0.63
+  },
+  {
+    "usuario": "Bento",
+    "primeiro_evento": "2025-03-04 10:55:00",
+    "primeira_compra": "2025-03-05 17:29:00",
+    "horas_ate_comprar": 30.57
+  },
+  {
+    "usuario": "Débora",
+    "primeiro_evento": "2025-03-01 07:48:00",
+    "primeira_compra": "2025-03-03 08:36:00",
+    "horas_ate_comprar": 48.8
+  },
+  {
+    "usuario": "Hanna",
+    "primeiro_evento": "2025-03-03 11:25:00",
+    "primeira_compra": "2025-03-08 08:20:00",
+    "horas_ate_comprar": 116.92
+  },
+  {
+    "usuario": "Diego",
+    "primeiro_evento": "2025-03-06 12:49:00",
+    "primeira_compra": "2025-03-11 10:28:00",
+    "horas_ate_comprar": 117.65
+  },
+  {
+    "usuario": "Beatriz",
+    "primeiro_evento": "2025-03-02 07:39:00",
+    "primeira_compra": "2025-03-09 14:48:00",
+    "horas_ate_comprar": 175.15
+  },
+  {
+    "usuario": "Talita",
+    "primeiro_evento": "2025-03-08 07:46:00",
+    "primeira_compra": "2025-03-16 20:44:00",
+    "horas_ate_comprar": 204.97
+  },
+  {
+    "usuario": "Otto",
+    "primeiro_evento": "2025-03-03 09:31:00",
+    "primeira_compra": "2025-03-12 10:15:00",
+    "horas_ate_comprar": 216.73
+  },
+  {
+    "usuario": "Mateus",
+    "primeiro_evento": "2025-03-03 12:45:00",
+    "primeira_compra": "2025-03-16 12:17:00",
+    "horas_ate_comprar": 311.53
+  },
+  {
+    "usuario": "Clara",
+    "primeiro_evento": "2025-03-01 09:33:00",
+    "primeira_compra": "2025-03-18 15:27:00",
+    "horas_ate_comprar": 413.9
+  }
+]

@@ -66,6 +66,15 @@ escrever sua query.
                               │
                               └─< grades (term, score, absences)
   ```
+- **`streaming`** — app de música: `users`, `artists`, `tracks`, `plays` (cada reprodução).
+- **`eventos`** — log de eventos de um app de compras: `app_users`, `events`
+  (`app_open` → `view_product` → `add_to_cart` → `checkout` → `purchase`).
+- **`logistica`** — clientes, pedidos e entregas **com dados sujos de propósito**
+  (duplicatas, nulos, textos e datas inconsistentes).
+- **`varejo`** — data warehouse em esquema estrela: `fact_sales` + `dim_date`,
+  `dim_store`, `dim_product` (SCD tipo 2) e a staging `stg_sales`.
+- **`saas`** — empresa de assinatura: `customers`, `subscriptions` (plano e MRR),
+  `payments` e o calendário `months`.
 
 ## Módulos
 
@@ -77,6 +86,14 @@ Cada módulo usa um "lugar" (banco de dados) e um tema, no padrão
 | `01_select_basico` | loja | SELECT, alias, DISTINCT, LIMIT | 10 (fácil) |
 | `02_loja_joins_group_by` | loja | JOIN de várias tabelas, GROUP BY/HAVING, matriz cidade × status | 3 (médio/difícil) |
 | `03_escola_joins_group_by` | escola | JOINs de até 6 tabelas, HAVING, matrizes (pivô com `CASE WHEN`), `CROSS JOIN` | 13 (médio/difícil) |
+| `04_streaming_window_functions` | streaming | `ROW_NUMBER`, `RANK`/`DENSE_RANK`, top N por grupo, acumulado, média móvel, `LAG`, `NTILE` | 9 (médio/difícil) |
+| `05_eventos_ctes_e_sessoes` | eventos | CTEs encadeadas, funil de conversão, sessionização, *gaps and islands*, CTE recursiva | 9 (médio/difícil) |
+| `06_logistica_qualidade_de_dados` | logistica | perfil de nulos, deduplicação, padronização de texto/datas, órfãos, relatório de qualidade | 8 (médio/difícil) |
+| `07_varejo_modelagem_dimensional` | varejo | esquema estrela, dimensão de datas, SCD tipo 2, lookup de chave substituta | 8 (médio/difícil) |
+| `08_saas_metricas` | saas | MRR, crescimento, churn, retenção por coorte, ARPU, quartis, upgrades | 9 (médio/difícil) |
+
+Os módulos 04 a 08 formam a trilha de **engenharia de dados**: são os padrões de SQL
+que mais aparecem em pipelines, data warehouses e entrevistas da área.
 
 "Matriz" quer dizer transformar linhas em colunas: uma linha por
 turma/cidade/aluno e uma coluna por bimestre/status/disciplina, usando agregação

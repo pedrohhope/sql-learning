@@ -42,8 +42,9 @@ tests/                               # testes do próprio projeto
 - **Desafio:** `NN_nome_em_snake_case` (sem acentos), numerado a partir de `01`
   **dentro de cada módulo**. Nome curto e descritivo do que a query entrega
   (`media_por_turma`, `melhor_aluno_por_turma`), sem jargão como "matriz_x_y".
-- **Domínio:** pasta em `data/` em snake_case (`loja`, `escola`, `rede_social`);
-  fixture correspondente `<domínio>_db` em `conftest.py`.
+- **Domínio:** pasta em `data/` em snake_case; fixture correspondente
+  `<domínio>_db` em `conftest.py`. Domínios atuais: `loja`, `escola`, `streaming`,
+  `eventos`, `logistica`, `varejo`, `saas`.
 - O teste `test_folder_names_follow_convention` valida tudo isso.
 
 ## Arquivos de cada desafio
@@ -82,6 +83,20 @@ tests/                               # testes do próprio projeto
 - Dificuldade progride dentro do módulo (médio → difícil).
 - Desafio que referencia outro cita pelo título, não pelo número.
 
+## Trilha de engenharia de dados (módulos 04–08)
+
+O aluno estuda engenharia de dados. Módulos novos devem priorizar o que a área usa
+de verdade: window functions, CTEs, sessionização, qualidade de dados,
+modelagem dimensional (fato/dimensão, SCD), métricas de produto, carga
+incremental. Ideias ainda não cobertas: carga incremental/upsert (exige o runner
+aceitar DML e conferir o estado da tabela depois), JSON/semi-estruturado, pivot e
+unpivot, otimização/índices.
+
+Dados de um domínio devem conter **de propósito** os casos que diferenciam a
+resposta certa de um erro típico (duplicata mais antiga que o "original",
+cliente que cancela e volta, dia sem eventos, venda no dia exato da troca de
+preço...). Se um erro típico dá o mesmo resultado que o gabarito, ajuste os dados.
+
 ## Checklist ao criar um módulo
 
 1. Escolha domínio + tema que ainda não foram explorados juntos.
@@ -91,3 +106,5 @@ tests/                               # testes do próprio projeto
    `conftest.py` e contagem de linhas em `tests/test_fixtures.py`.
 5. Atualize a tabela de módulos no `README.md` da raiz.
 6. Rode `pytest` — `tests/test_solutions.py` confere todos os gabaritos.
+7. Confira determinismo: com os dados inseridos em ordem invertida, o gabarito
+   deve dar o mesmo resultado (se não, há empate na ordenação ou no `ROW_NUMBER`).

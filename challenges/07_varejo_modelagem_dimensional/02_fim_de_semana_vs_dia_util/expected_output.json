@@ -1,0 +1,38 @@
+[
+  {
+    "loja": "Loja Aldeota",
+    "receita_dia_util": 84657.7,
+    "receita_fim_de_semana": 25669.3,
+    "pct_fim_de_semana": 23.27
+  },
+  {
+    "loja": "Loja Batel",
+    "receita_dia_util": 65373.0,
+    "receita_fim_de_semana": 44565.4,
+    "pct_fim_de_semana": 40.54
+  },
+  {
+    "loja": "Loja Boa Viagem",
+    "receita_dia_util": 83098.2,
+    "receita_fim_de_semana": 46916.1,
+    "pct_fim_de_semana": 36.09
+  },
+  {
+    "loja": "Loja Centro",
+    "receita_dia_util": 82078.1,
+    "receita_fim_de_semana": 52955.2,
+    "pct_fim_de_semana": 39.22
+  },
+  {
+    "loja": "Loja Paulista",
+    "receita_dia_util": 82032.7,
+    "receita_fim_de_semana": 50505.9,
+    "pct_fim_de_semana": 38.11
+  },
+  {
+    "loja": "Loja Savassi",
+    "receita_dia_util": 76755.9,
+    "receita_fim_de_semana": 55115.6,
+    "pct_fim_de_semana": 41.79
+  }
+]

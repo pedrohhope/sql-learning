@@ -1,0 +1,26 @@
+[
+  {
+    "loja": "Loja Aldeota",
+    "dias_sem_venda": 40
+  },
+  {
+    "loja": "Loja Batel",
+    "dias_sem_venda": 25
+  },
+  {
+    "loja": "Loja Savassi",
+    "dias_sem_venda": 22
+  },
+  {
+    "loja": "Loja Centro",
+    "dias_sem_venda": 21
+  },
+  {
+    "loja": "Loja Paulista",
+    "dias_sem_venda": 20
+  },
+  {
+    "loja": "Loja Boa Viagem",
+    "dias_sem_venda": 16
+  }
+]

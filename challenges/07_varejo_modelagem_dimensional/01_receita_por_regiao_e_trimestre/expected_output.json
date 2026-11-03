@@ -1,0 +1,38 @@
+[
+  {
+    "regiao": "Nordeste",
+    "trimestre": 1,
+    "vendas": 356,
+    "receita": 125971.0
+  },
+  {
+    "regiao": "Nordeste",
+    "trimestre": 2,
+    "vendas": 328,
+    "receita": 114370.3
+  },
+  {
+    "regiao": "Sudeste",
+    "trimestre": 1,
+    "vendas": 354,
+    "receita": 121898.8
+  },
+  {
+    "regiao": "Sudeste",
+    "trimestre": 2,
+    "vendas": 375,
+    "receita": 142511.3
+  },
+  {
+    "regiao": "Sul",
+    "trimestre": 1,
+    "vendas": 343,
+    "receita": 112485.4
+  },
+  {
+    "regiao": "Sul",
+    "trimestre": 2,
+    "vendas": 379,
+    "receita": 132486.3
+  }
+]

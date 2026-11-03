@@ -1,0 +1,128 @@
+[
+  {
+    "genero": "eletronica",
+    "posicao": 1,
+    "faixa": "Sonho Nova",
+    "artista": "Pulso",
+    "reproducoes": 41
+  },
+  {
+    "genero": "eletronica",
+    "posicao": 2,
+    "faixa": "Lua Sem Fim",
+    "artista": "Neon Club",
+    "reproducoes": 26
+  },
+  {
+    "genero": "eletronica",
+    "posicao": 3,
+    "faixa": "Vento Sem Fim",
+    "artista": "Neon Club",
+    "reproducoes": 18
+  },
+  {
+    "genero": "jazz",
+    "posicao": 1,
+    "faixa": "Céu Perdido",
+    "artista": "Trio Sereno",
+    "reproducoes": 17
+  },
+  {
+    "genero": "jazz",
+    "posicao": 2,
+    "faixa": "Estrela Perdido",
+    "artista": "Trio Sereno",
+    "reproducoes": 10
+  },
+  {
+    "genero": "jazz",
+    "posicao": 3,
+    "faixa": "Cidade Nova",
+    "artista": "Trio Sereno",
+    "reproducoes": 8
+  },
+  {
+    "genero": "mpb",
+    "posicao": 1,
+    "faixa": "Cidade Antiga",
+    "artista": "Maré Alta",
+    "reproducoes": 33
+  },
+  {
+    "genero": "mpb",
+    "posicao": 2,
+    "faixa": "Luz Antiga",
+    "artista": "Maré Alta",
+    "reproducoes": 31
+  },
+  {
+    "genero": "mpb",
+    "posicao": 3,
+    "faixa": "Lua Perdido",
+    "artista": "Maré Alta",
+    "reproducoes": 17
+  },
+  {
+    "genero": "pop",
+    "posicao": 1,
+    "faixa": "Caminho do Sul",
+    "artista": "Luna Azul",
+    "reproducoes": 110
+  },
+  {
+    "genero": "pop",
+    "posicao": 2,
+    "faixa": "Caminho Sem Fim",
+    "artista": "Luna Azul",
+    "reproducoes": 85
+  },
+  {
+    "genero": "pop",
+    "posicao": 3,
+    "faixa": "Mar de Verão",
+    "artista": "Luna Azul",
+    "reproducoes": 53
+  },
+  {
+    "genero": "rock",
+    "posicao": 1,
+    "faixa": "Luz Perdido",
+    "artista": "Os Ventos",
+    "reproducoes": 46
+  },
+  {
+    "genero": "rock",
+    "posicao": 2,
+    "faixa": "Sonho do Sul",
+    "artista": "Os Ventos",
+    "reproducoes": 33
+  },
+  {
+    "genero": "rock",
+    "posicao": 3,
+    "faixa": "Fogo do Sul",
+    "artista": "Os Ventos",
+    "reproducoes": 12
+  },
+  {
+    "genero": "sertanejo",
+    "posicao": 1,
+    "faixa": "Tempo Perdido",
+    "artista": "Caio & Davi",
+    "reproducoes": 38
+  },
+  {
+    "genero": "sertanejo",
+    "posicao": 2,
+    "faixa": "Caminho Antiga",
+    "artista": "Dupla Estrada",
+    "reproducoes": 37
+  },
+  {
+    "genero": "sertanejo",
+    "posicao": 3,
+    "faixa": "Fogo Antiga",
+    "artista": "Dupla Estrada",
+    "reproducoes": 35
+  }
+]

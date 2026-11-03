@@ -1,0 +1,67 @@
+[
+  {
+    "mes": "2024-01",
+    "novos_clientes": 3,
+    "acumulado": 3
+  },
+  {
+    "mes": "2024-02",
+    "novos_clientes": 2,
+    "acumulado": 5
+  },
+  {
+    "mes": "2024-03",
+    "novos_clientes": 2,
+    "acumulado": 7
+  },
+  {
+    "mes": "2024-04",
+    "novos_clientes": 2,
+    "acumulado": 9
+  },
+  {
+    "mes": "2024-06",
+    "novos_clientes": 5,
+    "acumulado": 14
+  },
+  {
+    "mes": "2024-07",
+    "novos_clientes": 2,
+    "acumulado": 16
+  },
+  {
+    "mes": "2024-09",
+    "novos_clientes": 4,
+    "acumulado": 20
+  },
+  {
+    "mes": "2024-10",
+    "novos_clientes": 5,
+    "acumulado": 25
+  },
+  {
+    "mes": "2024-11",
+    "novos_clientes": 3,
+    "acumulado": 28
+  },
+  {
+    "mes": "2024-12",
+    "novos_clientes": 2,
+    "acumulado": 30
+  },
+  {
+    "mes": "2025-01",
+    "novos_clientes": 3,
+    "acumulado": 33
+  },
+  {
+    "mes": "2025-02",
+    "novos_clientes": 2,
+    "acumulado": 35
+  },
+  {
+    "mes": "2025-03",
+    "novos_clientes": 3,
+    "acumulado": 38
+  }
+]

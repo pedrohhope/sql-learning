@@ -1,0 +1,32 @@
+[
+  {
+    "categoria": "Cama e Banho",
+    "receita_historica": 111567.7,
+    "receita_atual": 111567.7
+  },
+  {
+    "categoria": "Cozinha",
+    "receita_historica": 192188.0,
+    "receita_atual": 174610.0
+  },
+  {
+    "categoria": "Decoração",
+    "receita_historica": 111291.6,
+    "receita_atual": 72634.6
+  },
+  {
+    "categoria": "Eletroportáteis",
+    "receita_historica": 283714.0,
+    "receita_atual": 283714.0
+  },
+  {
+    "categoria": "Iluminação",
+    "receita_historica": 22277.7,
+    "receita_atual": 60934.7
+  },
+  {
+    "categoria": "Utilidades",
+    "receita_historica": 28684.1,
+    "receita_atual": 46262.1
+  }
+]

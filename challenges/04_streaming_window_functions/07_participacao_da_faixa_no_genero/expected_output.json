@@ -1,0 +1,188 @@
+[
+  {
+    "genero": "eletronica",
+    "faixa": "Sonho Nova",
+    "reproducoes": 41,
+    "pct_do_genero": 29.71
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Lua Sem Fim",
+    "reproducoes": 26,
+    "pct_do_genero": 18.84
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Vento Sem Fim",
+    "reproducoes": 18,
+    "pct_do_genero": 13.04
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Fogo de Verão",
+    "reproducoes": 15,
+    "pct_do_genero": 10.87
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Vento de Verão",
+    "reproducoes": 14,
+    "pct_do_genero": 10.14
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Lua de Verão",
+    "reproducoes": 13,
+    "pct_do_genero": 9.42
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Mar Sem Fim",
+    "reproducoes": 8,
+    "pct_do_genero": 5.8
+  },
+  {
+    "genero": "eletronica",
+    "faixa": "Caminho Perdido",
+    "reproducoes": 3,
+    "pct_do_genero": 2.17
+  },
+  {
+    "genero": "jazz",
+    "faixa": "Céu Perdido",
+    "reproducoes": 17,
+    "pct_do_genero": 48.57
+  },
+  {
+    "genero": "jazz",
+    "faixa": "Estrela Perdido",
+    "reproducoes": 10,
+    "pct_do_genero": 28.57
+  },
+  {
+    "genero": "jazz",
+    "faixa": "Cidade Nova",
+    "reproducoes": 8,
+    "pct_do_genero": 22.86
+  },
+  {
+    "genero": "mpb",
+    "faixa": "Cidade Antiga",
+    "reproducoes": 33,
+    "pct_do_genero": 34.02
+  },
+  {
+    "genero": "mpb",
+    "faixa": "Luz Antiga",
+    "reproducoes": 31,
+    "pct_do_genero": 31.96
+  },
+  {
+    "genero": "mpb",
+    "faixa": "Lua Perdido",
+    "reproducoes": 17,
+    "pct_do_genero": 17.53
+  },
+  {
+    "genero": "mpb",
+    "faixa": "Cidade do Sul",
+    "reproducoes": 16,
+    "pct_do_genero": 16.49
+  },
+  {
+    "genero": "pop",
+    "faixa": "Caminho do Sul",
+    "reproducoes": 110,
+    "pct_do_genero": 37.8
+  },
+  {
+    "genero": "pop",
+    "faixa": "Caminho Sem Fim",
+    "reproducoes": 85,
+    "pct_do_genero": 29.21
+  },
+  {
+    "genero": "pop",
+    "faixa": "Mar de Verão",
+    "reproducoes": 53,
+    "pct_do_genero": 18.21
+  },
+  {
+    "genero": "pop",
+    "faixa": "Cidade de Verão",
+    "reproducoes": 34,
+    "pct_do_genero": 11.68
+  },
+  {
+    "genero": "pop",
+    "faixa": "Noite de Verão",
+    "reproducoes": 9,
+    "pct_do_genero": 3.09
+  },
+  {
+    "genero": "rock",
+    "faixa": "Luz Perdido",
+    "reproducoes": 46,
+    "pct_do_genero": 48.94
+  },
+  {
+    "genero": "rock",
+    "faixa": "Sonho do Sul",
+    "reproducoes": 33,
+    "pct_do_genero": 35.11
+  },
+  {
+    "genero": "rock",
+    "faixa": "Fogo do Sul",
+    "reproducoes": 12,
+    "pct_do_genero": 12.77
+  },
+  {
+    "genero": "rock",
+    "faixa": "Céu Azul",
+    "reproducoes": 3,
+    "pct_do_genero": 3.19
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Tempo Perdido",
+    "reproducoes": 38,
+    "pct_do_genero": 21.97
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Caminho Antiga",
+    "reproducoes": 37,
+    "pct_do_genero": 21.39
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Fogo Antiga",
+    "reproducoes": 35,
+    "pct_do_genero": 20.23
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Chuva do Sul",
+    "reproducoes": 32,
+    "pct_do_genero": 18.5
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Céu do Sul",
+    "reproducoes": 13,
+    "pct_do_genero": 7.51
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Vento Antiga",
+    "reproducoes": 13,
+    "pct_do_genero": 7.51
+  },
+  {
+    "genero": "sertanejo",
+    "faixa": "Céu Sem Fim",
+    "reproducoes": 5,
+    "pct_do_genero": 2.89
+  }
+]

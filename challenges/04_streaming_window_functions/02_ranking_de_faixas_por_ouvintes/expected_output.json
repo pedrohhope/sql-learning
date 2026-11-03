@@ -1,0 +1,219 @@
+[
+  {
+    "faixa": "Caminho do Sul",
+    "artista": "Luna Azul",
+    "ouvintes": 20,
+    "posicao_rank": 1,
+    "posicao_dense_rank": 1
+  },
+  {
+    "faixa": "Caminho Sem Fim",
+    "artista": "Luna Azul",
+    "ouvintes": 19,
+    "posicao_rank": 2,
+    "posicao_dense_rank": 2
+  },
+  {
+    "faixa": "Tempo Perdido",
+    "artista": "Caio & Davi",
+    "ouvintes": 19,
+    "posicao_rank": 2,
+    "posicao_dense_rank": 2
+  },
+  {
+    "faixa": "Cidade Antiga",
+    "artista": "Maré Alta",
+    "ouvintes": 18,
+    "posicao_rank": 4,
+    "posicao_dense_rank": 3
+  },
+  {
+    "faixa": "Luz Antiga",
+    "artista": "Maré Alta",
+    "ouvintes": 17,
+    "posicao_rank": 5,
+    "posicao_dense_rank": 4
+  },
+  {
+    "faixa": "Mar de Verão",
+    "artista": "Luna Azul",
+    "ouvintes": 17,
+    "posicao_rank": 5,
+    "posicao_dense_rank": 4
+  },
+  {
+    "faixa": "Caminho Antiga",
+    "artista": "Dupla Estrada",
+    "ouvintes": 16,
+    "posicao_rank": 7,
+    "posicao_dense_rank": 5
+  },
+  {
+    "faixa": "Cidade de Verão",
+    "artista": "Luna Azul",
+    "ouvintes": 16,
+    "posicao_rank": 7,
+    "posicao_dense_rank": 5
+  },
+  {
+    "faixa": "Chuva do Sul",
+    "artista": "Caio & Davi",
+    "ouvintes": 15,
+    "posicao_rank": 9,
+    "posicao_dense_rank": 6
+  },
+  {
+    "faixa": "Fogo Antiga",
+    "artista": "Dupla Estrada",
+    "ouvintes": 15,
+    "posicao_rank": 9,
+    "posicao_dense_rank": 6
+  },
+  {
+    "faixa": "Luz Perdido",
+    "artista": "Os Ventos",
+    "ouvintes": 15,
+    "posicao_rank": 9,
+    "posicao_dense_rank": 6
+  },
+  {
+    "faixa": "Lua Sem Fim",
+    "artista": "Neon Club",
+    "ouvintes": 14,
+    "posicao_rank": 12,
+    "posicao_dense_rank": 7
+  },
+  {
+    "faixa": "Sonho do Sul",
+    "artista": "Os Ventos",
+    "ouvintes": 14,
+    "posicao_rank": 12,
+    "posicao_dense_rank": 7
+  },
+  {
+    "faixa": "Sonho Nova",
+    "artista": "Pulso",
+    "ouvintes": 13,
+    "posicao_rank": 14,
+    "posicao_dense_rank": 8
+  },
+  {
+    "faixa": "Céu Perdido",
+    "artista": "Trio Sereno",
+    "ouvintes": 12,
+    "posicao_rank": 15,
+    "posicao_dense_rank": 9
+  },
+  {
+    "faixa": "Fogo de Verão",
+    "artista": "Pulso",
+    "ouvintes": 12,
+    "posicao_rank": 15,
+    "posicao_dense_rank": 9
+  },
+  {
+    "faixa": "Lua Perdido",
+    "artista": "Maré Alta",
+    "ouvintes": 11,
+    "posicao_rank": 17,
+    "posicao_dense_rank": 10
+  },
+  {
+    "faixa": "Vento Antiga",
+    "artista": "Dupla Estrada",
+    "ouvintes": 11,
+    "posicao_rank": 17,
+    "posicao_dense_rank": 10
+  },
+  {
+    "faixa": "Vento de Verão",
+    "artista": "Neon Club",
+    "ouvintes": 11,
+    "posicao_rank": 17,
+    "posicao_dense_rank": 10
+  },
+  {
+    "faixa": "Céu do Sul",
+    "artista": "Caio & Davi",
+    "ouvintes": 10,
+    "posicao_rank": 20,
+    "posicao_dense_rank": 11
+  },
+  {
+    "faixa": "Cidade do Sul",
+    "artista": "Maré Alta",
+    "ouvintes": 9,
+    "posicao_rank": 21,
+    "posicao_dense_rank": 12
+  },
+  {
+    "faixa": "Estrela Perdido",
+    "artista": "Trio Sereno",
+    "ouvintes": 9,
+    "posicao_rank": 21,
+    "posicao_dense_rank": 12
+  },
+  {
+    "faixa": "Lua de Verão",
+    "artista": "Neon Club",
+    "ouvintes": 9,
+    "posicao_rank": 21,
+    "posicao_dense_rank": 12
+  },
+  {
+    "faixa": "Noite de Verão",
+    "artista": "Luna Azul",
+    "ouvintes": 9,
+    "posicao_rank": 21,
+    "posicao_dense_rank": 12
+  },
+  {
+    "faixa": "Vento Sem Fim",
+    "artista": "Neon Club",
+    "ouvintes": 9,
+    "posicao_rank": 21,
+    "posicao_dense_rank": 12
+  },
+  {
+    "faixa": "Cidade Nova",
+    "artista": "Trio Sereno",
+    "ouvintes": 8,
+    "posicao_rank": 26,
+    "posicao_dense_rank": 13
+  },
+  {
+    "faixa": "Mar Sem Fim",
+    "artista": "Pulso",
+    "ouvintes": 7,
+    "posicao_rank": 27,
+    "posicao_dense_rank": 14
+  },
+  {
+    "faixa": "Fogo do Sul",
+    "artista": "Os Ventos",
+    "ouvintes": 6,
+    "posicao_rank": 28,
+    "posicao_dense_rank": 15
+  },
+  {
+    "faixa": "Céu Sem Fim",
+    "artista": "Caio & Davi",
+    "ouvintes": 5,
+    "posicao_rank": 29,
+    "posicao_dense_rank": 16
+  },
+  {
+    "faixa": "Caminho Perdido",
+    "artista": "Neon Club",
+    "ouvintes": 3,
+    "posicao_rank": 30,
+    "posicao_dense_rank": 17
+  },
+  {
+    "faixa": "Céu Azul",
+    "artista": "Os Ventos",
+    "ouvintes": 3,
+    "posicao_rank": 30,
+    "posicao_dense_rank": 17
+  }
+]

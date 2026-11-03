@@ -1,0 +1,98 @@
+[
+  {
+    "usuario": "Ulisses",
+    "plataforma": "ios",
+    "qtd_eventos": 79,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Beatriz",
+    "plataforma": "ios",
+    "qtd_eventos": 78,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Diego",
+    "plataforma": "android",
+    "qtd_eventos": 77,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Fábio",
+    "plataforma": "web",
+    "qtd_eventos": 74,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Hanna",
+    "plataforma": "ios",
+    "qtd_eventos": 65,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Clara",
+    "plataforma": "web",
+    "qtd_eventos": 62,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Mateus",
+    "plataforma": "android",
+    "qtd_eventos": 62,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Otto",
+    "plataforma": "web",
+    "qtd_eventos": 59,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Alícia",
+    "plataforma": "android",
+    "qtd_eventos": 51,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Arthur",
+    "plataforma": "android",
+    "qtd_eventos": 50,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Eva",
+    "plataforma": "ios",
+    "qtd_eventos": 48,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Zoe",
+    "plataforma": "web",
+    "qtd_eventos": 45,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Joana",
+    "plataforma": "android",
+    "qtd_eventos": 41,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Enzo",
+    "plataforma": "ios",
+    "qtd_eventos": 39,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Priscila",
+    "plataforma": "android",
+    "qtd_eventos": 39,
+    "media_geral": 38.93
+  },
+  {
+    "usuario": "Samuel",
+    "plataforma": "web",
+    "qtd_eventos": 39,
+    "media_geral": 38.93
+  }
+]

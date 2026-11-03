@@ -1,0 +1,20 @@
+[
+  {
+    "segmento": "Enterprise",
+    "clientes_ativos": 3,
+    "mrr": 2997.0,
+    "arpu": 999.0
+  },
+  {
+    "segmento": "Mid",
+    "clientes_ativos": 10,
+    "mrr": 5090.0,
+    "arpu": 509.0
+  },
+  {
+    "segmento": "SMB",
+    "clientes_ativos": 14,
+    "mrr": 4586.0,
+    "arpu": 327.57
+  }
+]

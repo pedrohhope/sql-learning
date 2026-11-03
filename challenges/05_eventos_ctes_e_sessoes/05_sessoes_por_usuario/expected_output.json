@@ -1,0 +1,152 @@
+[
+  {
+    "usuario": "Alícia",
+    "qtd_sessoes": 16,
+    "duracao_media_min": 13.25
+  },
+  {
+    "usuario": "Arthur",
+    "qtd_sessoes": 23,
+    "duracao_media_min": 9.09
+  },
+  {
+    "usuario": "Beatriz",
+    "qtd_sessoes": 25,
+    "duracao_media_min": 13.92
+  },
+  {
+    "usuario": "Bento",
+    "qtd_sessoes": 10,
+    "duracao_media_min": 15.6
+  },
+  {
+    "usuario": "Caio",
+    "qtd_sessoes": 1,
+    "duracao_media_min": 22.0
+  },
+  {
+    "usuario": "Clara",
+    "qtd_sessoes": 24,
+    "duracao_media_min": 11.13
+  },
+  {
+    "usuario": "Diego",
+    "qtd_sessoes": 23,
+    "duracao_media_min": 14.96
+  },
+  {
+    "usuario": "Débora",
+    "qtd_sessoes": 7,
+    "duracao_media_min": 14.43
+  },
+  {
+    "usuario": "Enzo",
+    "qtd_sessoes": 12,
+    "duracao_media_min": 13.92
+  },
+  {
+    "usuario": "Eva",
+    "qtd_sessoes": 19,
+    "duracao_media_min": 10.79
+  },
+  {
+    "usuario": "Flávia",
+    "qtd_sessoes": 10,
+    "duracao_media_min": 10.2
+  },
+  {
+    "usuario": "Fábio",
+    "qtd_sessoes": 32,
+    "duracao_media_min": 8.25
+  },
+  {
+    "usuario": "Gustavo",
+    "qtd_sessoes": 9,
+    "duracao_media_min": 8.56
+  },
+  {
+    "usuario": "Hanna",
+    "qtd_sessoes": 22,
+    "duracao_media_min": 12.73
+  },
+  {
+    "usuario": "Ivan",
+    "qtd_sessoes": 10,
+    "duracao_media_min": 12.7
+  },
+  {
+    "usuario": "Joana",
+    "qtd_sessoes": 16,
+    "duracao_media_min": 8.94
+  },
+  {
+    "usuario": "Kevin",
+    "qtd_sessoes": 4,
+    "duracao_media_min": 12.0
+  },
+  {
+    "usuario": "Lívia",
+    "qtd_sessoes": 16,
+    "duracao_media_min": 7.06
+  },
+  {
+    "usuario": "Mateus",
+    "qtd_sessoes": 25,
+    "duracao_media_min": 9.84
+  },
+  {
+    "usuario": "Nina",
+    "qtd_sessoes": 3,
+    "duracao_media_min": 3.67
+  },
+  {
+    "usuario": "Otto",
+    "qtd_sessoes": 22,
+    "duracao_media_min": 9.27
+  },
+  {
+    "usuario": "Priscila",
+    "qtd_sessoes": 19,
+    "duracao_media_min": 4.53
+  },
+  {
+    "usuario": "Rafaela",
+    "qtd_sessoes": 8,
+    "duracao_media_min": 18.88
+  },
+  {
+    "usuario": "Samuel",
+    "qtd_sessoes": 18,
+    "duracao_media_min": 6.78
+  },
+  {
+    "usuario": "Talita",
+    "qtd_sessoes": 4,
+    "duracao_media_min": 20.25
+  },
+  {
+    "usuario": "Ulisses",
+    "qtd_sessoes": 27,
+    "duracao_media_min": 12.81
+  },
+  {
+    "usuario": "Valéria",
+    "qtd_sessoes": 6,
+    "duracao_media_min": 13.0
+  },
+  {
+    "usuario": "Wagner",
+    "qtd_sessoes": 5,
+    "duracao_media_min": 5.0
+  },
+  {
+    "usuario": "Yara",
+    "qtd_sessoes": 1,
+    "duracao_media_min": 24.0
+  },
+  {
+    "usuario": "Zoe",
+    "qtd_sessoes": 18,
+    "duracao_media_min": 13.28
+  }
+]

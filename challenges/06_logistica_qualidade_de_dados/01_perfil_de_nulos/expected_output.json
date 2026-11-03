@@ -1,0 +1,10 @@
+[
+  {
+    "pedidos": 56,
+    "pedidos_sem_cliente": 1,
+    "pedidos_sem_total": 5,
+    "entregas": 50,
+    "entregas_sem_data_entrega": 5,
+    "clientes_sem_email": 1
+  }
+]

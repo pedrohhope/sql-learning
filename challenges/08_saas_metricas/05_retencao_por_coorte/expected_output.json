@@ -1,0 +1,34 @@
+[
+  {
+    "coorte": "2024-T1",
+    "clientes": 7,
+    "retidos_3m": 7,
+    "retidos_6m": 5,
+    "retencao_3m_pct": 100.0,
+    "retencao_6m_pct": 71.43
+  },
+  {
+    "coorte": "2024-T2",
+    "clientes": 7,
+    "retidos_3m": 7,
+    "retidos_6m": 6,
+    "retencao_3m_pct": 100.0,
+    "retencao_6m_pct": 85.71
+  },
+  {
+    "coorte": "2024-T3",
+    "clientes": 6,
+    "retidos_3m": 5,
+    "retidos_6m": 2,
+    "retencao_3m_pct": 83.33,
+    "retencao_6m_pct": 33.33
+  },
+  {
+    "coorte": "2024-T4",
+    "clientes": 10,
+    "retidos_3m": 9,
+    "retidos_6m": 9,
+    "retencao_3m_pct": 90.0,
+    "retencao_6m_pct": 90.0
+  }
+]

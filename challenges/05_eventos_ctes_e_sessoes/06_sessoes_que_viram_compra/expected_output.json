@@ -1,0 +1,20 @@
+[
+  {
+    "plataforma": "android",
+    "sessoes": 147,
+    "sessoes_com_compra": 8,
+    "pct_com_compra": 5.44
+  },
+  {
+    "plataforma": "ios",
+    "sessoes": 131,
+    "sessoes_com_compra": 15,
+    "pct_com_compra": 11.45
+  },
+  {
+    "plataforma": "web",
+    "sessoes": 157,
+    "sessoes_com_compra": 4,
+    "pct_com_compra": 2.55
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "mes": "2024-01-01",
+    "clientes_ativos": 3,
+    "mrr": 697.0
+  },
+  {
+    "mes": "2024-02-01",
+    "clientes_ativos": 5,
+    "mrr": 1295.0
+  },
+  {
+    "mes": "2024-03-01",
+    "clientes_ativos": 7,
+    "mrr": 1493.0
+  },
+  {
+    "mes": "2024-04-01",
+    "clientes_ativos": 9,
+    "mrr": 1891.0
+  },
+  {
+    "mes": "2024-05-01",
+    "clientes_ativos": 9,
+    "mrr": 1891.0
+  },
+  {
+    "mes": "2024-06-01",
+    "clientes_ativos": 13,
+    "mrr": 2887.0
+  },
+  {
+    "mes": "2024-07-01",
+    "clientes_ativos": 15,
+    "mrr": 3685.0
+  },
+  {
+    "mes": "2024-08-01",
+    "clientes_ativos": 14,
+    "mrr": 3386.0
+  },
+  {
+    "mes": "2024-09-01",
+    "clientes_ativos": 18,
+    "mrr": 5082.0
+  },
+  {
+    "mes": "2024-10-01",
+    "clientes_ativos": 21,
+    "mrr": 7779.0
+  },
+  {
+    "mes": "2024-11-01",
+    "clientes_ativos": 22,
+    "mrr": 8578.0
+  },
+  {
+    "mes": "2024-12-01",
+    "clientes_ativos": 23,
+    "mrr": 8677.0
+  },
+  {
+    "mes": "2025-01-01",
+    "clientes_ativos": 24,
+    "mrr": 10576.0
+  },
+  {
+    "mes": "2025-02-01",
+    "clientes_ativos": 25,
+    "mrr": 10675.0
+  },
+  {
+    "mes": "2025-03-01",
+    "clientes_ativos": 28,
+    "mrr": 12272.0
+  },
+  {
+    "mes": "2025-04-01",
+    "clientes_ativos": 28,
+    "mrr": 12272.0
+  },
+  {
+    "mes": "2025-05-01",
+    "clientes_ativos": 28,
+    "mrr": 12272.0
+  },
+  {
+    "mes": "2025-06-01",
+    "clientes_ativos": 27,
+    "mrr": 12673.0
+  }
+]

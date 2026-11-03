@@ -1,0 +1,29 @@
+[
+  {
+    "plataforma": "android",
+    "abriram": 10,
+    "viram_produto": 10,
+    "carrinho": 10,
+    "checkout": 5,
+    "compraram": 4,
+    "conversao_pct": 40.0
+  },
+  {
+    "plataforma": "ios",
+    "abriram": 10,
+    "viram_produto": 10,
+    "carrinho": 9,
+    "checkout": 7,
+    "compraram": 6,
+    "conversao_pct": 60.0
+  },
+  {
+    "plataforma": "web",
+    "abriram": 10,
+    "viram_produto": 10,
+    "carrinho": 10,
+    "checkout": 7,
+    "compraram": 2,
+    "conversao_pct": 20.0
+  }
+]

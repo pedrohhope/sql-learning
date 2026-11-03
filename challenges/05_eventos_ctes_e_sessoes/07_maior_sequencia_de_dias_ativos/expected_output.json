@@ -1,0 +1,182 @@
+[
+  {
+    "usuario": "Alícia",
+    "maior_sequencia": 3,
+    "inicio": "2025-03-13",
+    "fim": "2025-03-15"
+  },
+  {
+    "usuario": "Arthur",
+    "maior_sequencia": 5,
+    "inicio": "2025-03-12",
+    "fim": "2025-03-16"
+  },
+  {
+    "usuario": "Beatriz",
+    "maior_sequencia": 5,
+    "inicio": "2025-03-14",
+    "fim": "2025-03-18"
+  },
+  {
+    "usuario": "Bento",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-04",
+    "fim": "2025-03-05"
+  },
+  {
+    "usuario": "Caio",
+    "maior_sequencia": 1,
+    "inicio": "2025-03-20",
+    "fim": "2025-03-20"
+  },
+  {
+    "usuario": "Clara",
+    "maior_sequencia": 4,
+    "inicio": "2025-03-18",
+    "fim": "2025-03-21"
+  },
+  {
+    "usuario": "Diego",
+    "maior_sequencia": 6,
+    "inicio": "2025-03-14",
+    "fim": "2025-03-19"
+  },
+  {
+    "usuario": "Débora",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-03",
+    "fim": "2025-03-04"
+  },
+  {
+    "usuario": "Enzo",
+    "maior_sequencia": 3,
+    "inicio": "2025-03-13",
+    "fim": "2025-03-15"
+  },
+  {
+    "usuario": "Eva",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-03",
+    "fim": "2025-03-04"
+  },
+  {
+    "usuario": "Flávia",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-20",
+    "fim": "2025-03-21"
+  },
+  {
+    "usuario": "Fábio",
+    "maior_sequencia": 4,
+    "inicio": "2025-03-01",
+    "fim": "2025-03-04"
+  },
+  {
+    "usuario": "Gustavo",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-05",
+    "fim": "2025-03-06"
+  },
+  {
+    "usuario": "Hanna",
+    "maior_sequencia": 5,
+    "inicio": "2025-03-16",
+    "fim": "2025-03-20"
+  },
+  {
+    "usuario": "Ivan",
+    "maior_sequencia": 1,
+    "inicio": "2025-03-01",
+    "fim": "2025-03-01"
+  },
+  {
+    "usuario": "Joana",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-04",
+    "fim": "2025-03-05"
+  },
+  {
+    "usuario": "Kevin",
+    "maior_sequencia": 1,
+    "inicio": "2025-03-06",
+    "fim": "2025-03-06"
+  },
+  {
+    "usuario": "Lívia",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-03",
+    "fim": "2025-03-04"
+  },
+  {
+    "usuario": "Mateus",
+    "maior_sequencia": 3,
+    "inicio": "2025-03-05",
+    "fim": "2025-03-07"
+  },
+  {
+    "usuario": "Nina",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-05",
+    "fim": "2025-03-06"
+  },
+  {
+    "usuario": "Otto",
+    "maior_sequencia": 5,
+    "inicio": "2025-03-03",
+    "fim": "2025-03-07"
+  },
+  {
+    "usuario": "Priscila",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-04",
+    "fim": "2025-03-05"
+  },
+  {
+    "usuario": "Rafaela",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-06",
+    "fim": "2025-03-07"
+  },
+  {
+    "usuario": "Samuel",
+    "maior_sequencia": 3,
+    "inicio": "2025-03-03",
+    "fim": "2025-03-05"
+  },
+  {
+    "usuario": "Talita",
+    "maior_sequencia": 1,
+    "inicio": "2025-03-08",
+    "fim": "2025-03-08"
+  },
+  {
+    "usuario": "Ulisses",
+    "maior_sequencia": 3,
+    "inicio": "2025-03-02",
+    "fim": "2025-03-04"
+  },
+  {
+    "usuario": "Valéria",
+    "maior_sequencia": 2,
+    "inicio": "2025-03-15",
+    "fim": "2025-03-16"
+  },
+  {
+    "usuario": "Wagner",
+    "maior_sequencia": 1,
+    "inicio": "2025-03-05",
+    "fim": "2025-03-05"
+  },
+  {
+    "usuario": "Yara",
+    "maior_sequencia": 1,
+    "inicio": "2025-03-19",
+    "fim": "2025-03-19"
+  },
+  {
+    "usuario": "Zoe",
+    "maior_sequencia": 3,
+    "inicio": "2025-03-07",
+    "fim": "2025-03-09"
+  }
+]

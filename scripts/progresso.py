@@ -91,7 +91,7 @@ def main() -> None:
     print("Progresso por tópico:")
     for topic, data in report["topics"].items():
         bar = render_bar(data["done"], data["count"])
-        print(f"  [{bar}] {topic:<25} {data['done']}/{data['count']}")
+        print(f"  [{bar}] {topic:<34} {data['done']}/{data['count']}")
 
     suggestion = next_suggested_challenge()
     print()

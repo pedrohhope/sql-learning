@@ -1,0 +1,22 @@
+[
+  {
+    "pedido_id": 49,
+    "customer_id": 99,
+    "motivo": "cliente inexistente"
+  },
+  {
+    "pedido_id": 50,
+    "customer_id": 120,
+    "motivo": "cliente inexistente"
+  },
+  {
+    "pedido_id": 51,
+    "customer_id": 99,
+    "motivo": "cliente inexistente"
+  },
+  {
+    "pedido_id": 52,
+    "customer_id": null,
+    "motivo": "sem cliente"
+  }
+]
