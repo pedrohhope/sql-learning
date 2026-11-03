@@ -2766,17 +2766,17 @@ FROM categories;`;
         }
       },
       {
-        el: () => $("#ficha details.consultar"), prep: abrirDesafioDicas, popover: {
-          title: "Para consultar", side: "right", align: "start",
-          description: "Também começa fechado. Lista os assuntos de SQL que ajudam no desafio, cada um com exemplos na referência: " +
-            "o link abre só aquele trecho aqui mesmo, com um botão para voltar ao desafio."
-        }
-      },
-      {
         el: () => $("#ficha details.dica"), prep: abrirDesafioDicas, popover: {
           title: "Dica, só se precisar", side: "right", align: "start",
           description: "A partir do módulo 02, quase todo desafio tem uma dica. Ela começa <strong>fechada</strong> para você tentar " +
             "sozinho primeiro: clique nela quando quiser uma ajuda. Ela ensina o conceito, sem entregar a query."
+        }
+      },
+      {
+        el: () => $("#ficha details.consultar"), prep: abrirDesafioDicas, popover: {
+          title: "Para consultar", side: "right", align: "start",
+          description: "Também começa fechado. Lista os assuntos de SQL que ajudam no desafio, cada um com exemplos na referência: " +
+            "o link abre só aquele trecho aqui mesmo, com um botão para voltar ao desafio."
         }
       },
       {
