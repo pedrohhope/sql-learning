@@ -89,14 +89,17 @@ pytest challenges/01_select_basico/01_select_tudo -v
 
 - **[docs/referencia-sql.md](docs/referencia-sql.md)**: um exemplo curto de cada recurso
   usado nos desafios (JOINs, GROUP BY, CASE, datas, CTEs, window functions, padrões de
-  engenharia de dados...), com os erros mais comuns e links para a documentação oficial.
+  engenharia de dados...), com os erros mais comuns e links para o tutorial do W3Schools (ou a documentação do
+  SQLite, quando o W3Schools não cobre o assunto).
   Cada enunciado termina com uma seção **Para consultar** apontando para o que importa
   naquele desafio. No painel, o botão **Referência SQL** abre tudo sem sair da tela;
   clicar em "exemplos na referência" num enunciado abre só aquele trecho, com um botão
-  para voltar ao desafio. Links da documentação oficial (sqlite.org, Wikipedia, Kimball)
+  para voltar ao desafio. Links de documentação (W3Schools, sqlite.org, Wikipedia, Kimball)
   abrem numa webview dentro do painel — precisa de internet; o botão **Abrir no
-  navegador** fica sempre à mão. Dentro dela, ‹ e › (ou Alt + ← / Alt + →) voltam e
+  navegador** fica sempre à mão. Dentro da webview, ‹ e › (ou Alt + ← / Alt + →) voltam e
   avançam entre as páginas visitadas.
+  No enunciado, o bloco **Para consultar** já vem aberto e a **Dica** vem fechada (clique
+  para ver), as duas abaixo das tabelas do banco.
 - **[DB Browser for SQLite](https://sqlitebrowser.org/)**: programa gratuito para abrir e
   explorar um banco SQLite com interface gráfica.
 - **[sqlite3](https://www.sqlite.org/cli.html)**: o terminal oficial do SQLite.

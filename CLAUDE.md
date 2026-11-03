@@ -68,7 +68,9 @@ tests/                               # testes do próprio projeto
   passo: × ou Esc pausam e o tour volta ao recarregar; clicar fora não fecha
   (`overlayClickBehavior`); a área destacada aceita cliques (`disableActiveInteraction: false`).
   Mudou os passos de forma relevante → aumente `TOUR_VERSAO` para todos verem de novo.
-  Cada passo pode ter `prep` (abre o desafio, roda a demo) para funcionar ao retomar.
+  Cada passo pode ter `prep` (abre o desafio, roda a demo, abre a dica) para funcionar ao
+  retomar. O realce acompanha o tamanho do elemento (`ResizeObserver` + `tour.refresh()`),
+  então blocos que abrem/fecham durante um passo nunca ficam cortados.
 - Desafio novo aparece no painel automaticamente (lê `challenges/*/*/meta.json`
   e o título da 1ª linha do README: `# Desafio NN — Título`).
 
@@ -124,12 +126,16 @@ tests/                               # testes do próprio projeto
   só na linha "Documentação:" da própria referência. `tests/test_referencia.py` valida
   que toda âncora existe.
 - No painel, os parágrafos que começam com `**Dica:**` viram uma caixa "Dica" e a seção
-  "Para consultar" vira um bloco, os dois **fechados por padrão** (`dobraveis()` em
-  `painel.html`). O README não muda: escreva normalmente.
+  "Para consultar" vira um bloco (`dobraveis()` em `painel.html`): **Para consultar vem
+  aberto, a Dica vem fechada**. Ordem na tela: enunciado → Tabelas do banco → Para consultar → Dica.
+  O README não muda: escreva normalmente.
 - `docs/referencia-sql.md`: exemplos rodam no banco `loja` e **não podem resolver
   nenhum desafio**. Todo exemplo é executado pelo teste. Assunto novo usado em
-  desafio → seção nova na referência. Só links verificados (documentação do SQLite,
-  Kimball Group, Wikipedia).
+  desafio → seção nova na referência. Só links verificados. Na linha "Documentação:" a
+  preferência é o **W3Schools** (`https://www.w3schools.com/sql/...`; funções de texto,
+  número e NULL usam as páginas `func_mysql_*`); só vai para o SQLite o que o W3Schools
+  não cobre (window functions, CTE, subqueries, CROSS JOIN, STRFTIME/JULIANDAY). Fora
+  isso: Kimball Group e Wikipedia.
 
 ## Como escrever bons desafios
 

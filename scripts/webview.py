@@ -18,6 +18,7 @@ import urllib.request
 from urllib.parse import quote, urljoin, urlparse
 
 SITES_PERMITIDOS = {
+    "w3schools.com", "www.w3schools.com",
     "sqlite.org", "www.sqlite.org",
     "kimballgroup.com", "www.kimballgroup.com",
     "en.wikipedia.org", "pt.wikipedia.org",
@@ -31,6 +32,7 @@ _PERIGOSAS = re.compile(r"<(script|iframe|object|embed|noscript)\b.*?</\1\s*>|<(
                         re.I | re.S)
 _EVENTOS = re.compile(r"\son\w+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
 _LINK = re.compile(r"(<a\b[^>]*?\bhref\s*=\s*)([\"'])(.*?)\2", re.I | re.S)
+_EDITOR_ONLINE = re.compile(r"/(trysql|tryit|tryhtml)\w*\.asp$", re.I)
 _META_REFRESH = re.compile(r"<meta[^>]+http-equiv\s*=\s*[\"']?refresh[^>]*>", re.I)
 
 
@@ -69,6 +71,8 @@ def preparar(conteudo: str, url: str, base_webview: str, nonce: str | None = Non
         if href.startswith("#"):
             return m.group(0)  # âncora na própria página: deixa o navegador rolar
         absoluto = urljoin(url, href)
+        if _EDITOR_ONLINE.search(urlparse(absoluto).path):   # "Try it Yourself": precisa de JavaScript
+            return f'{antes}{aspas}{html.escape(absoluto, quote=True)}{aspas} target="_blank" rel="noopener"'
         if permitido(absoluto):
             pagina, _, frag = absoluto.partition("#")
             novo = base_webview + quote(pagina, safe="") + (f"#{frag}" if frag else "")

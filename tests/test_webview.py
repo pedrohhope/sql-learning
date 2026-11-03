@@ -24,6 +24,9 @@ PAGINA = """<html><head><title>x</title><script>alert(1)</script></head><body>
     ("https://sqlite.org/cli.html", True),
     ("https://pt.wikipedia.org/wiki/SQL", True),
     ("https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/", True),
+    ("https://www.w3schools.com/sql/sql_join_inner.asp", True),
+    ("https://w3schools.com/sql/", True),
+    ("https://www.w3schools.com.evil.test/sql/", False),
     ("http://www.sqlite.org/lang_select.html", False),   # só https
     ("https://sqlite.org.evil.test/", False),
     ("https://example.com/", False),
@@ -157,3 +160,35 @@ def test_link_da_referencia_aberto_direto_cai_no_painel(servidor):
     # o README aponta para ../../../docs/referencia-sql.md#...; aberto no painel, vira o próprio painel
     html = urllib.request.urlopen(servidor + "/docs/referencia-sql.md").read().decode()
     assert "<textarea" in html
+
+
+def test_try_it_yourself_do_w3schools_abre_no_navegador():
+    pagina = ('<head></head><a href="trysql.asp?filename=trysql_select_all">Try it Yourself</a> '
+              '<a href="sql_join_left.asp">LEFT JOIN</a>')
+    saida = webview.preparar(pagina, "https://www.w3schools.com/sql/sql_join_inner.asp", BASE)
+    assert 'href="https://www.w3schools.com/sql/trysql.asp?filename=trysql_select_all" target="_blank"' in saida
+    assert BASE + "https%3A%2F%2Fwww.w3schools.com%2Fsql%2Fsql_join_left.asp" in saida   # o resto continua na webview
+
+
+def test_todo_link_externo_da_referencia_abre_na_webview():
+    """Se um link novo da referência for de um site fora da lista, ele sairia do painel."""
+    import pathlib
+    import re
+    from urllib.parse import urlparse
+    md = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "referencia-sql.md").read_text(encoding="utf-8")
+    fora = sorted({u for u in re.findall(r"\]\((https?://[^)\s]+)\)", md) if not webview.permitido(u)})
+    assert not fora, "Adicione o site a SITES_PERMITIDOS (webview.py) ou troque o link: " + ", ".join(fora)
+
+
+def test_referencia_prefere_w3schools_e_so_usa_sqlite_onde_ele_nao_cobre():
+    import pathlib
+    import re
+    md = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "referencia-sql.md").read_text(encoding="utf-8")
+    secoes = re.split(r"^## ", md, flags=re.M)[1:]
+    com_sqlite = {s.splitlines()[0] for s in secoes
+                  if re.search(r"^Documentação:.*?(?=\n\n)", s, re.M | re.S) and
+                  "sqlite.org" in re.search(r"^Documentação:.*?(?=\n\n)", s, re.M | re.S).group(0)}
+    # assuntos que o W3Schools não tem
+    assert com_sqlite == {"CROSS JOIN", "Datas: DATE, STRFTIME e JULIANDAY", "Subqueries e EXISTS", "WITH (CTE)",
+                          "WITH RECURSIVE", "ROW_NUMBER, RANK e DENSE_RANK", "Agregações com OVER",
+                          "LAG e LEAD", "NTILE"}

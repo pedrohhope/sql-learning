@@ -5,10 +5,13 @@ no banco `loja`** e nenhum resolve um desafio — servem para lembrar a sintaxe 
 os erros mais comuns. Para testar, cole num editor do painel (`python
 scripts/painel.py`) ou no `sqlite3`.
 
-Os links "Documentação" levam à documentação oficial do SQLite, que é o banco
-usado aqui. Os conceitos (JOIN, GROUP BY, window functions...) funcionam igual
-no PostgreSQL, MySQL, BigQuery, Snowflake etc., com pequenas diferenças de
-funções de data e texto.
+Os links "Documentação" levam ao tutorial de SQL do **W3Schools** (em inglês, com
+exemplos curtos e fáceis de ler). Onde o W3Schools não cobre o assunto (window
+functions, CTEs, subqueries, `CROSS JOIN`, funções de data do SQLite) o link vai
+para a documentação oficial do **SQLite**, que é o banco usado aqui. Os exemplos do
+W3Schools usam MySQL ou SQL Server: o conceito é o mesmo, mas a sintaxe pode
+mudar (por exemplo `LIMIT` no lugar de `TOP`). Os conceitos funcionam igual no
+PostgreSQL, BigQuery, Snowflake etc., com pequenas diferenças de funções de data e texto.
 
 **Índice:**
 [SELECT, ORDER BY e LIMIT](#select-order-by-e-limit) ·
@@ -48,7 +51,9 @@ LIMIT 3;
 **Cuidado:** sem `ORDER BY` a ordem das linhas não é garantida. Em empates, coloque
 um segundo critério (`, name`) para a ordem ser sempre a mesma.
 
-Documentação: [SELECT](https://www.sqlite.org/lang_select.html)
+Documentação: [SELECT](https://www.w3schools.com/sql/sql_select.asp) ·
+[ORDER BY](https://www.w3schools.com/sql/sql_orderby.asp) ·
+[LIMIT](https://www.w3schools.com/sql/sql_top.asp)
 
 ## WHERE: filtros
 
@@ -64,9 +69,10 @@ WHERE city IN ('São Paulo', 'Curitiba')
 
 **Cuidado:** `= NULL` nunca é verdadeiro — use `IS NULL`. `BETWEEN` inclui as duas pontas.
 
-Documentação: [expressões](https://www.sqlite.org/lang_expr.html) ·
-[BETWEEN](https://www.sqlite.org/lang_expr.html#the_between_operator) ·
-[LIKE](https://www.sqlite.org/lang_expr.html#the_like_glob_regexp_match_and_extract_operators)
+Documentação: [WHERE](https://www.w3schools.com/sql/sql_where.asp) ·
+[IN](https://www.w3schools.com/sql/sql_in.asp) ·
+[BETWEEN](https://www.w3schools.com/sql/sql_between.asp) ·
+[LIKE](https://www.w3schools.com/sql/sql_like.asp)
 
 ## INNER JOIN
 
@@ -83,7 +89,7 @@ WHERE c.name = 'Livros';
 `orders` com `order_items`, cada pedido aparece uma vez **por item** — por isso
 `COUNT(*)` passa a contar itens e você precisa de `COUNT(DISTINCT o.id)`.
 
-Documentação: [FROM e JOIN](https://www.sqlite.org/lang_select.html)
+Documentação: [INNER JOIN](https://www.w3schools.com/sql/sql_join_inner.asp)
 
 ## LEFT JOIN
 
@@ -102,7 +108,7 @@ WHERE o.id IS NULL;
 apaga as linhas sem par e transforma o LEFT JOIN num INNER JOIN. Para manter, coloque
 a condição no `ON`.
 
-Documentação: [FROM e JOIN](https://www.sqlite.org/lang_select.html)
+Documentação: [LEFT JOIN](https://www.w3schools.com/sql/sql_join_left.asp)
 
 ## CROSS JOIN
 
@@ -135,7 +141,10 @@ GROUP BY city;
 `COUNT(*)` conta linhas; `COUNT(coluna)` ignora `NULL`; `COUNT(DISTINCT coluna)`
 conta valores diferentes.
 
-Documentação: [funções de agregação](https://www.sqlite.org/lang_aggfunc.html)
+Documentação: [GROUP BY](https://www.w3schools.com/sql/sql_groupby.asp) ·
+[COUNT](https://www.w3schools.com/sql/sql_count.asp) ·
+[SUM](https://www.w3schools.com/sql/sql_sum.asp) ·
+[AVG](https://www.w3schools.com/sql/sql_avg.asp)
 
 ## HAVING
 
@@ -149,7 +158,7 @@ GROUP BY city
 HAVING COUNT(*) >= 2;
 ```
 
-Documentação: [SELECT (GROUP BY e HAVING)](https://www.sqlite.org/lang_select.html)
+Documentação: [HAVING](https://www.w3schools.com/sql/sql_having.asp)
 
 ## CASE WHEN e matrizes
 
@@ -171,7 +180,7 @@ GROUP BY c.city;
 para pegar um valor com `MAX`/`AVG` (e deixar a célula vazia quando não houver),
 deixe sem `ELSE`.
 
-Documentação: [CASE](https://www.sqlite.org/lang_expr.html#the_case_expression)
+Documentação: [CASE](https://www.w3schools.com/sql/sql_case.asp)
 
 ## NULL, COALESCE e NULLIF
 
@@ -186,8 +195,9 @@ FROM customers
 LIMIT 2;
 ```
 
-Documentação: [COALESCE e NULLIF](https://www.sqlite.org/lang_corefunc.html) ·
-[como o SQLite trata NULL](https://www.sqlite.org/nulls.html)
+Documentação: [valores NULL](https://www.w3schools.com/sql/sql_null_values.asp) ·
+[COALESCE](https://www.w3schools.com/sql/func_mysql_coalesce.asp) ·
+[NULLIF](https://www.w3schools.com/sql/func_mysql_nullif.asp)
 
 ## Texto: TRIM, LOWER, UPPER e SUBSTR
 
@@ -202,7 +212,10 @@ SELECT '  Ana  ' AS original,
 **Cuidado:** no SQLite, `LOWER`/`UPPER` só mudam letras sem acento (`'SÃO'` vira `'sÃo'`).
 `||` concatena texto.
 
-Documentação: [funções de texto](https://www.sqlite.org/lang_corefunc.html)
+Documentação: [TRIM](https://www.w3schools.com/sql/func_mysql_trim.asp) ·
+[LOWER](https://www.w3schools.com/sql/func_mysql_lower.asp) ·
+[UPPER](https://www.w3schools.com/sql/func_mysql_upper.asp) ·
+[SUBSTR](https://www.w3schools.com/sql/func_mysql_substr.asp)
 
 ## Datas: DATE, STRFTIME e JULIANDAY
 
@@ -223,7 +236,8 @@ LIMIT 3;
 `(STRFTIME('%s', fim) - STRFTIME('%s', inicio)) / 60.0` — é exato, sem casas
 decimais estranhas.
 
-Documentação: [funções de data](https://www.sqlite.org/lang_datefunc.html)
+Documentação: [datas no SQL](https://www.w3schools.com/sql/sql_dates.asp) ·
+[STRFTIME e JULIANDAY (só no SQLite)](https://www.sqlite.org/lang_datefunc.html)
 
 ## ROUND e divisão inteira
 
@@ -236,7 +250,7 @@ SELECT 7 / 2 AS inteira,             -- 3   (inteiro / inteiro = inteiro!)
 **Cuidado:** para percentual, multiplique por `100.0` (com ponto) **antes** de
 dividir. E arredonde só no final: somar valores já arredondados acumula erro.
 
-Documentação: [ROUND](https://www.sqlite.org/lang_corefunc.html)
+Documentação: [ROUND](https://www.w3schools.com/sql/func_mysql_round.asp)
 
 ## Subqueries e EXISTS
 
@@ -258,8 +272,8 @@ WHERE EXISTS (
 );
 ```
 
-Documentação: [subqueries](https://www.sqlite.org/lang_expr.html#subquery_expressions) ·
-[EXISTS](https://www.sqlite.org/lang_expr.html#the_exists_operator)
+Documentação: [EXISTS](https://www.w3schools.com/sql/sql_exists.asp) ·
+[subqueries no SQLite](https://www.sqlite.org/lang_expr.html#subquery_expressions)
 
 ## WITH (CTE)
 
@@ -384,7 +398,8 @@ SELECT 'pedidos', COUNT(*) FROM orders
 ORDER BY tabela;
 ```
 
-Documentação: [SELECT composto](https://www.sqlite.org/lang_select.html)
+Documentação: [UNION ALL](https://www.w3schools.com/sql/sql_union_all.asp) ·
+[UNION](https://www.w3schools.com/sql/sql_union.asp)
 
 ## Padrões de engenharia de dados
 
@@ -455,5 +470,7 @@ Leitura: [churn rate](https://en.wikipedia.org/wiki/Churn_rate) ·
 - **[sqlite3 (linha de comando)](https://www.sqlite.org/cli.html)** — o terminal oficial
   do SQLite. `.read data/loja/schema.sql`, `.read data/loja/seed.sql` e depois
   `.mode table` para ver os resultados em tabela.
+- **[Tutorial de SQL do W3Schools](https://www.w3schools.com/sql/)** — explicações curtas
+  com exemplos, em inglês. Os exemplos são de MySQL/SQL Server: confira a sintaxe no SQLite.
 - **[Documentação do SQLite](https://www.sqlite.org/lang.html)** — a referência completa
   da linguagem.
