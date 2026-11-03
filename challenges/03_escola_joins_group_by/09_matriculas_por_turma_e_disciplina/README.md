@@ -16,3 +16,10 @@ São 4 turmas × 8 disciplinas = **32 linhas**. Ordene por `turma` e depois `dis
 **Tabelas:** `classes`, `courses`, `students`, `enrollments`
 
 **Dica:** `CROSS JOIN` gera todas as combinações. Depois, as matrículas entram com `LEFT JOIN` (um `INNER JOIN` aqui apagaria as combinações vazias). `COUNT(coluna)` não conta `NULL`.
+
+## Para consultar
+
+- **LEFT JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#left-join)
+- **CROSS JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#cross-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

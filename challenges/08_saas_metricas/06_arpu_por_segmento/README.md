@@ -17,3 +17,12 @@ Ordene por `arpu` (maior primeiro).
 **Tabelas:** `subscriptions`, `customers`
 
 **Dica:** Filtre as assinaturas ativas na data com a regra de sempre e agrupe pelo atributo do cliente.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **ROUND e divisão inteira**: [exemplos na referência](../../../docs/referencia-sql.md#round-e-divisão-inteira)
+- **Métricas de produto**: [exemplos na referência](../../../docs/referencia-sql.md#métricas-de-produto)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

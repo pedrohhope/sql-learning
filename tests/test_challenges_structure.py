@@ -69,3 +69,22 @@ def test_expected_output_is_non_empty_list_of_rows(challenge_dir):
     assert isinstance(expected, list) and expected, "expected_output.json vazio"
     columns = list(expected[0].keys())
     assert all(list(row.keys()) == columns for row in expected), "linhas com colunas diferentes"
+
+
+@pytest.mark.parametrize("challenge_dir", CHALLENGE_DIRS, ids=_id)
+def test_readme_tem_secao_para_consultar(challenge_dir):
+    if challenge_dir.parent.name in LEGACY_MODULES:
+        pytest.skip("módulo legado")
+    readme = (challenge_dir / "README.md").read_text(encoding="utf-8")
+
+    assert "\n## Para consultar\n" in readme, "Falta a seção '## Para consultar' no fim do README"
+    assert "docs/referencia-sql.md#" in readme
+
+
+@pytest.mark.parametrize("challenge_dir", [d for d in CHALLENGE_DIRS if d.parent.name not in LEGACY_MODULES],
+                         ids=lambda d: f"{d.parent.name}/{d.name}")
+def test_para_consultar_so_aponta_para_a_referencia(challenge_dir):
+    readme = (challenge_dir / "README.md").read_text(encoding="utf-8")
+    secao = readme.split("\n## Para consultar\n", 1)[1]
+    externos = [l for l in secao.splitlines() if l.startswith("- ") and "](http" in l]
+    assert not externos, "Links externos ficam só na referência (linha 'Documentação:'): " + externos[0]

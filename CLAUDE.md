@@ -45,6 +45,30 @@ tests/                               # testes do próprio projeto
   conta as linhas de cada etapa. Formas não suportadas (UNION, SELECT sem FROM)
   mostram só o resultado. Todo gabarito novo deve rodar em todas as etapas sem
   erro — confira ao criar desafios.
+- Links nos enunciados: `../../../docs/referencia-sql.md#ancora` abre o trecho da
+  referência no painel (com "Voltar ao desafio"); links `https` de sites em
+  `SITES_PERMITIDOS` (`scripts/webview.py`) abrem na webview interna. A webview é um
+  proxy só de leitura: remove scripts/iframes/eventos, reescreve links e é servida
+  com CSP `sandbox` (sem `allow-same-origin`) + `script-src 'nonce-…'`: só roda o
+  script de aviso injetado pelo painel, que manda `postMessage` quando a página
+  carrega ou um link troca de página (botões ‹ › e carregamento). Site novo nos READMEs → adicione à lista
+  e a `tests/test_webview.py`; o resto abre em nova aba.
+- Aba "Desempenho" (`scripts/desempenho.py`): instruções da VM do SQLite
+  (determinísticas) + mediana do tempo, sua query x gabarito. Nunca vira critério
+  de aprovação. Ao criar desafios ou mudar dados, rode `python scripts/desempenho.py`
+  para atualizar `data/desempenho_gabarito.json` (o teste acusa se esquecer).
+- Bibliotecas de terceiros do painel ficam em `scripts/vendor/` (com a licença) e são
+  servidas por `/vendor/<arquivo>` (lista `VENDOR` em `painel.py`) — nada de CDN, o painel
+  precisa funcionar offline. Hoje: Driver.js 1.10.2 (MIT), usado no tour.
+- Tour inicial (`TOUR_PASSOS` em `painel.html`): usa `01_select_basico/01_select_tudo`
+  e escreve no editor um exemplo que falha e um que passa (o answer.sql, se já resolve;
+  senão um exemplo comentado). O editor volta ao conteúdo original quando o tour fecha
+  e os exemplos nunca viram rascunho. Estado em
+  `localStorage["painel:tour"]` = `{status: andamento|concluido, passo, versao}`. Só termina no último
+  passo: × ou Esc pausam e o tour volta ao recarregar; clicar fora não fecha
+  (`overlayClickBehavior`); a área destacada aceita cliques (`disableActiveInteraction: false`).
+  Mudou os passos de forma relevante → aumente `TOUR_VERSAO` para todos verem de novo.
+  Cada passo pode ter `prep` (abre o desafio, roda a demo) para funcionar ao retomar.
 - Desafio novo aparece no painel automaticamente (lê `challenges/*/*/meta.json`
   e o título da 1ª linha do README: `# Desafio NN — Título`).
 
@@ -87,7 +111,25 @@ tests/                               # testes do próprio projeto
   **Tabelas:** `t1`, `t2`
 
   **Dica:** uma dica que ensine o conceito, sem entregar a query.
+
+  ## Para consultar
+
+  - **Assunto**: [exemplos na referência](../../../docs/referencia-sql.md#ancora)
+
+  Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)
   ```
+- A seção **Para consultar** (obrigatória fora do módulo legado) lista no máximo 6
+  assuntos que o gabarito usa, priorizando os mais específicos do desafio, cada um com
+  a âncora em `docs/referencia-sql.md` — **sem link externo**: a documentação oficial fica
+  só na linha "Documentação:" da própria referência. `tests/test_referencia.py` valida
+  que toda âncora existe.
+- No painel, os parágrafos que começam com `**Dica:**` viram uma caixa "Dica" e a seção
+  "Para consultar" vira um bloco, os dois **fechados por padrão** (`dobraveis()` em
+  `painel.html`). O README não muda: escreva normalmente.
+- `docs/referencia-sql.md`: exemplos rodam no banco `loja` e **não podem resolver
+  nenhum desafio**. Todo exemplo é executado pelo teste. Assunto novo usado em
+  desafio → seção nova na referência. Só links verificados (documentação do SQLite,
+  Kimball Group, Wikipedia).
 
 ## Como escrever bons desafios
 

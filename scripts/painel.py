@@ -17,6 +17,7 @@ import json
 import os
 import pathlib
 import re
+import secrets
 import socket
 import sqlite3
 import sys
@@ -29,11 +30,16 @@ from urllib.parse import parse_qs, urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scripts import webview  # noqa: E402
 from scripts.caminho import etapas  # noqa: E402
 from scripts.progresso import LEVELS, level_for_points  # noqa: E402
+from scripts import desempenho  # noqa: E402
 from support.runner import _normalize_row, _row_sort_key, assert_same_result, run_query  # noqa: E402
 
 HTML_FILE = pathlib.Path(__file__).with_name("painel.html")
+VENDOR_DIR = pathlib.Path(__file__).resolve().parent / "vendor"
+# bibliotecas guardadas no repositório (o painel funciona sem internet)
+VENDOR = {"driver.js.iife.js": "text/javascript; charset=utf-8", "driver.css": "text/css; charset=utf-8"}
 QUERY_TIMEOUT_S = 5.0
 MAX_ROWS_SHOWN = 500
 AMOSTRA = 6  # linhas de exemplo por etapa no "caminho dos dados"
@@ -158,6 +164,12 @@ class Painel:
         info["tabelas"] = self.schema(info["dominio"])
         return info
 
+    def reference(self) -> dict:
+        f = self.root / "docs" / "referencia-sql.md"
+        if not f.is_file():
+            raise KeyError("A referência docs/referencia-sql.md não foi encontrada.")
+        return {"markdown": f.read_text(encoding="utf-8")}
+
     def schema(self, domain: str) -> list[dict]:
         if not (self.root / "data" / domain / "schema.sql").is_file():
             raise KeyError(f"Banco não encontrado: {domain}")
@@ -199,7 +211,33 @@ class Painel:
         res = self._check(d, info, sql)
         if res["status"] not in ("certo", "errado"):
             return res
-        return self._explain(res, info["ordenado"])
+        saida = self._explain(res, info["ordenado"])
+        saida["desempenho"] = self._desempenho(info, sql)
+        arquivo = d / "answer.sql"
+        if res["status"] == "certo" and arquivo.exists() and self._mesma_query(arquivo.read_text(encoding="utf-8"), sql):
+            saida["ja_salvo"] = True                 # nada para salvar: mostra direto o passo do git
+            saida.update(self._git(info))
+        return saida
+
+    def _desempenho(self, info: dict, sql: str) -> dict:
+        """Tempo e instruções da query do aluno x gabarito. Só informativo."""
+        abrir = lambda: self._fresh_db(info["dominio"])  # noqa: E731
+        try:
+            sua = desempenho.medir(abrir, sql)
+        except sqlite3.Error:
+            return {"sua": None, "gabarito": None,
+                    "aviso": "Não deu para medir: a query demorou demais quando contada passo a passo."}
+        gabarito = None
+        ref = desempenho.carregar().get(info["id"])
+        arquivo = self.root / "solutions" / info["modulo"] / f"{info['slug']}.sql"
+        if arquivo.is_file():                       # máquina do mentor: mede de verdade
+            gabarito = {**desempenho.medir(abrir, arquivo.read_text(encoding="utf-8")), "fonte": "medido"}
+        elif ref:
+            # sem o gabarito aqui: instruções vêm do arquivo; o tempo é estimado na proporção
+            estimado = sua["ms"] * ref / sua["instrucoes"] if sua["instrucoes"] else None
+            gabarito = {"instrucoes": ref, "ms": round(estimado, 3) if estimado is not None else None,
+                        "fonte": "estimado"}
+        return {"sua": sua, "gabarito": gabarito}
 
     @staticmethod
     def _explain(res: dict, ordered: bool) -> dict:
@@ -284,10 +322,19 @@ class Painel:
             return {"salvo": False, "erro": "A query ainda não está certa — só respostas corretas vão para o answer.sql."}
         text = sql.strip() + "\n"
         (d / "answer.sql").write_text(text, encoding="utf-8", newline="\n")
+        return {"salvo": True, **self._git(info)}
+
+    @staticmethod
+    def _mesma_query(a: str, b: str) -> bool:
+        """Compara ignorando fim de linha (CRLF do Windows) e espaços nas pontas."""
+        norm = lambda s: "\n".join(l.rstrip() for l in s.replace("\r\n", "\n").strip().split("\n"))  # noqa: E731
+        return norm(a) == norm(b)
+
+    @staticmethod
+    def _git(info: dict) -> dict:
         rel = f"challenges/{info['modulo']}/{info['slug']}/answer.sql"
         branch = f"desafio-{info['modulo'].split('_', 1)[0]}-{info['slug'].replace('_', '-')}"
         return {
-            "salvo": True,
             "arquivo": rel,
             "git": [
                 "git checkout main",
@@ -321,10 +368,21 @@ def make_handler(painel: Painel):
             url = urlparse(self.path)
             q = parse_qs(url.query)
             try:
-                if url.path == "/":
+                if url.path == "/" or url.path.endswith("/referencia-sql.md"):
+                    # /docs/referencia-sql.md (link aberto em aba nova) também cai no painel,
+                    # que abre a referência na seção do #
                     return self._send(200, HTML_FILE.read_bytes(), "text/html; charset=utf-8")
+                if url.path.startswith("/vendor/"):
+                    nome = url.path.rsplit("/", 1)[-1]
+                    if url.path.count("/") != 2 or nome not in VENDOR:
+                        return self._json(404, {"erro": "Arquivo não encontrado."})
+                    return self._send(200, (VENDOR_DIR / nome).read_bytes(), VENDOR[nome])
+                if url.path == "/webview":
+                    return self._webview(q.get("url", [""])[0])
                 if url.path == "/api/preferencias":
                     return self._json(200, painel.get_prefs())
+                if url.path == "/api/referencia":
+                    return self._json(200, painel.reference())
                 if url.path == "/api/desafios":
                     return self._json(200, painel.list_challenges())
                 if url.path == "/api/desafio":
@@ -332,6 +390,29 @@ def make_handler(painel: Painel):
                 return self._json(404, {"erro": "Rota não encontrada."})
             except KeyError as e:
                 return self._json(404, {"erro": str(e.args[0])})
+
+        def _webview(self, alvo: str):
+            host = self.headers.get("Host") or f"127.0.0.1:{self.server.server_address[1]}"
+            if urlparse(f"http://{host}").hostname not in ("127.0.0.1", "localhost"):
+                host = f"127.0.0.1:{self.server.server_address[1]}"
+            nonce = secrets.token_urlsafe(16)
+            try:
+                corpo = webview.preparar(webview.buscar(alvo), alvo, f"http://{host}/webview?url=", nonce)
+                codigo = 200
+            except ValueError as e:
+                corpo, codigo = webview.pagina_de_erro(str(e), alvo), 502
+            dados = corpo.encode("utf-8")
+            self.send_response(codigo)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(dados)))
+            # o conteúdo é de terceiros: roda isolado (origem opaca, sem acesso ao painel) e
+            # só o nosso script de aviso, com nonce, pode rodar — os da página foram removidos
+            self.send_header("Content-Security-Policy",
+                             "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; "
+                             f"script-src 'nonce-{nonce}'; object-src 'none'; frame-src 'none'")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(dados)
 
         def do_POST(self):
             # só aceita chamadas vindas do próprio painel

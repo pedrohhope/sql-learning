@@ -1,479 +1,2049 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SQL Learning</title>
-<script>
-  try { document.documentElement.dataset.tema = localStorage.getItem("painel:tema") === "claro" ? "claro" : "escuro"; }
-  catch { document.documentElement.dataset.tema = "escuro"; }
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root, [data-tema="escuro"] {
-    color-scheme: dark;
-    --bg: #0E1117;
-    --surface: #161A22;
-    --surface-2: #1C212B;
-    --line: #262C38;
-    --line-strong: #353D4C;
-    --ink: #E7EAF0;
-    --ink-2: #AEB6C4;
-    --ink-3: #737D8F;
-    --accent: #7C6CF2;
-    --accent-hover: #8E80F5;
-    --accent-ink: #B4AAFF;
-    --accent-soft: rgba(124, 108, 242, .16);
-    --ok: #2FBF71;
-    --ok-ink: #6FDCA1;
-    --ok-soft: rgba(47, 191, 113, .12);
-    --ok-line: rgba(47, 191, 113, .35);
-    --warn: #E5A13A;
-    --err: #EF5E68;
-    --err-ink: #FF9AA1;
-    --err-soft: rgba(239, 94, 104, .13);
-    --row-ok: rgba(47, 191, 113, .07);
-    --facil: #6FDCA1; --medio: #F2C26B; --dificil: #FF9AA1;
-    --sombra: 0 1px 2px rgba(0, 0, 0, .4);
-    --editor-bg: #0B0E13;
-    --editor-gutter: #090B0F;
-    --editor-line: #1F2530;
-  }
-  [data-tema="claro"] {
-    color-scheme: light;
-    --bg: #F5F6F8;
-    --surface: #FFFFFF;
-    --surface-2: #F9FAFB;
-    --line: #E3E6EB;
-    --line-strong: #CDD2DA;
-    --ink: #172033;
-    --ink-2: #4A5568;
-    --ink-3: #8A94A6;
-    --accent: #5B4BDB;
-    --accent-hover: #4C3DC9;
-    --accent-ink: #5B4BDB;
-    --accent-soft: #EEECFC;
-    --ok: #12A150;
-    --ok-ink: #0E6E38;
-    --ok-soft: #E6F6EC;
-    --ok-line: #BFE6CD;
-    --warn: #D97706;
-    --err: #DC3545;
-    --err-ink: #9F1D2A;
-    --err-soft: #FDECEE;
-    --row-ok: #F3FBF6;
-    --facil: #17794A; --medio: #A15C07; --dificil: #B4232F;
-    --sombra: 0 1px 2px rgba(23, 32, 51, .08);
-    --editor-bg: #161B26;
-    --editor-gutter: #11151E;
-    --editor-line: #232A38;
-  }
-  :root {
-    --editor-ink: #D6DCE8;
-    --editor-mute: #8B95A9;
-    --ui: "Geist", "Segoe UI", system-ui, sans-serif;
-    --mono: "Geist Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
-    --r: 10px;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    font: 15px/1.55 var(--ui); color: var(--ink); background: var(--bg);
-    display: grid; grid-template-rows: auto 1fr; -webkit-font-smoothing: antialiased;
-  }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Learning</title>
+  <script>
+    try { document.documentElement.dataset.tema = localStorage.getItem("painel:tema") === "claro" ? "claro" : "escuro"; }
+    catch { document.documentElement.dataset.tema = "escuro"; }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/driver.css">
+  <style>
+    :root,
+    [data-tema="escuro"] {
+      color-scheme: dark;
+      --bg: #0E1117;
+      --surface: #161A22;
+      --surface-2: #1C212B;
+      --line: #262C38;
+      --line-strong: #353D4C;
+      --ink: #E7EAF0;
+      --ink-2: #AEB6C4;
+      --ink-3: #737D8F;
+      --accent: #7C6CF2;
+      --accent-hover: #8E80F5;
+      --accent-ink: #B4AAFF;
+      --accent-soft: rgba(124, 108, 242, .16);
+      --ok: #2FBF71;
+      --ok-ink: #6FDCA1;
+      --ok-soft: rgba(47, 191, 113, .12);
+      --ok-line: rgba(47, 191, 113, .35);
+      --warn: #E5A13A;
+      --err: #EF5E68;
+      --err-ink: #FF9AA1;
+      --err-soft: rgba(239, 94, 104, .13);
+      --row-ok: rgba(47, 191, 113, .07);
+      --facil: #6FDCA1;
+      --medio: #F2C26B;
+      --dificil: #FF9AA1;
+      --sombra: 0 1px 2px rgba(0, 0, 0, .4);
+      --editor-bg: #0B0E13;
+      --editor-gutter: #090B0F;
+      --editor-line: #1F2530;
+    }
 
-  /* ---------- topo ---------- */
-  header.topo {
-    display: flex; align-items: center; gap: 20px; padding: 0 20px; height: 56px;
-    background: var(--surface); border-bottom: 1px solid var(--line);
-  }
-  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
-  .logo {
-    width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff;
-    display: grid; place-items: center; font: 600 12px var(--mono);
-  }
-  .progresso { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-2); }
-  .nivel { font-weight: 600; color: var(--ink); }
-  .barra { width: 200px; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .barra i { display: block; height: 100%; background: var(--accent); width: 0; border-radius: 99px; transition: width .6s ease; }
-  .pts { font-variant-numeric: tabular-nums; }
-  .tema { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
-  .tema button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 4px 10px; border-radius: 6px; font-size: 13px; color: var(--ink-3); }
-  .tema button:hover { color: var(--ink); }
-  .tema button[aria-checked="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--sombra); }
-  body, .painel, header.topo { transition: background-color .2s, border-color .2s, color .2s; }
+    [data-tema="claro"] {
+      color-scheme: light;
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-2: #F9FAFB;
+      --line: #E3E6EB;
+      --line-strong: #CDD2DA;
+      --ink: #172033;
+      --ink-2: #4A5568;
+      --ink-3: #8A94A6;
+      --accent: #5B4BDB;
+      --accent-hover: #4C3DC9;
+      --accent-ink: #5B4BDB;
+      --accent-soft: #EEECFC;
+      --ok: #12A150;
+      --ok-ink: #0E6E38;
+      --ok-soft: #E6F6EC;
+      --ok-line: #BFE6CD;
+      --warn: #D97706;
+      --err: #DC3545;
+      --err-ink: #9F1D2A;
+      --err-soft: #FDECEE;
+      --row-ok: #F3FBF6;
+      --facil: #17794A;
+      --medio: #A15C07;
+      --dificil: #B4232F;
+      --sombra: 0 1px 2px rgba(23, 32, 51, .08);
+      --editor-bg: #161B26;
+      --editor-gutter: #11151E;
+      --editor-line: #232A38;
+    }
 
-  /* ---------- layout ---------- */
-  .bancada {
-    display: grid; grid-template-columns: 300px minmax(340px, 1fr) minmax(420px, 1.3fr);
-    gap: 12px; padding: 12px; min-height: 0;
-  }
-  .bancada > * { min-width: 0; min-height: 0; }
-  .painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    :root {
+      --editor-ink: #D6DCE8;
+      --editor-mute: #8B95A9;
+      --ui: "Geist", "Segoe UI", system-ui, sans-serif;
+      --mono: "Geist Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+      --r: 10px;
+    }
 
-  /* ---------- lista ---------- */
-  aside.lista { overflow: auto; padding: 8px; }
-  .modulo + .modulo { margin-top: 4px; }
-  .modulo > button {
-    width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px;
-    padding: 10px; border: 0; background: none; text-align: left; border-radius: 8px;
-  }
-  .modulo > button:hover { background: var(--surface-2); }
-  .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform .15s; }
-  .modulo[data-fechado="0"] .chev { transform: rotate(90deg); }
-  .modulo-nome { font-weight: 600; font-size: 14px; }
-  .modulo-nome small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; }
-  .modulo-cont { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
-  .modulo-cont.completo { color: var(--ok-ink); border-color: var(--ok-line); background: var(--ok-soft); }
-  .modulo ol { list-style: none; margin: 2px 0 6px; padding: 0; }
-  .modulo[data-fechado="1"] ol { display: none; }
-  .modulo li button {
-    width: 100%; display: flex; gap: 10px; align-items: center; text-align: left;
-    padding: 7px 10px 7px 12px; border: 0; background: none; border-radius: 8px; font-size: 14px; color: var(--ink-2);
-  }
-  .modulo li button:hover { background: var(--surface-2); color: var(--ink); }
-  .modulo li button[aria-current="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
-  .num { font-family: var(--mono); font-size: 12px; color: var(--ink-3); min-width: 18px; }
-  .modulo li button[aria-current="true"] .num { color: var(--accent-ink); }
-  .tit { flex: 1; }
-  .sit { flex: none; width: 16px; height: 16px; }
+    * {
+      box-sizing: border-box;
+    }
 
-  /* ---------- enunciado ---------- */
-  section.enunciado { overflow: auto; padding: 28px 32px 40px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .chip { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); }
-  .chip.facil, .chip.medio, .chip.dificil { color: var(--c); border-color: color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 11%, transparent); }
-  .chip.facil { --c: var(--facil); }
-  .chip.medio { --c: var(--medio); }
-  .chip.dificil { --c: var(--dificil); }
-  .chip.feito { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-ink); }
-  .md { max-width: 70ch; }
-  .md h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 16px; }
-  .md h2, .md h3 { font-size: 17px; margin: 24px 0 8px; }
-  .md p { margin: 0 0 12px; color: var(--ink-2); }
-  .md li { color: var(--ink-2); margin-bottom: 4px; }
-  .md strong { color: var(--ink); }
-  .md code { font-family: var(--mono); font-size: .85em; background: var(--surface-2); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; color: var(--ink); }
-  .md pre { background: var(--editor-bg); color: var(--editor-ink); padding: 12px 14px; border-radius: 8px; overflow: auto; }
-  .md pre code { background: none; border: 0; color: inherit; }
-  .md table { border-collapse: separate; border-spacing: 0; margin: 4px 0 16px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: 100%; }
-  .md th, .md td { padding: 7px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-  .md tr:last-child td { border-bottom: 0; }
-  .md th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--ink-2); }
-  .md td { color: var(--ink-2); }
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
 
-  details.esquema { max-width: 70ch; margin-top: 28px; border: 1px solid var(--line); border-radius: var(--r); }
-  details.esquema summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
-  details.esquema summary::-webkit-details-marker { display: none; }
-  details.esquema[open] summary .chev { transform: rotate(90deg); }
-  .tabelas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 0 16px 16px; }
-  .tabela-esq { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .tabela-esq header { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); font: 500 13px var(--mono); }
-  .tabela-esq header small { font: 12px var(--ui); color: var(--ink-3); }
-  .tabela-esq ul { list-style: none; margin: 0; padding: 6px 10px 8px; font: 12.5px/1.7 var(--mono); }
-  .tabela-esq li { display: flex; justify-content: space-between; gap: 8px; }
-  .tabela-esq li span { color: var(--ink-3); }
-  .tabela-esq li.pk { color: var(--accent-ink); }
+    body {
+      font: 15px/1.55 var(--ui);
+      color: var(--ink);
+      background: var(--bg);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* ---------- trabalho ---------- */
-  section.trabalho { display: grid; grid-template-rows: minmax(200px, 44%) 1fr; gap: 12px; background: none; border: 0; overflow: visible; }
-  .editor-box { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); background: var(--editor-bg); border-radius: var(--r); overflow: hidden; min-height: 0; }
-  .editor-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--editor-gutter); border-bottom: 1px solid var(--editor-line); }
-  .editor-bar .arquivo { font: 12.5px var(--mono); color: var(--editor-mute); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .editor-bar .espaco { flex: 1; }
-  .atalho { font-size: 12px; color: var(--editor-mute); white-space: nowrap; }
-  .atalho kbd { font: 11px var(--mono); border: 1px solid #2E3647; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: #C5CCDA; background: rgba(255,255,255,.04); }
-  .btn { border: 1px solid var(--line-strong); background: var(--surface); padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-  .btn:hover:not(:disabled) { border-color: var(--ink-3); }
-  .btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.primario:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn.escuro { background: #232A38; border-color: #2E3647; color: #E3E7EF; }
-  .btn.escuro:hover:not(:disabled) { border-color: #4A5468; }
-  .btn.sucesso { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .btn:disabled { opacity: .4; cursor: not-allowed; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-  .code { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 0; overflow: hidden; }
-  .gutter { padding: 14px 10px 14px 14px; font: 13.5px/1.65 var(--mono); color: #4E586C; text-align: right; user-select: none; background: var(--editor-bg); overflow: hidden; white-space: pre; }
-  .code-area { position: relative; min-width: 0; min-height: 0; }
-  .code-area pre, .code-area textarea {
-    position: absolute; inset: 0; margin: 0; padding: 14px 16px 14px 6px; border: 0;
-    font: 13.5px/1.65 var(--mono); white-space: pre; overflow: auto; tab-size: 4;
-  }
-  .code-area pre { color: var(--editor-ink); pointer-events: none; }
-  .code-area textarea { resize: none; background: transparent; color: transparent; caret-color: #fff; outline: none; }
-  .code-area textarea::selection { background: rgba(124, 108, 255, .35); }
-  .code-area textarea::placeholder { color: #4E586C; }
-  .tk-kw { color: #A99BFF; font-weight: 500; }
-  .tk-fn { color: #6FC8F2; }
-  .tk-str { color: #F2C66F; }
-  .tk-num { color: #F59E8B; }
-  .tk-com { color: #5E6A80; font-style: italic; }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
 
-  .resultado { overflow: auto; padding: 16px 18px 28px; }
-  .placeholder { color: var(--ink-3); display: grid; place-items: center; height: 100%; text-align: center; font-size: 14px; }
-  .banner { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
-  .banner svg { flex: none; margin-top: 2px; }
-  .banner.ok { background: var(--ok-soft); color: var(--ok-ink); }
-  .banner.erro { background: var(--err-soft); color: var(--err-ink); }
-  .banner .corpo { flex: 1; }
-  .banner strong { display: block; color: inherit; }
-  .banner ul { margin: 4px 0 0; padding-left: 18px; }
-  .banner pre { margin: 6px 0 0; white-space: pre-wrap; font: 12.5px var(--mono); }
-  .banner .btn { flex: none; }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
 
-  .abas { display: inline-flex; gap: 2px; background: var(--surface-2); border: 1px solid var(--line); padding: 3px; border-radius: 8px; margin-bottom: 10px; }
-  .abas button { border: 0; background: none; padding: 4px 12px; border-radius: 6px; font-size: 13px; color: var(--ink-2); }
-  .abas button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--sombra); }
+    /* ---------- topo ---------- */
+    header.topo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 20px;
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
 
-  .tabela-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 100%; }
-  table.res { border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 100%; }
-  table.res th, table.res td { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; text-align: left; }
-  table.res th { position: sticky; top: 0; background: var(--surface-2); font: 600 12px var(--ui); color: var(--ink-2); z-index: 1; }
-  table.res td { font-family: var(--mono); font-size: 12.5px; }
-  table.res tr:last-child td { border-bottom: 0; }
-  table.res td.idx, table.res th.idx { color: var(--ink-3); text-align: right; width: 1%; padding-right: 6px; }
-  table.res td.n { text-align: right; font-variant-numeric: tabular-nums; }
-  table.res td.nulo { color: var(--ink-3); font-style: italic; }
-  table.res tbody tr:hover td { background: var(--surface-2); }
-  table.res tr.certa td { background: var(--row-ok); }
-  table.res tr.sobra td { background: var(--err-soft); color: var(--err-ink); }
-  table.res tr.falta td { background: var(--err-soft); color: var(--err-ink); text-decoration: line-through; }
-  .ok-enter { animation: entrar .35s ease both; }
-  @keyframes entrar { from { opacity: 0; transform: translateY(-4px); } }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
 
-  .git { margin: -4px 0 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .git header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-size: 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
-  .git header .corpo { flex: 1; overflow-wrap: anywhere; }
-  .git pre { margin: 0; font: 12.5px/1.7 var(--mono); background: var(--editor-bg); color: var(--editor-ink); padding: 12px 14px; overflow: auto; }
-  .git pre .p { color: #5E6A80; user-select: none; }
+    .logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font: 600 12px var(--mono);
+    }
+
+    .progresso {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .nivel {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .barra {
+      width: 200px;
+      height: 6px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .barra i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      width: 0;
+      border-radius: 99px;
+      transition: width .6s ease;
+    }
+
+    .pts {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-topo {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .btn-topo:hover,
+    .btn-topo[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .md a {
+      color: var(--accent-ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent-ink) 40%, transparent);
+      text-underline-offset: 3px;
+    }
+
+    .md a:hover {
+      text-decoration-color: currentColor;
+    }
+
+    .ref-barra {
+      position: sticky;
+      top: -28px;
+      margin: -28px -32px 20px;
+      padding: 10px 16px 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .ref-barra .btn {
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .ref-titulo {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-right: auto;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ref-titulo code {
+      font: 12px var(--mono);
+    }
+
+    .ref-barra a.btn {
+      text-decoration: none;
+    }
+
+    .md.trecho h2 {
+      margin-top: 0;
+    }
+
+    .md a.externo::after {
+      content: " ↗";
+      font-size: .85em;
+    }
+
+    section.enunciado.web {
+      padding: 0;
+      overflow: hidden;
+      display: grid;
+    }
+
+    section.enunciado.web #ficha {
+      min-height: 0;
+      display: grid;
+    }
+
+    .webview {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 0;
+    }
+
+    .webview .ref-barra {
+      position: static;
+      margin: 0;
+    }
+
+    .webview iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+      background: #fff;
+    }
+
+    .web-nav {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 4px;
+    }
+
+    .btn.icone {
+      padding: 6px 7px;
+      line-height: 0;
+    }
+
+    .btn.icone:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    .webview .ref-titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .web-local {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .web-host {
+      flex: none;
+    }
+
+    .web-pag {
+      color: var(--ink-3);
+      font-weight: 400;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .web-corpo {
+      position: relative;
+      min-height: 0;
+      display: grid;
+    }
+
+    .web-carregando {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13.5px;
+      text-align: center;
+      padding: 24px;
+      transition: opacity .25s ease, visibility .25s;
+    }
+
+    .web-carregando strong {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .web-carregando a {
+      color: var(--accent-ink);
+    }
+
+    .web-carregando.pronto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .giro {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid var(--line-strong);
+      border-top-color: var(--accent);
+      animation: girar .8s linear infinite;
+      margin-bottom: 6px;
+    }
+
+    .barrinha {
+      width: 180px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--line);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .barrinha i {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent);
+      animation: varrer 1.2s ease-in-out infinite;
+    }
+
+    .dsp {
+      display: grid;
+      gap: 18px;
+      padding: 4px 2px;
+    }
+
+    .dsp-resumo {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .dsp-grupo h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dsp-grupo h4 small {
+      font-weight: 400;
+      color: var(--ink-3);
+      margin-left: 4px;
+    }
+
+    .dsp-linha {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr) 96px;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 0;
+    }
+
+    .dsp-linha:hover .dsp-trilho {
+      background: var(--line);
+    }
+
+    .dsp-rot {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .dsp-rot em {
+      font-style: normal;
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .dsp-trilho {
+      height: 12px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      transition: background .15s;
+    }
+
+    .dsp-trilho i {
+      display: block;
+      height: 100%;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .dsp-trilho i.sua {
+      background: var(--accent);
+    }
+
+    .dsp-trilho i.gab {
+      background: var(--ink-3);
+    }
+
+    .dsp-trilho i.est {
+      background: repeating-linear-gradient(135deg, var(--ink-3) 0 3px, transparent 3px 6px);
+      box-shadow: inset 0 0 0 1px var(--ink-3);
+    }
+
+    .dsp-val {
+      font: 12.5px var(--mono);
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dsp-nota {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-3);
+    }
+
+    .dsp-nota code {
+      font: 11.5px var(--mono);
+    }
+
+    /* tour (Driver.js) com a identidade do painel */
+    .driver-popover.tour-sql {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .32);
+      font-family: inherit;
+      padding: 18px 18px 14px;
+      min-width: 280px;
+      max-width: 360px;
+    }
+
+    .tour-sql .driver-popover-title {
+      font: 600 15.5px/1.35 inherit;
+      font-family: inherit;
+      color: var(--ink);
+      margin: 0 24px 0 0;
+    }
+
+    .tour-sql .driver-popover-description {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin-top: 6px;
+    }
+
+    .tour-sql .driver-popover-description strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tour-sql .driver-popover-description code,
+    .tour-sql kbd {
+      font: 12px var(--mono);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .tour-sql .driver-popover-footer {
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .tour-sql .driver-popover-progress-text {
+      font: 12px var(--mono);
+      color: var(--ink-3);
+    }
+
+    .tour-sql .driver-popover-footer button {
+      font: 500 13px inherit;
+      font-family: inherit;
+      text-shadow: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+
+    .tour-sql .driver-popover-footer button:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+      border-color: var(--ink-3);
+    }
+
+    .tour-sql .driver-popover-footer .driver-popover-next-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tour-sql .driver-popover-footer .driver-popover-next-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .tour-sql .driver-popover-footer .driver-popover-btn-disabled {
+      opacity: .35;
+    }
+
+    .tour-sql .driver-popover-navigation-btns {
+      gap: 6px;
+    }
+
+    .tour-sql .driver-popover-navigation-btns button+button {
+      margin-left: 0;
+    }
+
+    .tour-sql .driver-popover-close-btn {
+      color: var(--ink-3);
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+    }
+
+    .tour-sql .driver-popover-close-btn:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .tour-sql button:focus {
+      outline: none;
+    }
+
+    .tour-sql button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tour-sql .driver-popover-arrow-side-left.driver-popover-arrow {
+      border-left-color: var(--surface);
+    }
+
+    .tour-sql .driver-popover-arrow-side-right.driver-popover-arrow {
+      border-right-color: var(--surface);
+    }
+
+    .tour-sql .driver-popover-arrow-side-top.driver-popover-arrow {
+      border-top-color: var(--surface);
+    }
+
+    .tour-sql .driver-popover-arrow-side-bottom.driver-popover-arrow {
+      border-bottom-color: var(--surface);
+    }
+
+    .driver-popover.tour-sql.chamando {
+      animation: chamar .45s ease;
+    }
+
+    @keyframes chamar {
+
+      20%,
+      60% {
+        transform: translateX(-6px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(6px);
+      }
+    }
+
+    .btn-topo.pendente {
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tour-passo {
+      display: inline-block;
+      font: 500 11.5px var(--mono);
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-radius: 99px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+
+    @keyframes girar {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes varrer {
+      from {
+        transform: translateX(-100%);
+      }
+
+      to {
+        transform: translateX(250%);
+      }
+    }
+
+    @media (min-width: 1101px) {
+      .bancada.lendo {
+        grid-template-columns: 0 minmax(480px, 1.6fr) minmax(380px, 1fr);
+      }
+
+      .bancada.lendo aside.lista {
+        visibility: hidden;
+        border: 0;
+        padding: 0;
+      }
+    }
+
+    .md h2[id],
+    .md h3[id] {
+      scroll-margin-top: 70px;
+    }
+
+    .md h3 {
+      color: var(--ink);
+    }
+
+    .tema {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .tema button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .tema button:hover {
+      color: var(--ink);
+    }
+
+    .tema button[aria-checked="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--sombra);
+    }
+
+    body,
+    .painel,
+    header.topo {
+      transition: background-color .2s, border-color .2s, color .2s;
+    }
+
+    /* ---------- layout ---------- */
+    .bancada {
+      display: grid;
+      grid-template-columns: 300px minmax(340px, 1fr) minmax(420px, 1.3fr);
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    .bancada>* {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .painel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+
+    /* ---------- lista ---------- */
+    aside.lista {
+      overflow: auto;
+      padding: 8px;
+    }
+
+    .modulo+.modulo {
+      margin-top: 4px;
+    }
+
+    .modulo>button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 4px 10px;
+      padding: 10px;
+      border: 0;
+      background: none;
+      text-align: left;
+      border-radius: 8px;
+    }
+
+    .modulo>button:hover {
+      background: var(--surface-2);
+    }
+
+    .chev {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-3);
+      transition: transform .15s;
+    }
+
+    .modulo[data-fechado="0"] .chev {
+      transform: rotate(90deg);
+    }
+
+    .modulo-nome {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .modulo-nome small {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .modulo-cont {
+      font-size: 12px;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 1px 8px;
+    }
+
+    .modulo-cont.completo {
+      color: var(--ok-ink);
+      border-color: var(--ok-line);
+      background: var(--ok-soft);
+    }
+
+    .modulo ol {
+      list-style: none;
+      margin: 2px 0 6px;
+      padding: 0;
+    }
+
+    .modulo[data-fechado="1"] ol {
+      display: none;
+    }
+
+    .modulo li button {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px 7px 12px;
+      border: 0;
+      background: none;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .modulo li button:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .modulo li button[aria-current="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      min-width: 18px;
+    }
+
+    .modulo li button[aria-current="true"] .num {
+      color: var(--accent-ink);
+    }
+
+    .tit {
+      flex: 1;
+    }
+
+    .sit {
+      flex: none;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ---------- enunciado ---------- */
+    section.enunciado {
+      overflow: auto;
+      padding: 28px 32px 40px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+
+    .chip.facil,
+    .chip.medio,
+    .chip.dificil {
+      color: var(--c);
+      border-color: color-mix(in srgb, var(--c) 35%, transparent);
+      background: color-mix(in srgb, var(--c) 11%, transparent);
+    }
+
+    .chip.facil {
+      --c: var(--facil);
+    }
+
+    .chip.medio {
+      --c: var(--medio);
+    }
+
+    .chip.dificil {
+      --c: var(--dificil);
+    }
+
+    .chip.feito {
+      background: var(--ok-soft);
+      border-color: var(--ok-line);
+      color: var(--ok-ink);
+    }
+
+    .md {
+      max-width: 70ch;
+    }
+
+    .md h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -.015em;
+      margin: 0 0 16px;
+    }
+
+    .md h2,
+    .md h3 {
+      font-size: 17px;
+      margin: 24px 0 8px;
+    }
+
+    .md p {
+      margin: 0 0 12px;
+      color: var(--ink-2);
+    }
+
+    .md li {
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+
+    .md strong {
+      color: var(--ink);
+    }
+
+    .md code {
+      font-family: var(--mono);
+      font-size: .85em;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 0 5px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    .md pre {
+      background: var(--editor-bg);
+      color: var(--editor-ink);
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow: auto;
+    }
+
+    .md pre code {
+      background: none;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+
+    .md table {
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 4px 0 16px;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .md th,
+    .md td {
+      padding: 7px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .md tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .md th {
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .md td {
+      color: var(--ink-2);
+    }
+
+    details.esquema {
+      max-width: 70ch;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+    }
+
+    details.dobra {
+      max-width: 70ch;
+      margin: 16px 0 0;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--surface);
+    }
+
+    .md>details.dobra:first-of-type {
+      margin-top: 24px;
+    }
+
+    details.dobra summary {
+      cursor: pointer;
+      padding: 11px 16px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    details.dobra summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.dobra summary small {
+      margin-left: auto;
+      font-weight: 400;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    details.dobra summary .chev {
+      color: var(--ink-3);
+      transition: transform .15s;
+    }
+
+    details.dobra[open] summary .chev {
+      transform: rotate(90deg);
+    }
+
+    details.dobra summary:hover {
+      background: var(--surface-2);
+      border-radius: var(--r);
+    }
+
+    details.dobra .dobra-corpo {
+      padding: 2px 16px 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    details.dobra .dobra-corpo> :first-child {
+      margin-top: 12px;
+    }
+
+    details.dobra .dobra-corpo> :last-child {
+      margin-bottom: 0;
+    }
+
+    details.dobra.dica {
+      border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
+      background: color-mix(in srgb, var(--warn) 6%, var(--surface));
+    }
+
+    details.dobra.dica summary .icone-dobra {
+      color: var(--warn);
+    }
+
+    details.dobra.dica .dobra-corpo {
+      border-top-color: color-mix(in srgb, var(--warn) 25%, var(--line));
+    }
+
+    details.dobra.consultar summary .icone-dobra {
+      color: var(--accent-ink);
+    }
+
+    details.esquema summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    details.esquema summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.esquema[open] summary .chev {
+      transform: rotate(90deg);
+    }
+
+    .tabelas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      padding: 0 16px 16px;
+    }
+
+    .tabela-esq {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .tabela-esq header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 10px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      font: 500 13px var(--mono);
+    }
+
+    .tabela-esq header small {
+      font: 12px var(--ui);
+      color: var(--ink-3);
+    }
+
+    .tabela-esq ul {
+      list-style: none;
+      margin: 0;
+      padding: 6px 10px 8px;
+      font: 12.5px/1.7 var(--mono);
+    }
+
+    .tabela-esq li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tabela-esq li span {
+      color: var(--ink-3);
+    }
+
+    .tabela-esq li.pk {
+      color: var(--accent-ink);
+    }
+
+    /* ---------- trabalho ---------- */
+    section.trabalho {
+      display: grid;
+      grid-template-rows: minmax(200px, 44%) 1fr;
+      gap: 12px;
+      background: none;
+      border: 0;
+      overflow: visible;
+    }
+
+    .editor-box {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      background: var(--editor-bg);
+      border-radius: var(--r);
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .editor-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      background: var(--editor-gutter);
+      border-bottom: 1px solid var(--editor-line);
+    }
+
+    .editor-bar .arquivo {
+      font: 12.5px var(--mono);
+      color: var(--editor-mute);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .editor-bar .espaco {
+      flex: 1;
+    }
+
+    .atalho {
+      font-size: 12px;
+      color: var(--editor-mute);
+      white-space: nowrap;
+    }
+
+    .atalho kbd {
+      font: 11px var(--mono);
+      border: 1px solid #2E3647;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 0 5px;
+      color: #C5CCDA;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--ink-3);
+    }
+
+    .btn.primario {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primario:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.escuro {
+      background: #232A38;
+      border-color: #2E3647;
+      color: #E3E7EF;
+    }
+
+    .btn.escuro:hover:not(:disabled) {
+      border-color: #4A5468;
+    }
+
+    .btn.sucesso {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .code {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .gutter {
+      padding: 14px 10px 14px 14px;
+      font: 13.5px/1.65 var(--mono);
+      color: #4E586C;
+      text-align: right;
+      user-select: none;
+      background: var(--editor-bg);
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    .code-area {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .code-area pre,
+    .code-area textarea {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 14px 16px 14px 6px;
+      border: 0;
+      font: 13.5px/1.65 var(--mono);
+      white-space: pre;
+      overflow: auto;
+      tab-size: 4;
+    }
+
+    .code-area pre {
+      color: var(--editor-ink);
+      pointer-events: none;
+    }
+
+    .code-area textarea {
+      resize: none;
+      background: transparent;
+      color: transparent;
+      caret-color: #fff;
+      outline: none;
+    }
+
+    .code-area textarea::selection {
+      background: rgba(124, 108, 255, .35);
+    }
+
+    .code-area textarea::placeholder {
+      color: #4E586C;
+    }
+
+    .tk-kw {
+      color: #A99BFF;
+      font-weight: 500;
+    }
+
+    .tk-fn {
+      color: #6FC8F2;
+    }
+
+    .tk-str {
+      color: #F2C66F;
+    }
+
+    .tk-num {
+      color: #F59E8B;
+    }
+
+    .tk-com {
+      color: #5E6A80;
+      font-style: italic;
+    }
+
+    .resultado {
+      overflow: auto;
+      padding: 16px 18px 28px;
+    }
+
+    .placeholder {
+      color: var(--ink-3);
+      display: grid;
+      place-items: center;
+      height: 100%;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .banner {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .banner svg {
+      flex: none;
+      margin-top: 2px;
+    }
+
+    .banner.ok {
+      background: var(--ok-soft);
+      color: var(--ok-ink);
+    }
+
+    .banner.erro {
+      background: var(--err-soft);
+      color: var(--err-ink);
+    }
+
+    .banner .corpo {
+      flex: 1;
+    }
+
+    .banner strong {
+      display: block;
+      color: inherit;
+    }
+
+    .banner ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .banner pre {
+      margin: 6px 0 0;
+      white-space: pre-wrap;
+      font: 12.5px var(--mono);
+    }
+
+    .banner .btn {
+      flex: none;
+    }
+
+    .abas {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .abas button {
+      border: 0;
+      background: none;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .abas button[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--sombra);
+    }
+
+    .tabela-wrap {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 100%;
+    }
+
+    table.res {
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      min-width: 100%;
+    }
+
+    table.res th,
+    table.res td {
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    table.res th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      font: 600 12px var(--ui);
+      color: var(--ink-2);
+      z-index: 1;
+    }
+
+    table.res td {
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    table.res tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.res td.idx,
+    table.res th.idx {
+      color: var(--ink-3);
+      text-align: right;
+      width: 1%;
+      padding-right: 6px;
+    }
+
+    table.res td.n {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.res td.nulo {
+      color: var(--ink-3);
+      font-style: italic;
+    }
+
+    table.res tbody tr:hover td {
+      background: var(--surface-2);
+    }
+
+    table.res tr.certa td {
+      background: var(--row-ok);
+    }
+
+    table.res tr.sobra td {
+      background: var(--err-soft);
+      color: var(--err-ink);
+    }
+
+    table.res tr.falta td {
+      background: var(--err-soft);
+      color: var(--err-ink);
+      text-decoration: line-through;
+    }
+
+    .ok-enter {
+      animation: entrar .35s ease both;
+    }
+
+    @keyframes entrar {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+
+    .git {
+      margin: -4px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .git header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .git header .corpo {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .git pre {
+      margin: 0;
+      font: 12.5px/1.7 var(--mono);
+      background: var(--editor-bg);
+      color: var(--editor-ink);
+      padding: 12px 14px;
+      overflow: auto;
+    }
+
+    .git pre .p {
+      color: #5E6A80;
+      user-select: none;
+    }
 
 
-  /* ---------- caminho dos dados ---------- */
-  .fluxo { max-width: 720px; }
-  .fluxo-intro { color: var(--ink-2); font-size: 14px; margin: 0 0 14px; }
-  .fluxo-secao { font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 14px 0 8px; }
-  .etapa {
-    width: 100%; display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center;
-    text-align: left; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--surface); position: relative;
-  }
-  .etapa:hover { border-color: var(--line-strong); }
-  .etapa[aria-expanded="true"] { border-color: var(--accent); }
-  .etapa.final { border-color: var(--ok-line); background: var(--ok-soft); }
-  .etapa-icone {
-    width: 44px; height: 44px; border-radius: 9px; display: grid; place-items: center;
-    font: 600 10.5px var(--mono); letter-spacing: .02em; color: var(--accent-ink); background: var(--accent-soft);
-  }
-  .etapa.final .etapa-icone { color: var(--ok-ink); background: color-mix(in srgb, var(--ok) 18%, transparent); }
-  .etapa-corpo { min-width: 0; }
-  .etapa-corpo strong { display: block; font-size: 14px; }
-  .etapa-corpo code { display: block; font: 12px var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-  .etapa-corpo small { display: block; color: var(--ink-3); font-size: 12.5px; margin-top: 2px; }
-  .etapa-num { text-align: right; white-space: nowrap; }
-  .etapa-num b { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .etapa-num span { font-size: 12px; color: var(--ink-3); }
-  .delta { display: block; font-size: 12px; font-weight: 600; margin-top: 2px; }
-  .delta.menos { color: var(--err-ink); }
-  .delta.mais { color: var(--accent-ink); }
-  .delta.neutro { color: var(--ink-3); font-weight: 500; }
-  .etapa-amostra { margin: 6px 0 0 56px; }
-  .etapa-amostra p { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+    /* ---------- caminho dos dados ---------- */
+    .fluxo {
+      max-width: 720px;
+    }
 
-  .cano { position: relative; height: 46px; margin-left: 31px; width: var(--larg, 6px); transform: translateX(-50%); }
-  .cano::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
-  .cano.quebra::before { background: none; border-left: 2px dashed var(--line-strong); left: 50%; width: 0; }
-  .cano i {
-    position: absolute; left: 50%; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
-    background: var(--accent); opacity: 0; animation: descer 1.6s linear infinite; animation-delay: var(--d);
-  }
-  @keyframes descer { 0% { transform: translateY(-2px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(44px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .cano i { opacity: 1; animation: none; top: calc(var(--k) * 6px); } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-  @media (max-width: 1100px) {
-    body { height: auto; }
-    header.topo { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px 16px; }
-    .progresso { margin-left: 0; flex-wrap: wrap; }
-    .barra { width: 120px; }
-    .bancada { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 8px; }
-    aside.lista { max-height: 45vh; }
-    section.trabalho { grid-template-rows: 320px auto; }
-    section.enunciado { padding: 20px; }
-  }
-</style>
+    .fluxo-intro {
+      color: var(--ink-2);
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    .fluxo-secao {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin: 14px 0 8px;
+    }
+
+    .etapa {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      padding: 10px 14px 10px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .etapa:hover {
+      border-color: var(--line-strong);
+    }
+
+    .etapa[aria-expanded="true"] {
+      border-color: var(--accent);
+    }
+
+    .etapa.final {
+      border-color: var(--ok-line);
+      background: var(--ok-soft);
+    }
+
+    .etapa-icone {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font: 600 10.5px var(--mono);
+      letter-spacing: .02em;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+    }
+
+    .etapa.final .etapa-icone {
+      color: var(--ok-ink);
+      background: color-mix(in srgb, var(--ok) 18%, transparent);
+    }
+
+    .etapa-corpo {
+      min-width: 0;
+    }
+
+    .etapa-corpo strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .etapa-corpo code {
+      display: block;
+      font: 12px var(--mono);
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .etapa-corpo small {
+      display: block;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      margin-top: 2px;
+    }
+
+    .etapa-num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .etapa-num b {
+      display: block;
+      font-size: 22px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .etapa-num span {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .delta {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .delta.menos {
+      color: var(--err-ink);
+    }
+
+    .delta.mais {
+      color: var(--accent-ink);
+    }
+
+    .delta.neutro {
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .etapa-amostra {
+      margin: 6px 0 0 56px;
+    }
+
+    .etapa-amostra p {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin: 6px 0 0;
+    }
+
+    .cano {
+      position: relative;
+      height: 46px;
+      margin-left: 31px;
+      width: var(--larg, 6px);
+      transform: translateX(-50%);
+    }
+
+    .cano::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .cano.quebra::before {
+      background: none;
+      border-left: 2px dashed var(--line-strong);
+      left: 50%;
+      width: 0;
+    }
+
+    .cano i {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      animation: descer 1.6s linear infinite;
+      animation-delay: var(--d);
+    }
+
+    @keyframes descer {
+      0% {
+        transform: translateY(-2px);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      85% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(44px);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cano i {
+        opacity: 1;
+        animation: none;
+        top: calc(var(--k) * 6px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        height: auto;
+      }
+
+      header.topo {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 16px;
+        gap: 8px 16px;
+      }
+
+      .progresso {
+        margin-left: 0;
+        flex-wrap: wrap;
+      }
+
+      .barra {
+        width: 120px;
+      }
+
+      .bancada {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 8px;
+        gap: 8px;
+      }
+
+      aside.lista {
+        max-height: 45vh;
+      }
+
+      section.trabalho {
+        grid-template-rows: 320px auto;
+      }
+
+      section.enunciado {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" style="fill:var(--ok)"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-andamento" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" style="stroke:var(--warn)" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" style="fill:var(--warn)"/></symbol>
-  <symbol id="i-pendente" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" style="stroke:var(--line-strong)" stroke-width="1.6"/></symbol>
-  <symbol id="i-erro" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" style="fill:var(--err)"/><path d="M8 4.5v4.2M8 11.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-lua" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></symbol>
-  <symbol id="i-sol" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
-</svg>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-chev" viewBox="0 0 16 16">
+      <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-ok" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" style="fill:var(--ok)" />
+      <path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-andamento" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="6.2" fill="none" style="stroke:var(--warn)" stroke-width="1.6" />
+      <path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" style="fill:var(--warn)" />
+    </symbol>
+    <symbol id="i-pendente" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="6.2" fill="none" style="stroke:var(--line-strong)" stroke-width="1.6" />
+    </symbol>
+    <symbol id="i-erro" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" style="fill:var(--err)" />
+      <path d="M8 4.5v4.2M8 11.2v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-lua" viewBox="0 0 16 16">
+      <path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-sol" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="3" fill="currentColor" />
+      <path
+        d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"
+        stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-lampada" viewBox="0 0 16 16">
+      <path d="M8 1.8a4.4 4.4 0 0 0-2.6 8c.5.4.8.9.8 1.5v.4h3.6v-.4c0-.6.3-1.1.8-1.5A4.4 4.4 0 0 0 8 1.8z" fill="none"
+        stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+      <path d="M6.3 13.6h3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-livro" viewBox="0 0 16 16">
+      <path
+        d="M2.5 3.2c1.9-.6 3.8-.4 5.5.8 1.7-1.2 3.6-1.4 5.5-.8v9.4c-1.9-.6-3.8-.4-5.5.8-1.7-1.2-3.6-1.4-5.5-.8z M8 4v9.4"
+        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 16 16">
+      <path d="M5 3.5v9l7.5-4.5z" fill="currentColor" />
+    </symbol>
+  </svg>
 
-<header class="topo">
-  <div class="marca"><span class="logo" aria-hidden="true">SQL</span>SQL Learning</div>
-  <div class="progresso" aria-live="polite">
-    <span class="nivel" id="nivel">Carregando…</span>
-    <div class="barra" aria-hidden="true"><i id="barra"></i></div>
-    <span class="pts" id="pontos"></span>
-  </div>
-  <div class="tema" role="radiogroup" aria-label="Tema">
-    <button role="radio" data-tema="escuro" title="Tema escuro"><svg width="15" height="15" aria-hidden="true"><use href="#i-lua"/></svg>Escuro</button>
-    <button role="radio" data-tema="claro" title="Tema claro"><svg width="15" height="15" aria-hidden="true"><use href="#i-sol"/></svg>Claro</button>
-  </div>
-</header>
+  <header class="topo">
+    <div class="marca"><span class="logo" aria-hidden="true">SQL</span>SQL Learning</div>
+    <div class="progresso" aria-live="polite">
+      <span class="nivel" id="nivel">Carregando…</span>
+      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+      <span class="pts" id="pontos"></span>
+    </div>
+    <button class="btn-topo" id="btn-tour" title="Ver o tour pela plataforma de novo">Tour</button>
+    <button class="btn-topo" id="btn-ref" title="Exemplos de cada recurso de SQL">Referência SQL</button>
+    <div class="tema" role="radiogroup" aria-label="Tema">
+      <button role="radio" data-tema="escuro" title="Tema escuro"><svg width="15" height="15" aria-hidden="true">
+          <use href="#i-lua" />
+        </svg>Escuro</button>
+      <button role="radio" data-tema="claro" title="Tema claro"><svg width="15" height="15" aria-hidden="true">
+          <use href="#i-sol" />
+        </svg>Claro</button>
+    </div>
+  </header>
 
-<main class="bancada">
-  <aside class="lista painel" aria-label="Desafios"><nav id="lista"></nav></aside>
+  <main class="bancada">
+    <aside class="lista painel" aria-label="Desafios">
+      <nav id="lista"></nav>
+    </aside>
 
-  <section class="enunciado painel" aria-label="Enunciado">
-    <article id="ficha"><p class="placeholder">Escolha um desafio na lista.</p></article>
-  </section>
+    <section class="enunciado painel" aria-label="Enunciado">
+      <article id="ficha">
+        <p class="placeholder">Escolha um desafio na lista.</p>
+      </article>
+    </section>
 
-  <section class="trabalho" aria-label="Sua resposta">
-    <div class="editor-box">
-      <div class="editor-bar">
-        <span class="arquivo" id="arquivo">answer.sql</span>
-        <span class="espaco"></span>
-        <span class="atalho"><kbd>Ctrl</kbd> <kbd>Enter</kbd></span>
-        <button class="btn primario" id="rodar" disabled><svg width="12" height="12"><use href="#i-play"/></svg>Rodar</button>
-      </div>
-      <div class="code">
-        <div class="gutter" id="gutter" aria-hidden="true">1</div>
-        <div class="code-area">
-          <pre id="destaque" aria-hidden="true"></pre>
-          <label for="sql" class="sr">Sua query SQL</label>
-          <textarea id="sql" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" disabled
-            placeholder="Escolha um desafio para começar."></textarea>
+    <section class="trabalho" aria-label="Sua resposta">
+      <div class="editor-box">
+        <div class="editor-bar">
+          <span class="arquivo" id="arquivo">answer.sql</span>
+          <span class="espaco"></span>
+          <span class="atalho"><kbd>Ctrl</kbd> <kbd>Enter</kbd></span>
+          <button class="btn primario" id="rodar" disabled><svg width="12" height="12">
+              <use href="#i-play" />
+            </svg>Rodar</button>
+        </div>
+        <div class="code">
+          <div class="gutter" id="gutter" aria-hidden="true">1</div>
+          <div class="code-area">
+            <pre id="destaque" aria-hidden="true"></pre>
+            <label for="sql" class="sr">Sua query SQL</label>
+            <textarea id="sql" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" disabled
+              placeholder="Escolha um desafio para começar."></textarea>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="resultado painel" id="resultado" aria-live="polite">
-      <p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>
-    </div>
-  </section>
-</main>
+      <div class="resultado painel" id="resultado" aria-live="polite">
+        <p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>
+      </div>
+    </section>
+  </main>
 
-<script>
-const $ = (s) => document.querySelector(s);
-const state = { desafios: [], atual: null, certoSql: null, fechados: new Set() };
-try { (JSON.parse(localStorage.getItem("painel:fechados")) || []).forEach((m) => state.fechados.add(m)); } catch {}
-const icone = (id, size = 16) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  <script src="/vendor/driver.js.iife.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const state = { desafios: [], atual: null, certoSql: null, fechados: new Set() };
+    try { (JSON.parse(localStorage.getItem("painel:fechados")) || []).forEach((m) => state.fechados.add(m)); } catch { }
+    const icone = (id, size = 16) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
-/* ---------------- markdown ---------------- */
-function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-function inline(s) {
-  return esc(s)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
-}
-function markdown(src) {
-  const lines = src.replace(/\r/g, "").split("\n");
-  let html = "", i = 0;
-  while (i < lines.length) {
-    const l = lines[i];
-    if (l.startsWith("```")) {
-      const buf = []; i++;
-      while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
-      html += `<pre><code>${destacar(buf.join("\n"))}</code></pre>`; i++; continue;
+    /* ---------------- markdown ---------------- */
+    function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    function slug(s) { return s.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, "").replace(/ /g, "-"); }
+    function inline(s) {
+      return esc(s)
+        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) =>
+          /^https?:/.test(url) ? `<a href="${url}" class="externo" title="Abre aqui no painel">${txt}</a>` : `<a href="${url}">${txt}</a>`)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
     }
-    const h = l.match(/^(#{1,3})\s+(.*)/);
-    if (h) { html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
-    if (l.trim().startsWith("|")) {
-      const rows = [];
-      while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(lines[i++]);
-      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-      const body = rows.filter((r, k) => !(k === 1 && /^\s*\|?\s*:?-{2,}/.test(r)));
-      html += "<table><thead><tr>" + cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>";
-      body.slice(1).forEach((r) => { html += "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>"; });
-      html += "</tbody></table>"; continue;
-    }
-    if (/^\s*(\d+\.|-)\s+/.test(l)) {
-      const ordered = /^\s*\d+\./.test(l); const items = [];
-      while (i < lines.length && (/^\s*(\d+\.|-)\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length))) {
-        if (/^\s*(\d+\.|-)\s+/.test(lines[i])) items.push(lines[i].replace(/^\s*(\d+\.|-)\s+/, ""));
-        else items[items.length - 1] += " " + lines[i].trim();
-        i++;
+    function markdown(src) {
+      const lines = src.replace(/\r/g, "").split("\n");
+      let html = "", i = 0;
+      while (i < lines.length) {
+        const l = lines[i];
+        if (l.startsWith("```")) {
+          const buf = []; i++;
+          while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
+          html += `<pre><code>${destacar(buf.join("\n"))}</code></pre>`; i++; continue;
+        }
+        const h = l.match(/^(#{1,3})\s+(.*)/);
+        if (h) { html += `<h${h[1].length} id="${esc(slug(h[2]))}">${inline(h[2])}</h${h[1].length}>`; i++; continue; }
+        if (l.trim().startsWith("|")) {
+          const rows = [];
+          while (i < lines.length && lines[i].trim().startsWith("|")) rows.push(lines[i++]);
+          const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+          const body = rows.filter((r, k) => !(k === 1 && /^\s*\|?\s*:?-{2,}/.test(r)));
+          html += "<table><thead><tr>" + cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>";
+          body.slice(1).forEach((r) => { html += "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>"; });
+          html += "</tbody></table>"; continue;
+        }
+        if (/^\s*(\d+\.|-)\s+/.test(l)) {
+          const ordered = /^\s*\d+\./.test(l); const items = [];
+          while (i < lines.length && (/^\s*(\d+\.|-)\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length))) {
+            if (/^\s*(\d+\.|-)\s+/.test(lines[i])) items.push(lines[i].replace(/^\s*(\d+\.|-)\s+/, ""));
+            else items[items.length - 1] += " " + lines[i].trim();
+            i++;
+          }
+          const tag = ordered ? "ol" : "ul";
+          html += `<${tag}>` + items.map((t) => `<li>${inline(t)}</li>`).join("") + `</${tag}>`; continue;
+        }
+        if (!l.trim()) { i++; continue; }
+        const buf = [];
+        while (i < lines.length && lines[i].trim() && !/^(#|\||```|\s*(\d+\.|-)\s)/.test(lines[i])) buf.push(lines[i++]);
+        html += `<p>${inline(buf.join(" "))}</p>`;
       }
-      const tag = ordered ? "ol" : "ul";
-      html += `<${tag}>` + items.map((t) => `<li>${inline(t)}</li>`).join("") + `</${tag}>`; continue;
+      return html;
     }
-    if (!l.trim()) { i++; continue; }
-    const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#|\||```|\s*(\d+\.|-)\s)/.test(lines[i])) buf.push(lines[i++]);
-    html += `<p>${inline(buf.join(" "))}</p>`;
-  }
-  return html;
-}
 
-/* ---------------- destaque de sintaxe SQL ---------------- */
-const KW = new Set(("select from where and or not in is null as on join inner left right full outer cross group by order having limit offset " +
-  "distinct case when then else end with recursive union all except intersect insert into values update set delete create table " +
-  "between like exists asc desc over partition rows range preceding following current row unbounded filter cast nulls first last " +
-  "true false primary key references integer text real").split(" "));
-const TOKEN = /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|([A-Za-z_][A-Za-z0-9_]*)/g;
-function destacar(sql) {
-  let out = "", last = 0, m;
-  TOKEN.lastIndex = 0;
-  while ((m = TOKEN.exec(sql))) {
-    out += esc(sql.slice(last, m.index));
-    const [t, com, str, num, fn, word] = m;
-    if (com) out += `<span class="tk-com">${esc(t)}</span>`;
-    else if (str) out += `<span class="tk-str">${esc(t)}</span>`;
-    else if (num) out += `<span class="tk-num">${t}</span>`;
-    else if (fn) out += KW.has(fn.toLowerCase()) ? `<span class="tk-kw">${esc(t)}</span>` : `<span class="tk-fn">${esc(t)}</span>`;
-    else if (word && KW.has(word.toLowerCase())) out += `<span class="tk-kw">${esc(t)}</span>`;
-    else out += esc(t);
-    last = TOKEN.lastIndex;
-  }
-  return out + esc(sql.slice(last));
-}
+    /* ---------------- destaque de sintaxe SQL ---------------- */
+    const KW = new Set(("select from where and or not in is null as on join inner left right full outer cross group by order having limit offset " +
+      "distinct case when then else end with recursive union all except intersect insert into values update set delete create table " +
+      "between like exists asc desc over partition rows range preceding following current row unbounded filter cast nulls first last " +
+      "true false primary key references integer text real").split(" "));
+    const TOKEN = /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()|([A-Za-z_][A-Za-z0-9_]*)/g;
+    function destacar(sql) {
+      let out = "", last = 0, m;
+      TOKEN.lastIndex = 0;
+      while ((m = TOKEN.exec(sql))) {
+        out += esc(sql.slice(last, m.index));
+        const [t, com, str, num, fn, word] = m;
+        if (com) out += `<span class="tk-com">${esc(t)}</span>`;
+        else if (str) out += `<span class="tk-str">${esc(t)}</span>`;
+        else if (num) out += `<span class="tk-num">${t}</span>`;
+        else if (fn) out += KW.has(fn.toLowerCase()) ? `<span class="tk-kw">${esc(t)}</span>` : `<span class="tk-fn">${esc(t)}</span>`;
+        else if (word && KW.has(word.toLowerCase())) out += `<span class="tk-kw">${esc(t)}</span>`;
+        else out += esc(t);
+        last = TOKEN.lastIndex;
+      }
+      return out + esc(sql.slice(last));
+    }
 
-/* ---------------- API ---------------- */
-async function api(path, body) {
-  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
-  const data = await r.json();
-  if (r.status === 404 && data.erro === "Rota não encontrada.")
-    throw new Error("O servidor do painel está desatualizado. Feche o terminal onde ele está rodando (Ctrl + C) e rode de novo: python scripts/painel.py");
-  if (!r.ok) throw new Error(data.erro || "Erro no painel.");
-  return data;
-}
+    /* ---------------- API ---------------- */
+    async function api(path, body) {
+      const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+      const data = await r.json();
+      if (r.status === 404 && data.erro === "Rota não encontrada.")
+        throw new Error("O servidor do painel está desatualizado. Feche o terminal onde ele está rodando (Ctrl + C) e rode de novo: python scripts/painel.py");
+      if (!r.ok) throw new Error(data.erro || "Erro no painel.");
+      return data;
+    }
 
-/* ---------------- lista ---------------- */
-const BANCOS = { loja: "Loja", escola: "Escola", streaming: "Streaming", eventos: "Eventos",
-  logistica: "Logística", varejo: "Varejo", saas: "SaaS" };
-const TEMAS = { select_basico: "SELECT básico", joins_group_by: "Joins e group by", window_functions: "Window functions",
-  ctes_e_sessoes: "CTEs e sessões", qualidade_de_dados: "Qualidade de dados",
-  modelagem_dimensional: "Modelagem dimensional", metricas: "Métricas" };
-function nomeModulo(m) {
-  const resto = m.split("_").slice(1);
-  if (TEMAS[resto.join("_")]) return { titulo: TEMAS[resto.join("_")], banco: "Loja" };
-  const banco = resto[0], tema = resto.slice(1).join("_");
-  return { titulo: TEMAS[tema] || tema.replace(/_/g, " "), banco: BANCOS[banco] || banco };
-}
-const ROTULO = { concluido: "concluído", em_andamento: "resposta salva, mas incorreta", pendente: "pendente" };
-const ICONE_SIT = { concluido: "ok", em_andamento: "andamento", pendente: "pendente" };
+    /* ---------------- lista ---------------- */
+    const BANCOS = {
+      loja: "Loja", escola: "Escola", streaming: "Streaming", eventos: "Eventos",
+      logistica: "Logística", varejo: "Varejo", saas: "SaaS"
+    };
+    const TEMAS = {
+      select_basico: "SELECT básico", joins_group_by: "Joins e group by", window_functions: "Window functions",
+      ctes_e_sessoes: "CTEs e sessões", qualidade_de_dados: "Qualidade de dados",
+      modelagem_dimensional: "Modelagem dimensional", metricas: "Métricas"
+    };
+    function nomeModulo(m) {
+      const resto = m.split("_").slice(1);
+      if (TEMAS[resto.join("_")]) return { titulo: TEMAS[resto.join("_")], banco: "Loja" };
+      const banco = resto[0], tema = resto.slice(1).join("_");
+      return { titulo: TEMAS[tema] || tema.replace(/_/g, " "), banco: BANCOS[banco] || banco };
+    }
+    const ROTULO = { concluido: "concluído", em_andamento: "resposta salva, mas incorreta", pendente: "pendente" };
+    const ICONE_SIT = { concluido: "ok", em_andamento: "andamento", pendente: "pendente" };
 
-function desenharLista() {
-  const porModulo = new Map();
-  state.desafios.forEach((d) => { if (!porModulo.has(d.modulo)) porModulo.set(d.modulo, []); porModulo.get(d.modulo).push(d); });
-  const nav = $("#lista"); nav.innerHTML = "";
-  for (const [mod, itens] of porModulo) {
-    const feitos = itens.filter((d) => d.situacao === "concluido").length;
-    const { titulo, banco } = nomeModulo(mod);
-    const fechado = state.fechados.has(mod);
-    const div = document.createElement("div");
-    div.className = "modulo"; div.dataset.fechado = fechado ? "1" : "0";
-    div.innerHTML = `
+    function desenharLista() {
+      const porModulo = new Map();
+      state.desafios.forEach((d) => { if (!porModulo.has(d.modulo)) porModulo.set(d.modulo, []); porModulo.get(d.modulo).push(d); });
+      const nav = $("#lista"); nav.innerHTML = "";
+      for (const [mod, itens] of porModulo) {
+        const feitos = itens.filter((d) => d.situacao === "concluido").length;
+        const { titulo, banco } = nomeModulo(mod);
+        const fechado = state.fechados.has(mod);
+        const div = document.createElement("div");
+        div.className = "modulo"; div.dataset.fechado = fechado ? "1" : "0";
+        div.innerHTML = `
       <button aria-expanded="${!fechado}">
         <svg class="chev"><use href="#i-chev"/></svg>
         <span class="modulo-nome">${esc(titulo)}<small>Módulo ${esc(mod.split("_")[0])}, banco ${esc(banco)}</small></span>
@@ -484,35 +2054,76 @@ function desenharLista() {
           <span class="num">${esc(d.numero)}</span><span class="tit">${esc(d.titulo)}</span>
           <span class="sit" title="${ROTULO[d.situacao]}" aria-label="${ROTULO[d.situacao]}">${icone(ICONE_SIT[d.situacao])}</span>
         </button></li>`).join("")}</ol>`;
-    div.querySelector(":scope > button").onclick = () => {
-      fechado ? state.fechados.delete(mod) : state.fechados.add(mod);
-      try { localStorage.setItem("painel:fechados", JSON.stringify([...state.fechados])); } catch {}
+        div.querySelector(":scope > button").onclick = () => {
+          fechado ? state.fechados.delete(mod) : state.fechados.add(mod);
+          try { localStorage.setItem("painel:fechados", JSON.stringify([...state.fechados])); } catch { }
+          desenharLista();
+        };
+        div.querySelectorAll("li button").forEach((b) => (b.onclick = () => abrir(b.dataset.id)));
+        nav.appendChild(div);
+      }
+    }
+
+    async function carregarLista() {
+      const data = await api("/api/desafios");
+      state.desafios = data.desafios;
+      $("#nivel").textContent = `${data.nivel.nome}, nível ${data.nivel.numero} de ${data.nivel.de}`;
+      $("#pontos").textContent = `${data.pontos} de ${data.total} pontos`;
+      $("#barra").style.width = `${(100 * data.pontos) / data.total}%`;
       desenharLista();
-    };
-    div.querySelectorAll("li button").forEach((b) => (b.onclick = () => abrir(b.dataset.id)));
-    nav.appendChild(div);
-  }
-}
+    }
 
-async function carregarLista() {
-  const data = await api("/api/desafios");
-  state.desafios = data.desafios;
-  $("#nivel").textContent = `${data.nivel.nome}, nível ${data.nivel.numero} de ${data.nivel.de}`;
-  $("#pontos").textContent = `${data.pontos} de ${data.total} pontos`;
-  $("#barra").style.width = `${(100 * data.pontos) / data.total}%`;
-  desenharLista();
-}
+    /* ---------------- dica e "Para consultar" fechados por padrão ---------------- */
+    // O README continua igual (no GitHub aparece normal); só no painel essas partes viram blocos
+    // que abrem com um clique, para o aluno ver a dica só se quiser.
+    function dobraveis(html) {
+      const box = document.createElement("div");
+      box.innerHTML = html;
+      const chev = '<svg class="chev" width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg>';
+      const bloco = (classe, iconeId, titulo, extra) => {
+        const d = document.createElement("details");
+        d.className = `dobra ${classe}`;
+        d.innerHTML = `<summary>${chev}<svg class="icone-dobra" width="16" height="16" aria-hidden="true"><use href="#${iconeId}"/></svg>${titulo}${extra ? `<small>${extra}</small>` : ""}</summary><div class="dobra-corpo"></div>`;
+        return d;
+      };
+      // "## Para consultar" e tudo até o próximo título
+      let consultar = null;
+      const h2 = [...box.querySelectorAll(":scope > h2")].find((h) => h.textContent.trim() === "Para consultar");
+      if (h2) {
+        const itens = [];
+        for (let n = h2.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) itens.push(n);
+        const assuntos = itens.reduce((s, n) => s + (n.tagName === "UL" ? n.children.length : 0), 0);
+        consultar = bloco("consultar", "i-livro", "Para consultar", assuntos ? `${assuntos} assunto${assuntos > 1 ? "s" : ""}` : "");
+        itens.forEach((n) => consultar.lastElementChild.appendChild(n));
+        h2.replaceWith(consultar);
+      }
+      // parágrafos que começam com **Dica:** viram uma caixa só, logo depois do enunciado
+      const dicas = [...box.querySelectorAll(":scope > p")].filter((p) =>
+        p.firstChild === p.firstElementChild && p.firstElementChild?.tagName === "STRONG" &&
+        /^Dicas?:?$/.test(p.firstElementChild.textContent.trim()));
+      if (dicas.length) {
+        const dica = bloco("dica", "i-lampada", dicas.length > 1 ? "Dicas" : "Dica", "abra se precisar");
+        for (const p of dicas) {
+          p.firstElementChild.remove();
+          if (p.firstChild?.nodeType === Node.TEXT_NODE) p.firstChild.textContent = p.firstChild.textContent.replace(/^\s+/, "");
+          dica.lastElementChild.appendChild(p);
+        }
+        consultar ? consultar.before(dica) : box.appendChild(dica);
+      }
+      return box.innerHTML;
+    }
 
-/* ---------------- desafio ---------------- */
-const rascunho = (id) => `painel:rascunho:${id}`;
-const DIF = { facil: "Fácil", medio: "Médio", dificil: "Difícil", misto: "Misto" };
-async function abrir(id) {
-  const d = await api(`/api/desafio?id=${encodeURIComponent(id)}`);
-  state.atual = d; state.certoSql = null;
-  history.replaceState(null, "", `#${id}`);
-  desenharLista();
-  const resumo = state.desafios.find((x) => x.id === id);
-  $("#ficha").innerHTML = `
+    /* ---------------- desafio ---------------- */
+    const rascunho = (id) => `painel:rascunho:${id}`;
+    const DIF = { facil: "Fácil", medio: "Médio", dificil: "Difícil", misto: "Misto" };
+    async function abrir(id) {
+      const d = await api(`/api/desafio?id=${encodeURIComponent(id)}`);
+      state.atual = d; state.certoSql = null; state.modo = "desafio"; sairDaWebview();
+      $("#btn-ref").setAttribute("aria-pressed", "false");
+      history.replaceState(null, "", `#${id}`);
+      desenharLista();
+      const resumo = state.desafios.find((x) => x.id === id);
+      $("#ficha").innerHTML = `
     <div class="chips">
       <span class="chip ${d.dificuldade}">${DIF[d.dificuldade] || d.dificuldade}</span>
       <span class="chip">${d.pontos} pontos</span>
@@ -520,7 +2131,7 @@ async function abrir(id) {
       ${d.ordenado ? '<span class="chip">A ordem importa</span>' : ""}
       ${resumo && resumo.situacao === "concluido" ? '<span class="chip feito">Concluído</span>' : ""}
     </div>
-    <div class="md">${markdown(d.readme)}</div>
+    <div class="md">${dobraveis(markdown(d.readme))}</div>
     <details class="esquema">
       <summary><svg class="chev" width="16" height="16"><use href="#i-chev"/></svg>Tabelas do banco ${esc(d.dominio)}</summary>
       <div class="tabelas">${d.tabelas.map((t) => `
@@ -528,174 +2139,240 @@ async function abrir(id) {
         <ul>${t.colunas.map((c) => `<li class="${c.pk ? "pk" : ""}">${esc(c.nome)}<span>${esc(c.tipo.toLowerCase())}</span></li>`).join("")}</ul></div>`).join("")}
       </div>
     </details>`;
-  $("#ficha").parentElement.scrollTop = 0;
-  $("#arquivo").textContent = `${d.slug}/answer.sql`;
-  $("#arquivo").title = `challenges/${d.modulo}/${d.slug}/answer.sql`;
+      $("#ficha").parentElement.scrollTop = 0;
+      $("#arquivo").textContent = `${d.slug}/answer.sql`;
+      $("#arquivo").title = `challenges/${d.modulo}/${d.slug}/answer.sql`;
 
-  let texto = d.answer;
-  try { texto = localStorage.getItem(rascunho(id)) ?? d.answer; } catch {}
-  ta.disabled = false; ta.value = texto; ta.placeholder = "-- escreva sua query aqui";
-  atualizarEditor();
-  $("#rodar").disabled = false;
-  $("#resultado").innerHTML = '<p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>';
-  ta.focus();
-}
+      let texto = d.answer;
+      try { texto = localStorage.getItem(rascunho(id)) ?? d.answer; } catch { }
+      ta.disabled = false; ta.value = texto; ta.placeholder = "-- escreva sua query aqui";
+      atualizarEditor();
+      $("#rodar").disabled = false;
+      $("#resultado").innerHTML = '<p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>';
+      ta.focus();
+    }
 
-/* ---------------- resultado ---------------- */
-function celula(v) {
-  if (v === null) return '<td class="nulo">NULL</td>';
-  if (typeof v === "number") return `<td class="n">${esc(v)}</td>`;
-  return `<td>${esc(v)}</td>`;
-}
-function tabela(colunas, linhas, classe) {
-  if (!colunas.length) return '<p class="placeholder">Nenhuma linha.</p>';
-  return `<div class="tabela-wrap"><table class="res"><thead><tr><th class="idx">#</th>${colunas.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+    /* ---------------- resultado ---------------- */
+    function celula(v) {
+      if (v === null) return '<td class="nulo">NULL</td>';
+      if (typeof v === "number") return `<td class="n">${esc(v)}</td>`;
+      return `<td>${esc(v)}</td>`;
+    }
+    function tabela(colunas, linhas, classe) {
+      if (!colunas.length) return '<p class="placeholder">Nenhuma linha.</p>';
+      return `<div class="tabela-wrap"><table class="res"><thead><tr><th class="idx">#</th>${colunas.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
     <tbody>${linhas.map((r, i) => `<tr class="${classe ? classe(i) : ""}"><td class="idx">${i + 1}</td>${colunas.map((c) => celula(r[c])).join("")}</tr>`).join("")}</tbody></table></div>`;
-}
+    }
 
-function mostrarResultado(r) {
-  const box = $("#resultado");
-  if (r.status === "erro" || r.status === "vazio") {
-    box.innerHTML = `<div class="banner erro ok-enter">${icone("erro", 18)}<div class="corpo">
+    function mostrarResultado(r) {
+      const box = $("#resultado");
+      if (r.status === "erro" || r.status === "vazio") {
+        box.innerHTML = `<div class="banner erro ok-enter">${icone("erro", 18)}<div class="corpo">
       <strong>${r.status === "vazio" ? "Nada para rodar" : "Erro de SQL"}</strong><pre>${esc(r.erro)}</pre></div></div>`;
-    return;
-  }
-  const certo = r.status === "certo";
-  const plural = (n) => `${n} linha${n === 1 ? "" : "s"}`;
-  const faltando = new Set(r.faltando);
-  box.innerHTML = `
-    ${certo
-      ? `<div class="banner ok ok-enter">${icone("ok", 18)}<div class="corpo"><strong>Resposta correta</strong>Salve no answer.sql e depois faça o commit.</div>
+        return;
+      }
+      const certo = r.status === "certo";
+      const plural = (n) => `${n} linha${n === 1 ? "" : "s"}`;
+      const faltando = new Set(r.faltando);
+      box.innerHTML = `
+    ${certo && r.ja_salvo
+          ? blocoGit(r)
+          : certo
+            ? `<div class="banner ok ok-enter">${icone("ok", 18)}<div class="corpo"><strong>Resposta correta</strong>Salve no answer.sql e depois faça o commit.</div>
            <button class="btn sucesso" id="salvar">Salvar no answer.sql</button></div>`
-      : `<div class="banner erro ok-enter">${icone("erro", 18)}<div class="corpo"><strong>Ainda não bate com o esperado</strong>
+            : `<div class="banner erro ok-enter">${icone("erro", 18)}<div class="corpo"><strong>Ainda não bate com o esperado</strong>
            <ul>${r.dicas.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div></div>`}
     <div class="abas" role="tablist">
       <button role="tab" aria-selected="true" data-aba="sua">Seu resultado, ${plural(r.total_linhas)}</button>
       ${certo ? "" : `<button role="tab" aria-selected="false" data-aba="esp">Esperado, ${plural(r.total_esperado)}</button>`}
       <button role="tab" aria-selected="false" data-aba="caminho">Caminho dos dados</button>
+      <button role="tab" aria-selected="false" data-aba="desempenho">Desempenho</button>
     </div>
     <div id="aba-sua">${tabela(r.colunas, r.linhas, (i) => (certo ? "certa" : r.marcas[i] === "sobra" ? "sobra" : ""))}</div>
     <div id="aba-esp" hidden>${tabela(r.colunas_esperadas, r.esperado, (i) => (faltando.has(i) ? "falta" : ""))}</div>
-    <div id="aba-caminho" hidden></div>`;
-  box.querySelectorAll("[role=tab]").forEach((b) => (b.onclick = () => {
-    box.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
-    ["sua", "esp", "caminho"].forEach((a) => { const el = $(`#aba-${a}`); if (el) el.hidden = b.dataset.aba !== a; });
-    if (b.dataset.aba === "caminho") mostrarCaminho();
-  }));
-  if (certo) $("#salvar").onclick = salvar;
-}
+    <div id="aba-caminho" hidden></div>
+    <div id="aba-desempenho" hidden>${painelDesempenho(r.desempenho)}</div>`;
+      box.querySelectorAll("[role=tab]").forEach((b) => (b.onclick = () => {
+        box.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
+        ["sua", "esp", "caminho", "desempenho"].forEach((a) => { const el = $(`#aba-${a}`); if (el) el.hidden = b.dataset.aba !== a; });
+        if (b.dataset.aba === "caminho") mostrarCaminho();
+      }));
+      if (certo && !r.ja_salvo) $("#salvar").onclick = salvar;
+      if (r.ja_salvo) ligarCopiar(r);
+    }
 
-async function rodar() {
-  if (!state.atual) return;
-  const sql = ta.value, btn = $("#rodar");
-  btn.disabled = true;
-  try {
-    const r = await api("/api/rodar", { id: state.atual.id, sql });
-    state.certoSql = r.status === "certo" ? sql : null;
-    state.rodado = sql; state.caminho = null;
-    mostrarResultado(r);
-  } catch (e) {
-    $("#resultado").innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo"><strong>Sem conexão com o painel</strong>
-      <pre>${esc(e.message)}\nConfira se o terminal com o painel ainda está aberto.</pre></div></div>`;
-  } finally { btn.disabled = false; }
-}
-
-async function salvar() {
-  if (!state.certoSql) return;
-  const btn = $("#salvar"); btn.disabled = true;
-  const r = await api("/api/salvar", { id: state.atual.id, sql: state.certoSql });
-  if (!r.salvo) { btn.disabled = false; $("#resultado").insertAdjacentHTML("afterbegin", `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(r.erro)}</div></div>`); return; }
-  try { localStorage.removeItem(rascunho(state.atual.id)); } catch {}
-  btn.textContent = "Salvo";
-  $("#resultado .banner.ok").insertAdjacentHTML("afterend", `
-    <div class="git ok-enter">
+    function blocoGit(r) {
+      return `<div class="git ok-enter">
       <header><span class="corpo" title="${esc(r.arquivo)}"><strong>Resposta salva.</strong> Agora é com você no terminal:</span>
         <button class="btn" id="copiar">Copiar</button></header>
       <pre>${r.git.map((c) => `<span class="p">$ </span>${esc(c)}`).join("\n")}</pre>
-    </div>`);
-  $("#copiar").onclick = async () => {
-    try { await navigator.clipboard.writeText(r.git.join("\n")); $("#copiar").textContent = "Copiado"; }
-    catch { $("#copiar").textContent = "Copie manualmente"; }
-  };
-  $("#resultado").scrollTop = 0;
-  await carregarLista();
-}
+    </div>`;
+    }
+    function ligarCopiar(r) {
+      $("#copiar").onclick = async () => {
+        try { await navigator.clipboard.writeText(r.git.join("\n")); $("#copiar").textContent = "Copiado"; }
+        catch { $("#copiar").textContent = "Copie manualmente"; }
+      };
+    }
+
+    // ---------------------------------------------------------------- desempenho
+    const fmtN = (n) => n.toLocaleString("pt-BR");
+    function fmtMs(ms) {
+      const casas = ms < 10 ? 2 : 1;
+      return `${ms.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas })} ms`;
+    }
+    function barras(titulo, sub, linhas) {
+      const max = Math.max(...linhas.map((l) => l.valor || 0)) || 1;
+      return `<div class="dsp-grupo"><h4>${titulo} <small>${sub}</small></h4>
+    ${linhas.map((l) => `<div class="dsp-linha" title="${esc(l.dica)}">
+        <span class="dsp-rot">${l.rotulo}</span>
+        <span class="dsp-trilho"><i class="${l.classe}" style="width:${Math.max(0.6, (100 * l.valor) / max).toFixed(1)}%"></i></span>
+        <span class="dsp-val">${l.texto}</span></div>`).join("")}</div>`;
+    }
+    function frase(sua, gab) {
+      const r = sua / gab;
+      if (r >= 0.9 && r <= 1.1) return "Praticamente o mesmo trabalho que o gabarito.";
+      if (r > 1.1) return `Sua query fez <strong>${r.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}×</strong> o trabalho do gabarito.`;
+      return `Sua query fez <strong>${Math.round((1 - r) * 100)}% menos</strong> trabalho que o gabarito.`;
+    }
+    function painelDesempenho(d) {
+      if (!d || !d.sua) return `<p class="dsp-nota">${esc(d?.aviso || "Sem medição para esta execução.")}</p>`;
+      const { sua, gabarito: gab } = d;
+      const est = gab?.fonte === "estimado";
+      const tempo = [{
+        rotulo: "Sua query", classe: "sua", valor: sua.ms, texto: fmtMs(sua.ms),
+        dica: `Mediana de ${sua.execucoes} execuções`
+      }];
+      const trab = [{
+        rotulo: "Sua query", classe: "sua", valor: sua.instrucoes, texto: fmtN(sua.instrucoes),
+        dica: "Instruções da máquina virtual do SQLite"
+      }];
+      if (gab) {
+        if (gab.ms != null) tempo.push({
+          rotulo: est ? "Gabarito <em>estimado</em>" : "Gabarito", classe: est ? "gab est" : "gab",
+          valor: gab.ms, texto: (est ? "≈ " : "") + fmtMs(gab.ms),
+          dica: est ? "Estimado: seu tempo × (instruções do gabarito ÷ suas instruções)" : `Mediana de ${gab.execucoes} execuções`
+        });
+        trab.push({
+          rotulo: "Gabarito", classe: "gab", valor: gab.instrucoes, texto: fmtN(gab.instrucoes),
+          dica: "Instruções da máquina virtual do SQLite"
+        });
+      }
+      return `<div class="dsp">
+    ${gab ? `<p class="dsp-resumo">${frase(sua.instrucoes, gab.instrucoes)}</p>` : ""}
+    ${barras("Tempo", `mediana de ${sua.execucoes} execuções`, tempo)}
+    ${barras("Trabalho do SQLite", "instruções executadas", trab)}
+    <p class="dsp-nota">Só informativo, não conta para acertar o desafio. O tempo muda de uma máquina
+      para outra e entre execuções; o número de instruções não muda, por isso é a comparação mais justa.
+      ${!gab ? "Este desafio não tem medição do gabarito."
+          : est ? "O gabarito não está nesta máquina: as instruções dele vêm de <code>data/desempenho_gabarito.json</code> e o tempo é estimado na mesma proporção." : ""}</p>
+  </div>`;
+    }
+
+    async function rodar() {
+      if (!state.atual) return;
+      const sql = ta.value, btn = $("#rodar");
+      btn.disabled = true;
+      try {
+        const r = await api("/api/rodar", { id: state.atual.id, sql });
+        state.certoSql = r.status === "certo" ? sql : null;
+        state.rodado = sql; state.caminho = null;
+        mostrarResultado(r);
+      } catch (e) {
+        $("#resultado").innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo"><strong>Sem conexão com o painel</strong>
+      <pre>${esc(e.message)}\nConfira se o terminal com o painel ainda está aberto.</pre></div></div>`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function salvar() {
+      if (!state.certoSql) return;
+      const btn = $("#salvar"); btn.disabled = true;
+      const r = await api("/api/salvar", { id: state.atual.id, sql: state.certoSql });
+      if (!r.salvo) { btn.disabled = false; $("#resultado").insertAdjacentHTML("afterbegin", `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(r.erro)}</div></div>`); return; }
+      try { localStorage.removeItem(rascunho(state.atual.id)); } catch { }
+      $("#resultado .banner.ok").outerHTML = blocoGit(r);   // salvo: só sobra o passo do git
+      ligarCopiar(r);
+      $("#resultado").scrollTop = 0;
+      await carregarLista();
+    }
 
 
-/* ---------------- caminho dos dados ---------------- */
-const EXPLICA = {
-  cte: "Resultado intermediário com nome. Fica pronto antes da query principal.",
-  from: "Ponto de partida: todas as linhas da tabela.",
-  join: "Cada linha procura par na outra tabela. Uma linha com 3 pares vira 3 linhas.",
-  where: "Filtra linha a linha. Só passa o que for verdadeiro.",
-  group: "Junta as linhas em grupos e calcula as agregações (uma linha por grupo).",
-  having: "Filtra grupos, depois da agregação.",
-  select: "Escolhe e calcula as colunas de saída.",
-  order: "Ordena. A quantidade de linhas não muda.",
-  limit: "Corta o resultado nas primeiras linhas.",
-  resultado: "O que a sua query devolve.",
-};
-const SIGLA = { cte: "CTE", from: "FROM", join: "JOIN", where: "WHERE", group: "GROUP", having: "HAVING",
-  select: "SELECT", order: "ORDER", limit: "LIMIT", resultado: "FIM" };
+    /* ---------------- caminho dos dados ---------------- */
+    const EXPLICA = {
+      cte: "Resultado intermediário com nome. Fica pronto antes da query principal.",
+      from: "Ponto de partida: todas as linhas da tabela.",
+      join: "Cada linha procura par na outra tabela. Uma linha com 3 pares vira 3 linhas.",
+      where: "Filtra linha a linha. Só passa o que for verdadeiro.",
+      group: "Junta as linhas em grupos e calcula as agregações (uma linha por grupo).",
+      having: "Filtra grupos, depois da agregação.",
+      select: "Escolhe e calcula as colunas de saída.",
+      order: "Ordena. A quantidade de linhas não muda.",
+      limit: "Corta o resultado nas primeiras linhas.",
+      resultado: "O que a sua query devolve.",
+    };
+    const SIGLA = {
+      cte: "CTE", from: "FROM", join: "JOIN", where: "WHERE", group: "GROUP", having: "HAVING",
+      select: "SELECT", order: "ORDER", limit: "LIMIT", resultado: "FIM"
+    };
 
-function delta(e, ant) {
-  if (!ant || e.tipo === "cte" || (e.tipo === "from" && ant.tipo === "cte")) return "";
-  const d = e.linhas - ant.linhas, abs = Math.abs(d);
-  const linhas = (n) => `${n} linha${n === 1 ? "" : "s"}`;
-  switch (e.tipo) {
-    case "join":
-      return d > 0 ? `<span class="delta mais">+${abs} pela junção</span>`
-        : d < 0 ? `<span class="delta menos">−${linhas(abs)} sem par</span>`
-        : `<span class="delta neutro">cada linha achou 1 par</span>`;
-    case "where": case "having":
-      return d < 0 ? `<span class="delta menos">−${abs} filtrada${abs === 1 ? "" : "s"}</span>` : `<span class="delta neutro">nenhuma filtrada</span>`;
-    case "group":
-      return `<span class="delta ${d < 0 ? "menos" : "neutro"}">${linhas(ant.linhas)} viraram ${e.linhas} grupo${e.linhas === 1 ? "" : "s"}</span>`;
-    case "limit":
-      return d < 0 ? `<span class="delta menos">−${abs} cortada${abs === 1 ? "" : "s"}</span>` : "";
-    case "order":
-      return `<span class="delta neutro">nova ordem</span>`;
-    default:
-      return d ? `<span class="delta ${d < 0 ? "menos" : "mais"}">${d > 0 ? "+" : "−"}${abs}</span>` : "";
-  }
-}
+    function delta(e, ant) {
+      if (!ant || e.tipo === "cte" || (e.tipo === "from" && ant.tipo === "cte")) return "";
+      const d = e.linhas - ant.linhas, abs = Math.abs(d);
+      const linhas = (n) => `${n} linha${n === 1 ? "" : "s"}`;
+      switch (e.tipo) {
+        case "join":
+          return d > 0 ? `<span class="delta mais">+${abs} pela junção</span>`
+            : d < 0 ? `<span class="delta menos">−${linhas(abs)} sem par</span>`
+              : `<span class="delta neutro">cada linha achou 1 par</span>`;
+        case "where": case "having":
+          return d < 0 ? `<span class="delta menos">−${abs} filtrada${abs === 1 ? "" : "s"}</span>` : `<span class="delta neutro">nenhuma filtrada</span>`;
+        case "group":
+          return `<span class="delta ${d < 0 ? "menos" : "neutro"}">${linhas(ant.linhas)} viraram ${e.linhas} grupo${e.linhas === 1 ? "" : "s"}</span>`;
+        case "limit":
+          return d < 0 ? `<span class="delta menos">−${abs} cortada${abs === 1 ? "" : "s"}</span>` : "";
+        case "order":
+          return `<span class="delta neutro">nova ordem</span>`;
+        default:
+          return d ? `<span class="delta ${d < 0 ? "menos" : "mais"}">${d > 0 ? "+" : "−"}${abs}</span>` : "";
+      }
+    }
 
-function cano(nAntes, quebra) {
-  if (quebra) return '<div class="cano quebra" aria-hidden="true"></div>';
-  const qtd = Math.max(1, Math.min(5, Math.ceil(Math.log10(nAntes + 1) * 1.8)));
-  const larg = 4 + Math.min(14, Math.log10(nAntes + 1) * 4.5);
-  const bolas = Array.from({ length: nAntes ? qtd : 0 }, (_, k) => `<i style="--d:${(-1.6 * k) / qtd}s;--k:${k}"></i>`).join("");
-  return `<div class="cano" style="--larg:${larg.toFixed(1)}px" aria-hidden="true">${bolas}</div>`;
-}
+    function cano(nAntes, quebra) {
+      if (quebra) return '<div class="cano quebra" aria-hidden="true"></div>';
+      const qtd = Math.max(1, Math.min(5, Math.ceil(Math.log10(nAntes + 1) * 1.8)));
+      const larg = 4 + Math.min(14, Math.log10(nAntes + 1) * 4.5);
+      const bolas = Array.from({ length: nAntes ? qtd : 0 }, (_, k) => `<i style="--d:${(-1.6 * k) / qtd}s;--k:${k}"></i>`).join("");
+      return `<div class="cano" style="--larg:${larg.toFixed(1)}px" aria-hidden="true">${bolas}</div>`;
+    }
 
-function amostra(e) {
-  if (!e.colunas.length) return "<p>Sem colunas.</p>";
-  const linhas = e.amostra.map((r) => Object.fromEntries(e.colunas.map((c, i) => [`${i}`, r[i]])));
-  const cols = e.colunas.map((_, i) => `${i}`);
-  const html = tabela(cols, linhas).replace(/<th>(\d+)<\/th>/g, (_, i) => `<th>${esc(e.colunas[+i])}</th>`);
-  return html + (e.linhas > e.amostra.length ? `<p>Mostrando ${e.amostra.length} de ${e.linhas} linhas.</p>` : "");
-}
+    function amostra(e) {
+      if (!e.colunas.length) return "<p>Sem colunas.</p>";
+      const linhas = e.amostra.map((r) => Object.fromEntries(e.colunas.map((c, i) => [`${i}`, r[i]])));
+      const cols = e.colunas.map((_, i) => `${i}`);
+      const html = tabela(cols, linhas).replace(/<th>(\d+)<\/th>/g, (_, i) => `<th>${esc(e.colunas[+i])}</th>`);
+      return html + (e.linhas > e.amostra.length ? `<p>Mostrando ${e.amostra.length} de ${e.linhas} linhas.</p>` : "");
+    }
 
-async function mostrarCaminho() {
-  const box = $("#aba-caminho");
-  if (state.caminho) return;
-  box.innerHTML = '<p class="placeholder">Montando o caminho…</p>';
-  let r;
-  try { r = await api("/api/caminho", { id: state.atual.id, sql: state.rodado }); }
-  catch (e) { box.innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(e.message)}</div></div>`; return; }
-  state.caminho = r;
-  if (!r.etapas.length) { box.innerHTML = `<p class="placeholder">${esc(r.erro || "Nada para mostrar.")}</p>`; return; }
-  const temCte = r.etapas.some((e) => e.tipo === "cte");
-  const unica = r.etapas.length === 1;
-  let html = `<div class="fluxo"><p class="fluxo-intro">${unica
-    ? "Esta query usa uma forma (como UNION ou subqueries no SELECT) que não dá para quebrar em etapas. Este é o resultado final."
-    : "A ordem em que o banco executa a query, com quantas linhas existem depois de cada etapa. Clique numa etapa para ver as linhas."}</p>`;
-  r.etapas.forEach((e, i) => {
-    const ant = r.etapas[i - 1];
-    if (temCte && i === 0) html += '<div class="fluxo-secao">CTEs (WITH)</div>';
-    if (temCte && e.tipo === "from") html += '<div class="fluxo-secao">Query principal</div>';
-    if (ant) html += cano(ant.linhas, e.tipo === "cte" || (e.tipo === "from" && ant.tipo === "cte"));
-    html += `
+    async function mostrarCaminho() {
+      const box = $("#aba-caminho");
+      if (state.caminho) return;
+      box.innerHTML = '<p class="placeholder">Montando o caminho…</p>';
+      let r;
+      try { r = await api("/api/caminho", { id: state.atual.id, sql: state.rodado }); }
+      catch (e) { box.innerHTML = `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(e.message)}</div></div>`; return; }
+      state.caminho = r;
+      if (!r.etapas.length) { box.innerHTML = `<p class="placeholder">${esc(r.erro || "Nada para mostrar.")}</p>`; return; }
+      const temCte = r.etapas.some((e) => e.tipo === "cte");
+      const unica = r.etapas.length === 1;
+      let html = `<div class="fluxo"><p class="fluxo-intro">${unica
+        ? "Esta query usa uma forma (como UNION ou subqueries no SELECT) que não dá para quebrar em etapas. Este é o resultado final."
+        : "A ordem em que o banco executa a query, com quantas linhas existem depois de cada etapa. Clique numa etapa para ver as linhas."}</p>`;
+      r.etapas.forEach((e, i) => {
+        const ant = r.etapas[i - 1];
+        if (temCte && i === 0) html += '<div class="fluxo-secao">CTEs (WITH)</div>';
+        if (temCte && e.tipo === "from") html += '<div class="fluxo-secao">Query principal</div>';
+        if (ant) html += cano(ant.linhas, e.tipo === "cte" || (e.tipo === "from" && ant.tipo === "cte"));
+        html += `
       <button class="etapa ${e.final ? "final" : ""}" aria-expanded="false" data-i="${i}">
         <span class="etapa-icone">${SIGLA[e.tipo] || "SQL"}</span>
         <span class="etapa-corpo"><strong>${esc(e.final && e.tipo !== "resultado" ? `${e.titulo} (resultado final)` : e.titulo)}</strong>
@@ -703,64 +2380,517 @@ async function mostrarCaminho() {
         <span class="etapa-num"><b>${e.linhas}</b><span>linha${e.linhas === 1 ? "" : "s"}</span>${delta(e, ant)}</span>
       </button>
       <div class="etapa-amostra" id="amostra-${i}" hidden></div>`;
-  });
-  box.innerHTML = html + (r.erro ? `<div class="banner erro" style="margin-top:12px">${icone("erro", 18)}<div class="corpo">${esc(r.erro)}</div></div>` : "") + "</div>";
-  box.querySelectorAll(".etapa").forEach((b) => (b.onclick = () => {
-    const alvo = $(`#amostra-${b.dataset.i}`), abrir = alvo.hidden;
-    if (abrir && !alvo.innerHTML) alvo.innerHTML = amostra(r.etapas[+b.dataset.i]);
-    alvo.hidden = !abrir; b.setAttribute("aria-expanded", abrir);
-  }));
-}
+      });
+      box.innerHTML = html + (r.erro ? `<div class="banner erro" style="margin-top:12px">${icone("erro", 18)}<div class="corpo">${esc(r.erro)}</div></div>` : "") + "</div>";
+      box.querySelectorAll(".etapa").forEach((b) => (b.onclick = () => {
+        const alvo = $(`#amostra-${b.dataset.i}`), abrir = alvo.hidden;
+        if (abrir && !alvo.innerHTML) alvo.innerHTML = amostra(r.etapas[+b.dataset.i]);
+        alvo.hidden = !abrir; b.setAttribute("aria-expanded", abrir);
+      }));
+    }
 
-/* ---------------- editor ---------------- */
-const ta = $("#sql"), pre = $("#destaque"), gutter = $("#gutter");
-function atualizarEditor() {
-  pre.innerHTML = destacar(ta.value) + "\n";
-  const n = ta.value.split("\n").length;
-  gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
-  sincronizarScroll();
-}
-function sincronizarScroll() { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop; }
-ta.addEventListener("scroll", sincronizarScroll);
-ta.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); rodar(); return; }
-  if (e.key === "Tab" && !e.shiftKey) {
-    e.preventDefault();
-    ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end");
-    ta.dispatchEvent(new Event("input"));
-  }
-});
-ta.addEventListener("input", () => {
-  atualizarEditor();
-  if (!state.atual) return;
-  try { localStorage.setItem(rascunho(state.atual.id), ta.value); } catch {}
-  if (state.certoSql !== null && ta.value !== state.certoSql) {
-    state.certoSql = null;
-    const s = $("#salvar"); if (s) { s.disabled = true; s.title = "A query mudou. Rode de novo para salvar."; }
-  }
-});
-$("#rodar").onclick = rodar;
 
-/* ---------------- tema ----------------
-   A preferência fica salva pelo servidor em .painel.json (vale para qualquer
-   navegador/endereço); o localStorage é só um cache para não piscar ao abrir. */
-function aplicarTema(tema) {
-  document.documentElement.dataset.tema = tema;
-  document.querySelectorAll(".tema button").forEach((b) => b.setAttribute("aria-checked", b.dataset.tema === tema));
-  try { localStorage.setItem("painel:tema", tema); } catch {}
-}
-document.querySelectorAll(".tema button").forEach((b) => (b.onclick = () => {
-  aplicarTema(b.dataset.tema);
-  api("/api/preferencias", { tema: b.dataset.tema }).catch(() => {});
-}));
-aplicarTema(document.documentElement.dataset.tema || "escuro");
-api("/api/preferencias").then((p) => aplicarTema(p.tema)).catch(() => {});
+    /* ---------------- referência SQL e webview ----------------
+       Três modos no painel central: o desafio, um trecho da referência (ou ela inteira)
+       e a webview com uma página de documentação externa. */
+    let referenciaMd = null;
+    async function carregarReferencia() {
+      if (!referenciaMd) referenciaMd = (await api("/api/referencia")).markdown;
+      return referenciaMd;
+    }
+    function trechoDaReferencia(md, ancora) {
+      const linhas = md.replace(/\r/g, "").split("\n");
+      const ini = linhas.findIndex((l) => /^#{2,3}\s/.test(l) && slug(l.replace(/^#+\s*/, "")) === ancora);
+      if (ini < 0) return null;
+      const nivel = linhas[ini].match(/^#+/)[0].length;
+      let fim = linhas.length;
+      for (let i = ini + 1; i < linhas.length; i++) {
+        const m = linhas[i].match(/^(#+)\s/);
+        if (m && m[1].length <= nivel && !linhas.slice(ini, i).join("\n").match(/```[^`]*$/)) { fim = i; break; }
+      }
+      return { titulo: linhas[ini].replace(/^#+\s*/, ""), md: ["## " + linhas[ini].replace(/^#+\s*/, ""), ...linhas.slice(ini + 1, fim)].join("\n") };
+    }
+    function guardarDesafio() {
+      if (!state.modo || state.modo === "desafio") state.fichaDesafio = $("#ficha").innerHTML;
+    }
+    function barraLeitura(titulo, extra = "") {
+      return `<div class="ref-barra">
+    ${state.atual ? `<button class="btn" id="voltar-desafio">← Voltar ao desafio ${esc(state.atual.numero)}</button>` : ""}
+    <span class="ref-titulo">${titulo}</span>${extra}</div>`;
+    }
+    function ligarVoltar() { const v = $("#voltar-desafio"); if (v) v.onclick = voltarAoDesafio; }
+    function erroNaFicha(msg) {
+      $("#ficha").innerHTML = barraLeitura("Referência SQL") +
+        `<div class="banner erro">${icone("erro", 18)}<div class="corpo">${esc(msg)}</div></div>`;
+      ligarVoltar();
+    }
 
-carregarLista().then(() => {
-  const hash = decodeURIComponent(location.hash.slice(1));
-  const alvo = state.desafios.find((d) => d.id === hash) || state.desafios.find((d) => d.situacao !== "concluido");
-  if (alvo) abrir(alvo.id);
-}).catch((e) => { $("#lista").innerHTML = `<p class="placeholder" style="padding:16px">${esc(e.message)}</p>`; });
-</script>
+    async function abrirTrecho(ancora) {
+      guardarDesafio();
+      let md;
+      try { md = await carregarReferencia(); } catch (e) { return erroNaFicha(e.message); }
+      const trecho = ancora && trechoDaReferencia(md, decodeURIComponent(ancora));
+      if (!trecho) return abrirReferencia(ancora);
+      state.modo = "trecho";
+      sairDaWebview();
+      $("#ficha").innerHTML = barraLeitura(`Referência SQL › ${inline(trecho.titulo)}`,
+        '<button class="btn" id="ref-completa">Referência completa</button>') +
+        `<div class="md trecho">${markdown(trecho.md)}</div>`;
+      ligarVoltar();
+      $("#ref-completa").onclick = () => abrirReferencia(ancora);
+      $("#ficha").parentElement.scrollTop = 0;
+    }
+
+    async function abrirReferencia(ancora) {
+      guardarDesafio();
+      let md;
+      try { md = await carregarReferencia(); } catch (e) { return erroNaFicha(e.message); }
+      state.modo = "referencia";
+      sairDaWebview();
+      $("#btn-ref").setAttribute("aria-pressed", "true");
+      $("#ficha").innerHTML = barraLeitura("Referência SQL") + `<div class="md">${markdown(md)}</div>`;
+      ligarVoltar();
+      const alvo = ancora && document.getElementById(decodeURIComponent(ancora));
+      if (alvo) alvo.scrollIntoView({ block: "start" }); else $("#ficha").parentElement.scrollTop = 0;
+    }
+
+    function abrirWebview(url) {
+      guardarDesafio();
+      state.modo = "webview";
+      const [pagina, frag] = url.split("#");
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      state.web = { pilha: [{ url: pagina, titulo: host }], i: 0, frag };
+      document.querySelector(".bancada").classList.add("lendo");
+      document.querySelector("section.enunciado").classList.add("web");
+      $("#ficha").innerHTML = `<div class="webview">
+      ${barraLeitura(`<span class="web-nav">
+          <button class="btn icone" id="web-tras" title="Página anterior (Alt + ←)" aria-label="Página anterior" disabled>${seta("esq")}</button>
+          <button class="btn icone" id="web-frente" title="Próxima página (Alt + →)" aria-label="Próxima página" disabled>${seta("dir")}</button>
+        </span><span class="web-local"><span class="web-host">${esc(host)}</span><span class="web-pag"></span></span>`,
+        `<a class="btn" id="web-fora" href="${esc(url)}" target="_blank" rel="noopener">Abrir no navegador</a>`)}
+      <div class="web-corpo">
+        <iframe title="Documentação: ${esc(host)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          referrerpolicy="no-referrer"></iframe>
+        <div class="web-carregando" role="status" aria-live="polite">
+          <span class="giro" aria-hidden="true"></span>
+          <strong>Carregando <span class="web-onde">${esc(host)}</span></strong>
+          <span class="web-msg"></span>
+          <span class="barrinha" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+    </div>`;
+      $("#ficha iframe").addEventListener("load", () => carregando(false));
+      $("#web-tras").onclick = () => irPara(state.web.i - 1);
+      $("#web-frente").onclick = () => irPara(state.web.i + 1);
+      ligarVoltar();
+      irPara(0);
+      $("#ficha").parentElement.scrollTop = 0;
+    }
+    function seta(lado) {
+      const d = lado === "esq" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5";
+      return `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    }
+    function hostDe(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } }
+    function carregando(sim) {
+      const aviso = $("#ficha .web-carregando");
+      if (!aviso) return;
+      clearTimeout(state.web.demora);
+      if (!sim) { aviso.classList.add("pronto"); return; }
+      const atual = state.web.pilha[state.web.i];
+      aviso.querySelector(".web-onde").textContent = hostDe(atual.url);
+      aviso.querySelector(".web-msg").textContent = "Buscando a página da documentação…";
+      aviso.classList.remove("pronto");
+      state.web.demora = setTimeout(() => {
+        aviso.querySelector(".web-msg").innerHTML = `Está demorando. Confira a internet ou <a href="${esc(atual.url)}" target="_blank" rel="noopener">abra no navegador</a>.`;
+      }, 6000);
+    }
+    function atualizarBarraWeb() {
+      const w = state.web, atual = w.pilha[w.i];
+      $("#web-tras").disabled = w.i <= 0;
+      $("#web-frente").disabled = w.i >= w.pilha.length - 1;
+      $("#ficha .web-host").textContent = hostDe(atual.url);
+      const pag = atual.titulo && atual.titulo !== hostDe(atual.url) ? atual.titulo : "";
+      $("#ficha .web-pag").textContent = pag;
+      $("#ficha .web-local").title = atual.url;
+      $("#web-fora").href = atual.url;
+    }
+    function irPara(i) {
+      const w = state.web;
+      if (!w || i < 0 || i >= w.pilha.length) return;
+      w.i = i;
+      const frag = i === 0 && w.frag ? "#" + encodeURIComponent(w.frag) : "";
+      $("#ficha iframe").src = `/webview?url=${encodeURIComponent(w.pilha[i].url)}${frag}`;
+      atualizarBarraWeb();
+      carregando(true);
+    }
+    // o script de aviso da webview conta quando a página carregou ou vai trocar de página
+    window.addEventListener("message", (e) => {
+      const quadro = $("#ficha .webview iframe");
+      if (state.modo !== "webview" || !quadro || e.source !== quadro.contentWindow) return;
+      const d = e.data || {}, w = state.web;
+      if (d.webview === "saindo" && typeof d.destino === "string") {
+        w.pilha = w.pilha.slice(0, w.i + 1).concat({ url: d.destino, titulo: "" });
+        w.i++;
+        atualizarBarraWeb();
+        carregando(true);
+      } else if (d.webview === "carregou" && typeof d.url === "string") {
+        // voltar/avançar do próprio navegador também navega o iframe: acompanha a pilha
+        if (d.url !== w.pilha[w.i].url) {
+          if (w.pilha[w.i - 1]?.url === d.url) w.i--;
+          else if (w.pilha[w.i + 1]?.url === d.url) w.i++;
+        }
+        w.pilha[w.i] = { url: d.url, titulo: String(d.titulo || "").slice(0, 120) };
+        atualizarBarraWeb();
+        carregando(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (state.modo !== "webview" || !e.altKey) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); irPara(state.web.i - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); irPara(state.web.i + 1); }
+    });
+    function sairDaWebview() {
+      document.querySelector(".bancada").classList.remove("lendo");
+      document.querySelector("section.enunciado").classList.remove("web");
+    }
+
+    function voltarAoDesafio() {
+      if (!state.modo || state.modo === "desafio") return;
+      state.modo = "desafio";
+      sairDaWebview();
+      $("#btn-ref").setAttribute("aria-pressed", "false");
+      $("#ficha").innerHTML = state.fichaDesafio || "";
+      $("#ficha").parentElement.scrollTop = 0;
+    }
+    $("#btn-ref").onclick = () => (state.modo === "referencia" ? voltarAoDesafio() : abrirReferencia());
+    $("#ficha").addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (!a || a.closest(".webview")) return;
+      const href = a.getAttribute("href");
+      if (/^https?:/.test(href) && !href.startsWith(location.origin)) { e.preventDefault(); return abrirWebview(href); }
+      e.preventDefault();
+      if (href.includes("referencia-sql.md")) {
+        const ancora = href.split("#")[1];
+        return state.modo === "referencia" ? abrirReferencia(ancora) : abrirTrecho(ancora);
+      }
+      if (href.startsWith("#")) {
+        const ancora = href.slice(1);
+        if (state.modo === "referencia") {
+          const alvo = document.getElementById(decodeURIComponent(ancora));
+          if (alvo) alvo.scrollIntoView({ block: "start", behavior: "smooth" });
+        } else abrirTrecho(ancora);
+      }
+    });
+
+    /* ---------------- editor ---------------- */
+    const ta = $("#sql"), pre = $("#destaque"), gutter = $("#gutter");
+    function atualizarEditor() {
+      pre.innerHTML = destacar(ta.value) + "\n";
+      const n = ta.value.split("\n").length;
+      gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+      sincronizarScroll();
+    }
+    function sincronizarScroll() { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop; }
+    ta.addEventListener("scroll", sincronizarScroll);
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); rodar(); return; }
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end");
+        ta.dispatchEvent(new Event("input"));
+      }
+    });
+    ta.addEventListener("input", () => {
+      atualizarEditor();
+      if (!state.atual) return;
+      try { localStorage.setItem(rascunho(state.atual.id), ta.value); } catch { }
+      if (state.certoSql !== null && ta.value !== state.certoSql) {
+        state.certoSql = null;
+        const s = $("#salvar"); if (s) { s.disabled = true; s.title = "A query mudou. Rode de novo para salvar."; }
+      }
+    });
+    $("#rodar").onclick = rodar;
+
+    /* ---------------- tema ----------------
+       A preferência fica salva pelo servidor em .painel.json (vale para qualquer
+       navegador/endereço); o localStorage é só um cache para não piscar ao abrir. */
+    function aplicarTema(tema) {
+      document.documentElement.dataset.tema = tema;
+      document.querySelectorAll(".tema button").forEach((b) => b.setAttribute("aria-checked", b.dataset.tema === tema));
+      try { localStorage.setItem("painel:tema", tema); } catch { }
+    }
+    document.querySelectorAll(".tema button").forEach((b) => (b.onclick = () => {
+      aplicarTema(b.dataset.tema);
+      api("/api/preferencias", { tema: b.dataset.tema }).catch(() => { });
+    }));
+    /* ---------------- tour inicial (Driver.js) ---------------- */
+    // estado no localStorage: { status: "andamento" | "concluido", passo, versao }
+    // Enquanto não chegar ao último passo, o tour volta a cada vez que a página abre.
+    const TOUR_CHAVE = "painel:tour", TOUR_VERSAO = 3;
+    const TOUR_DESAFIO = "01_select_basico/01_select_tudo";
+    const TOUR_DESAFIO_DICAS = "02_loja_joins_group_by/01_faturamento_por_categoria";   // o 01 não tem dica nem "Para consultar"
+    // exemplos que o tour escreve no editor (o conteúdo original volta quando o tour fecha)
+    const TOUR_SQL_ERRADA = `-- Exemplo do tour (não passa): o desafio pede
+-- todas as colunas, mas aqui só vem a coluna name.
+SELECT name
+FROM categories;`;
+    const TOUR_SQL_CERTA = `-- Exemplo do tour (passa): o * traz todas as
+-- colunas da tabela, como o desafio pede.
+SELECT *
+FROM categories;`;
+    let tour = null;
+
+    function lerTour() {
+      try { const t = JSON.parse(localStorage.getItem(TOUR_CHAVE)); return t && t.versao === TOUR_VERSAO ? t : null; }
+      catch { return null; }
+    }
+    function gravarTour(status, passo = 0) {
+      try { localStorage.setItem(TOUR_CHAVE, JSON.stringify({ status, passo, versao: TOUR_VERSAO, em: new Date().toISOString() })); } catch { }
+    }
+    const moduloDoTour = () => $(`#lista button[data-id="${TOUR_DESAFIO}"]`)?.closest(".modulo");
+
+    async function garantirModuloAberto() {
+      const mod = TOUR_DESAFIO.split("/")[0];
+      if (state.fechados.has(mod)) { state.fechados.delete(mod); desenharLista(); }
+    }
+    async function garantirDesafioAberto() {
+      if (state.atual?.id !== TOUR_DESAFIO || state.modo !== "desafio") await abrir(TOUR_DESAFIO);
+    }
+    function escreverNoEditor(sql) {
+      // guarda o que o aluno tinha antes do primeiro exemplo, para devolver no fim
+      if (!state.tourEditor) state.tourEditor = { id: state.atual.id, valor: ta.value };
+      if (ta.value !== sql) { ta.value = sql; atualizarEditor(); }   // sem evento input: não vira rascunho
+    }
+    function devolverEditor() {
+      const o = state.tourEditor;
+      state.tourEditor = null;
+      if (!o || state.atual?.id !== o.id || ta.value === o.valor) return;
+      ta.value = o.valor; atualizarEditor();
+      state.certoSql = null; state.rodado = null; state.caminho = null;
+      $("#resultado").innerHTML = '<p class="placeholder">Rode a query para ver o resultado comparado com o esperado.</p>';
+    }
+    async function rodarExemplo(sql) {
+      await garantirDesafioAberto();
+      if (state.rodado === sql && ta.value === sql && $("#resultado .abas")) return;  // já está na tela
+      escreverNoEditor(sql);
+      await rodar();
+    }
+    async function abrirDesafioDicas() {
+      if (state.atual?.id !== TOUR_DESAFIO_DICAS || state.modo !== "desafio") await abrir(TOUR_DESAFIO_DICAS);
+      $("#ficha").parentElement.scrollTop = 0;
+    }
+    async function prepararErrada() { await garantirDesafioAberto(); escreverNoEditor(TOUR_SQL_ERRADA); }
+    const rodarErrada = () => rodarExemplo(TOUR_SQL_ERRADA);
+    async function rodarCerta() {
+      // a resposta de verdade, se o answer.sql já resolve o desafio; senão, o exemplo comentado
+      await garantirDesafioAberto();
+      const salva = state.atual.answer || "";
+      if (state.tourCerta === undefined) {
+        const r = salva.trim() ? await api("/api/rodar", { id: TOUR_DESAFIO, sql: salva }).catch(() => null) : null;
+        state.tourCerta = r?.status === "certo" ? salva : TOUR_SQL_CERTA;
+      }
+      await rodarExemplo(state.tourCerta);
+    }
+
+    const passo = (n, total) => `<span class="tour-passo">Passo ${n} de ${total}</span><br>`;
+    const TOUR_PASSOS = [
+      {
+        prep: null, popover: {
+          title: "Boas-vindas ao SQL Learning",
+          description: "Aqui você resolve desafios de SQL contra bancos de verdade e vê na hora se acertou. " +
+            "Vamos usar o primeiro módulo, <strong>SELECT básico</strong>, para mostrar como tudo funciona. Leva um minuto."
+        }
+      },
+      {
+        el: ".topo .progresso", popover: {
+          title: "Seu progresso", side: "bottom", align: "center",
+          description: "Cada desafio resolvido vale pontos (fácil 10, médio 20, difícil 30). Os pontos sobem você de nível."
+        }
+      },
+      {
+        el: moduloDoTour, prep: garantirModuloAberto, popover: {
+          title: "Módulos e desafios", side: "right", align: "start",
+          description: "Os desafios ficam agrupados por módulo, cada um com um banco diferente. O ícone à direita mostra se " +
+            "está pendente, em andamento ou concluído. Clique no nome do módulo para recolher."
+        }
+      },
+      {
+        el: () => $(`#lista button[data-id="${TOUR_DESAFIO}"]`), prep: garantirModuloAberto,
+        popover: {
+          title: "Abra um desafio", side: "right", align: "center",
+          description: "Vamos abrir o primeiro: <strong>Select tudo</strong>. Clique em Próximo."
+        }
+      },
+      {
+        el: "section.enunciado", prep: garantirDesafioAberto, popover: {
+          title: "O enunciado", side: "right", align: "start",
+          description: "Diz o que a query precisa devolver e em quais tabelas procurar. Logo abaixo aparecem as tabelas do banco, " +
+            "com as colunas de cada uma."
+        }
+      },
+      {
+        el: ".editor-box", prep: garantirDesafioAberto, popover: {
+          title: "Seu editor", side: "left", align: "start",
+          description: "Escreva a query aqui, com destaque de sintaxe. O rascunho fica salvo neste navegador enquanto você não termina."
+        }
+      },
+      {
+        el: ".editor-box", prep: prepararErrada, popover: {
+          title: "Rodar", side: "left", align: "start",
+          description: "Escrevemos no editor uma query de exemplo que <strong>ainda não resolve</strong> o desafio: ela pega só a " +
+            "coluna <code>name</code>. O botão <strong>Rodar</strong> (ou <kbd>Ctrl</kbd> + <kbd>Enter</kbd>) roda num banco novo e " +
+            "compara com o esperado. Clique nele ou em Próximo."
+        }
+      },
+      {
+        el: "#resultado .banner", prep: rodarErrada, popover: {
+          title: "Quando não bate", side: "left", align: "start",
+          description: "O painel diz o que está diferente: aqui, faltou a coluna <code>id</code>. As linhas em vermelho estão no seu " +
+            "resultado mas não do jeito esperado."
+        }
+      },
+      {
+        el: "#resultado .abas", prep: rodarErrada, popover: {
+          title: "Olhe por dentro", side: "left", align: "start",
+          description: "<strong>Esperado</strong> mostra o que devia sair. <strong>Caminho dos dados</strong> mostra quantas linhas " +
+            "sobram em cada etapa (FROM, WHERE, GROUP BY…). <strong>Desempenho</strong> compara sua query com o gabarito."
+        }
+      },
+      {
+        el: ".trabalho", prep: rodarCerta, popover: {
+          title: "Quando acerta", side: "left", align: "center",
+          description: "Agora a resposta que resolve: <code>SELECT *</code> traz todas as colunas de <code>categories</code>, " +
+            "exatamente o que o enunciado pede, e cada linha bate com o esperado. Se a resposta ainda não estiver salva, aparece " +
+            "<strong>Salvar no answer.sql</strong>; se já estiver, como aqui, o painel mostra direto os comandos de git para o " +
+            "commit e o push. Ao fechar o tour, o editor volta a ter o que você tinha escrito."
+        }
+      },
+      {
+        el: () => $("#ficha details.consultar"), prep: abrirDesafioDicas, popover: {
+          title: "Para consultar", side: "right", align: "start",
+          description: "Também começa fechado. Lista os assuntos de SQL que ajudam no desafio, cada um com exemplos na referência: " +
+            "o link abre só aquele trecho aqui mesmo, com um botão para voltar ao desafio."
+        }
+      },
+      {
+        el: () => $("#ficha details.dica"), prep: abrirDesafioDicas, popover: {
+          title: "Dica, só se precisar", side: "right", align: "start",
+          description: "A partir do módulo 02, quase todo desafio tem uma dica. Ela começa <strong>fechada</strong> para você tentar " +
+            "sozinho primeiro: clique nela quando quiser uma ajuda. Ela ensina o conceito, sem entregar a query."
+        }
+      },
+      {
+        el: "#btn-ref", popover: {
+          title: "Referência SQL", side: "bottom", align: "end",
+          description: "Um exemplo curto de cada recurso usado nos desafios, com os erros mais comuns e links para a documentação."
+        }
+      },
+      {
+        el: ".topo .tema", popover: {
+          title: "Tema", side: "bottom", align: "end",
+          description: "Escuro ou claro. A escolha fica salva para a próxima vez."
+        }
+      },
+      {
+        el: "#btn-tour", popover: {
+          title: "Pronto para começar", side: "bottom", align: "end",
+          description: "Se quiser ver este tour de novo, é só clicar aqui. Bons estudos!"
+        }
+      },
+    ];
+
+    function elementoDoPasso(p) {
+      if (!p.el) return undefined;
+      return typeof p.el === "function" ? p.el() || undefined : $(p.el) || undefined;
+    }
+    async function prepararPasso(i) {
+      const p = TOUR_PASSOS[i];
+      try { if (p?.prep) await p.prep(); } catch (e) { console.warn("tour:", e); }
+    }
+    function passosDriver() {
+      const total = TOUR_PASSOS.length;
+      return TOUR_PASSOS.map((p, i) => ({
+        element: p.el ? () => elementoDoPasso(p) : undefined,
+        popover: { ...p.popover, description: passo(i + 1, total) + p.popover.description },
+      }));
+    }
+
+    async function iniciarTour(desde = 0) {
+      if (!window.driver?.js?.driver) return;               // biblioteca não carregou: segue sem tour
+      if (tour?.isActive()) tour.destroy();
+      const escuro = document.documentElement.dataset.tema !== "claro";
+      const semAnimacao = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      tour = window.driver.js.driver({
+        steps: passosDriver(),
+        popoverClass: "tour-sql",
+        showProgress: false,
+        nextBtnText: "Próximo", prevBtnText: "Voltar", doneBtnText: "Começar",
+        overlayColor: escuro ? "#000" : "#172033", overlayOpacity: escuro ? 0.62 : 0.42,
+        stagePadding: 6, stageRadius: 10, smoothScroll: true, animate: !semAnimacao,
+        allowClose: true,
+        disableActiveInteraction: false,          // dá para clicar e digitar na área destacada
+        overlayClickBehavior: () => chamarAtencao(), // clicar fora não fecha: o balão só dá um aviso
+        onHighlighted: () => {
+          const i = tour.getActiveIndex() ?? 0;
+          if (lerTour()?.status !== "concluido") gravarTour("andamento", i);
+          rotuloBotaoTour();
+        },
+        onNextClick: async () => {
+          const i = tour.getActiveIndex() ?? 0;
+          if (!tour.hasNextStep()) { gravarTour("concluido", i); tour.destroy(); devolverEditor(); rotuloBotaoTour(); return; }
+          await prepararPasso(i + 1);
+          tour.moveNext();
+        },
+        onPrevClick: async () => {
+          const i = tour.getActiveIndex() ?? 0;
+          await prepararPasso(i - 1);
+          tour.movePrevious();
+        },
+        onDestroyStarted: () => {
+          // fechar no × ou no Esc só pausa: o passo fica salvo e o tour volta ao recarregar
+          tour.destroy();
+          devolverEditor();
+          rotuloBotaoTour();
+        },
+      });
+      await prepararPasso(desde);
+      tour.drive(desde);
+    }
+    const passoSalvo = (t) => Math.min(Math.max(t?.passo || 0, 0), TOUR_PASSOS.length - 1);
+    function tourAutomatico() {
+      const t = lerTour();
+      rotuloBotaoTour();
+      if (t?.status !== "concluido") return iniciarTour(passoSalvo(t));   // primeira visita ou ainda não terminou
+    }
+    function rotuloBotaoTour() {
+      const t = lerTour(), b = $("#btn-tour");
+      const falta = t?.status !== "concluido";
+      b.textContent = falta && !tour?.isActive() ? `Continuar tour (${passoSalvo(t) + 1}/${TOUR_PASSOS.length})` : "Tour";
+      b.classList.toggle("pendente", falta && !tour?.isActive());
+    }
+    function chamarAtencao() {
+      const balao = $(".driver-popover");
+      if (!balao) return;
+      balao.classList.remove("chamando"); void balao.offsetWidth; balao.classList.add("chamando");
+    }
+    $("#btn-tour").onclick = () => {
+      const t = lerTour();
+      iniciarTour(t?.status === "concluido" ? 0 : passoSalvo(t));
+    };
+
+    aplicarTema(document.documentElement.dataset.tema || "escuro");
+    api("/api/preferencias").then((p) => aplicarTema(p.tema)).catch(() => { });
+
+    const veioDaReferencia = location.pathname.endsWith("referencia-sql.md") ? location.hash.slice(1) || null : undefined;
+    if (veioDaReferencia !== undefined) history.replaceState(null, "", "/");
+    carregarLista().then(async () => {
+      if (veioDaReferencia !== undefined) return veioDaReferencia ? abrirTrecho(veioDaReferencia) : abrirReferencia();
+      const hash = decodeURIComponent(location.hash.slice(1));
+      const alvo = state.desafios.find((d) => d.id === hash) || state.desafios.find((d) => d.situacao !== "concluido");
+      if (alvo) await abrir(alvo.id);
+      tourAutomatico();
+    }).catch((e) => { $("#lista").innerHTML = `<p class="placeholder" style="padding:16px">${esc(e.message)}</p>`; });
+  </script>
 </body>
+
 </html>

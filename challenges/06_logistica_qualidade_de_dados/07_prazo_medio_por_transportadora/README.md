@@ -21,3 +21,13 @@ Ordene por `transportadora`.
 **Tabelas:** `deliveries`
 
 **Dica:** Detecte o formato pela posição da barra: `CASE WHEN SUBSTR(x, 3, 1) = '/' THEN SUBSTR(x, 7, 4) || '-' || SUBSTR(x, 4, 2) || '-' || SUBSTR(x, 1, 2) ELSE x END`. Faça a limpeza numa CTE e o cálculo depois.
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Funções de texto**: [exemplos na referência](../../../docs/referencia-sql.md#texto-trim-lower-upper-e-substr)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

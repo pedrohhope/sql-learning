@@ -16,3 +16,10 @@ Ordene da maior para a menor `evolucao`.
 **Tabelas:** `courses`, `enrollments`, `grades`
 
 **Dica:** Dá para fazer a subtração direto entre duas agregações condicionais: `AVG(CASE WHEN ... END) - AVG(CASE WHEN ... END)`.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

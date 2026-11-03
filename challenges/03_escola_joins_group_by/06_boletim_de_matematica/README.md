@@ -18,3 +18,10 @@ deve ficar **`NULL`** (não `0`!). Ordene por `turma` e depois `aluno`.
 **Tabelas:** `classes` (turmas), `students` (alunos), `enrollments` (matrículas), `courses` (disciplinas), `teachers` (professores), `grades` (notas)
 
 **Dica:** `MAX(CASE WHEN g.term = 1 THEN g.score END)` pega a nota do bimestre 1. Sem `ELSE`, o `CASE` devolve `NULL` — e `AVG` ignora `NULL`.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

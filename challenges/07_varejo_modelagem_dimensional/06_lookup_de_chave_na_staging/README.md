@@ -20,3 +20,9 @@ Ordene por `staging_id`. Atenção às vendas que caem exatamente no dia de uma 
 **Tabelas:** `stg_sales`, `dim_product`
 
 **Dica:** `JOIN dim_product p ON p.product_id = s.product_id AND s.sale_date BETWEEN p.valid_from AND p.valid_to`. Usar `is_current = 1` aqui é o erro clássico — aplicaria o preço de hoje a vendas antigas.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **Esquema estrela e SCD tipo 2**: [exemplos na referência](../../../docs/referencia-sql.md#esquema-estrela-e-scd-tipo-2)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

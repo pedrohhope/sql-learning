@@ -17,3 +17,9 @@ Mostre só os dias que têm eventos. Ordene por `dia`.
 **Tabelas:** `events`
 
 **Dica:** `DATE(event_time)` e `COUNT(DISTINCT user_id)`. Um usuário com 30 eventos no dia conta 1.
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

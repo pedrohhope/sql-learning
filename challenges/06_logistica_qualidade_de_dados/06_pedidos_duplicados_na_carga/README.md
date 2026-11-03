@@ -16,3 +16,12 @@ Só as cópias aparecem (o original não). Ordene por `id_duplicado`.
 **Tabelas:** `orders`
 
 **Dica:** `ROW_NUMBER() OVER (PARTITION BY customer_id, order_date, total ORDER BY id)` — as linhas com número maior que 1 são cópias. `MIN(id) OVER (PARTITION BY ...)` dá o original.
+
+## Para consultar
+
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **ROW_NUMBER, RANK e DENSE_RANK**: [exemplos na referência](../../../docs/referencia-sql.md#row_number-rank-e-dense_rank)
+- **Agregações com OVER**: [exemplos na referência](../../../docs/referencia-sql.md#agregações-com-over)
+- **Deduplicação**: [exemplos na referência](../../../docs/referencia-sql.md#deduplicação)
+
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

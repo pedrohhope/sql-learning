@@ -49,6 +49,19 @@ ORDER BY → LIMIT), com quantas linhas existem depois de cada etapa e o que mud
 etapa para ver as linhas daquele ponto. Ótimo para entender por que um JOIN
 multiplica linhas ou por que o filtro deveria estar no `HAVING`.
 
+Na primeira vez que o painel abre, um tour curto apresenta a plataforma usando o
+desafio 01 do módulo 01. O passo em que você parou fica salvo no navegador (se recarregar,
+ele continua de onde estava). Até chegar ao último passo, o tour volta sempre que o painel abre; fechar no × só pausa. Dá para clicar e digitar na parte destacada. O botão **Tour** no topo retoma ou mostra tudo de novo.
+
+Quando a query certa já é a que está no `answer.sql`, o painel não pede para salvar de
+novo: mostra direto os comandos de git.
+
+A aba **Desempenho** compara a sua query com o gabarito em um gráfico: tempo
+(mediana de algumas execuções) e trabalho do SQLite (instruções executadas, um
+número que não depende do computador). É só informativo — não conta para acertar.
+Sem a pasta `solutions/`, as instruções do gabarito vêm de
+`data/desempenho_gabarito.json` e o tempo dele é estimado na mesma proporção.
+
 O painel só usa a biblioteca padrão do Python e só aceita conexões da sua própria
 máquina. Para parar, `Ctrl + C` no terminal.
 
@@ -71,6 +84,23 @@ pytest challenges/01_select_basico/01_select_tudo -v
 
 5. Quando passar, siga o fluxo descrito em `docs/workflow-git.md` para subir
    sua solução via Pull Request.
+
+## Referência e ferramentas
+
+- **[docs/referencia-sql.md](docs/referencia-sql.md)**: um exemplo curto de cada recurso
+  usado nos desafios (JOINs, GROUP BY, CASE, datas, CTEs, window functions, padrões de
+  engenharia de dados...), com os erros mais comuns e links para a documentação oficial.
+  Cada enunciado termina com uma seção **Para consultar** apontando para o que importa
+  naquele desafio. No painel, o botão **Referência SQL** abre tudo sem sair da tela;
+  clicar em "exemplos na referência" num enunciado abre só aquele trecho, com um botão
+  para voltar ao desafio. Links da documentação oficial (sqlite.org, Wikipedia, Kimball)
+  abrem numa webview dentro do painel — precisa de internet; o botão **Abrir no
+  navegador** fica sempre à mão. Dentro dela, ‹ e › (ou Alt + ← / Alt + →) voltam e
+  avançam entre as páginas visitadas.
+- **[DB Browser for SQLite](https://sqlitebrowser.org/)**: programa gratuito para abrir e
+  explorar um banco SQLite com interface gráfica.
+- **[sqlite3](https://www.sqlite.org/cli.html)**: o terminal oficial do SQLite.
+- **[Documentação do SQLite](https://www.sqlite.org/lang.html)**: a referência completa.
 
 ## Os bancos de dados
 

@@ -16,3 +16,10 @@ Ordene por `cidade`.
 **Tabelas:** `customers`
 
 **Dica:** `UPPER(SUBSTR(TRIM(city), 1, 1)) || LOWER(SUBSTR(TRIM(city), 2))`. Agrupe por essa expressão (pode usar o alias no `GROUP BY` do SQLite).
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Funções de texto**: [exemplos na referência](../../../docs/referencia-sql.md#texto-trim-lower-upper-e-substr)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

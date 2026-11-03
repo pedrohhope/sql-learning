@@ -16,3 +16,8 @@ O primeiro passo de qualidade é medir os buracos. Monte **uma única linha** co
 **Tabelas:** `orders`, `deliveries`, `customers`
 
 **Dica:** `COUNT(*)` conta linhas; `COUNT(coluna)` conta só os não nulos — a diferença são os nulos. Para juntar várias tabelas numa linha, use subqueries escalares: `SELECT (SELECT ...) AS a, (SELECT ...) AS b`.
+
+## Para consultar
+
+- **Subqueries e EXISTS**: [exemplos na referência](../../../docs/referencia-sql.md#subqueries-e-exists)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

@@ -18,3 +18,13 @@ Ordene por `email_normalizado`.
 **Tabelas:** `customers`
 
 **Dica:** `LOWER(TRIM(email))` normaliza. Agrupe pela expressão e filtre com `HAVING COUNT(*) > 1`.
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **HAVING**: [exemplos na referência](../../../docs/referencia-sql.md#having)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Funções de texto**: [exemplos na referência](../../../docs/referencia-sql.md#texto-trim-lower-upper-e-substr)
+- **Deduplicação**: [exemplos na referência](../../../docs/referencia-sql.md#deduplicação)
+
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

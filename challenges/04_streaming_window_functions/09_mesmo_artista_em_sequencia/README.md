@@ -13,3 +13,12 @@ A ordem das linhas não importa.
 **Tabelas:** `users`, `plays`, `tracks`, `artists`
 
 **Dica:** `LAG(artist_id) OVER (PARTITION BY user_id ORDER BY played_at, id)` traz o artista anterior. Depois some `CASE WHEN atual = anterior THEN 1 ELSE 0 END` por usuário.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **LAG e LEAD**: [exemplos na referência](../../../docs/referencia-sql.md#lag-e-lead)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

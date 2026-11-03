@@ -18,3 +18,10 @@ Ordene por `posicao_rank` e depois por `faixa`.
 **Tabelas:** `plays`, `tracks`, `artists`
 
 **Dica:** Compare as duas colunas de posição: em empates, `RANK` pula números (1, 1, 3) e `DENSE_RANK` não (1, 1, 2). Dá para usar `COUNT(DISTINCT ...)` dentro do `ORDER BY` do `OVER`.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **ROW_NUMBER, RANK e DENSE_RANK**: [exemplos na referência](../../../docs/referencia-sql.md#row_number-rank-e-dense_rank)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

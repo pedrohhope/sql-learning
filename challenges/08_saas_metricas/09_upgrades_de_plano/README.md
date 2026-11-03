@@ -18,3 +18,11 @@ Ordene por `mes_upgrade` e depois `empresa`.
 **Tabelas:** `subscriptions`, `customers`
 
 **Dica:** `LEAD(plan)`, `LEAD(mrr)` e `LEAD(start_date) OVER (PARTITION BY customer_id ORDER BY start_date)` trazem a assinatura seguinte para a mesma linha.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **LAG e LEAD**: [exemplos na referência](../../../docs/referencia-sql.md#lag-e-lead)
+- **Métricas de produto**: [exemplos na referência](../../../docs/referencia-sql.md#métricas-de-produto)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

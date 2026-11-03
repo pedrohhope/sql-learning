@@ -20,3 +20,13 @@ Colunas: `regra`, `qtd`. As 7 regras aparecem mesmo que alguma dê `0`. Ordene p
 **Tabelas:** `customers`, `orders`, `deliveries`
 
 **Dica:** Um `SELECT 'nome_da_regra' AS regra, COUNT(*) AS qtd FROM ... WHERE ...` por regra, todos unidos com `UNION ALL`. Reaproveite a lógica dos desafios anteriores.
+
+## Para consultar
+
+- **LEFT JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#left-join)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Funções de texto**: [exemplos na referência](../../../docs/referencia-sql.md#texto-trim-lower-upper-e-substr)
+- **Subqueries e EXISTS**: [exemplos na referência](../../../docs/referencia-sql.md#subqueries-e-exists)
+- **ROW_NUMBER, RANK e DENSE_RANK**: [exemplos na referência](../../../docs/referencia-sql.md#row_number-rank-e-dense_rank)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

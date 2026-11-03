@@ -17,3 +17,11 @@ fevereiro! Ordene por `dia`.
 **Tabelas:** `plays`
 
 **Dica:** `AVG(...) OVER (ORDER BY dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`. Se você filtrar março no mesmo `SELECT` da window, os dias de fevereiro somem antes do cálculo — calcule numa CTE e filtre depois.
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **Agregações com OVER**: [exemplos na referência](../../../docs/referencia-sql.md#agregações-com-over)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

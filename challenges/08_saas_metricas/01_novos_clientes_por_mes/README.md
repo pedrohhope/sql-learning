@@ -17,3 +17,11 @@ Mostre só meses com cadastro. Ordene por `mes`.
 **Tabelas:** `customers`
 
 **Dica:** `SUBSTR(signup_date, 1, 7)` dá o mês. O acumulado é `SUM(COUNT(*)) OVER (ORDER BY mes)`.
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Funções de texto**: [exemplos na referência](../../../docs/referencia-sql.md#texto-trim-lower-upper-e-substr)
+- **Agregações com OVER**: [exemplos na referência](../../../docs/referencia-sql.md#agregações-com-over)
+- **Métricas de produto**: [exemplos na referência](../../../docs/referencia-sql.md#métricas-de-produto)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

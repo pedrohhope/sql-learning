@@ -21,3 +21,13 @@ Ordene por `coorte`.
 **Tabelas:** `subscriptions`
 
 **Dica:** Trimestre: `(CAST(STRFTIME('%m', d) AS INTEGER) + 2) / 3`. Para cada cliente calcule (CTE) a primeira data; "ativo em X" vira um `EXISTS (SELECT 1 FROM subscriptions WHERE ... start_date <= X AND (end_date IS NULL OR end_date > X))`.
+
+## Para consultar
+
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **ROUND e divisão inteira**: [exemplos na referência](../../../docs/referencia-sql.md#round-e-divisão-inteira)
+- **Subqueries e EXISTS**: [exemplos na referência](../../../docs/referencia-sql.md#subqueries-e-exists)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **Métricas de produto**: [exemplos na referência](../../../docs/referencia-sql.md#métricas-de-produto)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

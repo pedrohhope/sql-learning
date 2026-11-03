@@ -13,3 +13,10 @@ tem Geografia): essas células devem ficar `NULL`. Ordene por `turma`.
 **Tabelas:** `classes` (turmas), `students` (alunos), `enrollments` (matrículas), `courses` (disciplinas), `teachers` (professores), `grades` (notas)
 
 **Dica:** Mesma ideia da matriz de boletim, mas usando `AVG(CASE WHEN co.name = '...' THEN g.score END)`.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

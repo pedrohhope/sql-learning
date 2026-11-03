@@ -19,3 +19,13 @@ Inclua toda categoria que aparece em pelo menos uma das visões. Ordene por `cat
 **Tabelas:** `fact_sales`, `dim_product`
 
 **Dica:** Calcule cada visão numa CTE. Para a atual: `fact → dim_product (versão da venda) → dim_product atual` via `product_id` + `is_current = 1`. Depois junte as duas por categoria (comece da lista de categorias das duas visões com `UNION`).
+
+## Para consultar
+
+- **LEFT JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#left-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **UNION ALL**: [exemplos na referência](../../../docs/referencia-sql.md#union-all)
+- **Esquema estrela e SCD tipo 2**: [exemplos na referência](../../../docs/referencia-sql.md#esquema-estrela-e-scd-tipo-2)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

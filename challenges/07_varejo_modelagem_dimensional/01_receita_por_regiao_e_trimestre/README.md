@@ -18,3 +18,10 @@ Ordene por `regiao` e `trimestre`.
 **Tabelas:** `fact_sales`, `dim_date`, `dim_store`
 
 **Dica:** Na fato só há chaves: `JOIN dim_date ON date_key` e `JOIN dim_store ON store_key`. Os atributos para agrupar ficam nas dimensões.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Esquema estrela e SCD tipo 2**: [exemplos na referência](../../../docs/referencia-sql.md#esquema-estrela-e-scd-tipo-2)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

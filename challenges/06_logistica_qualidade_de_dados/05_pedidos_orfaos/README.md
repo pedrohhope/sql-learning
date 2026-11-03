@@ -16,3 +16,10 @@ Ordene por `pedido_id`.
 **Tabelas:** `orders`, `customers`
 
 **Dica:** `LEFT JOIN customers` e filtre onde o lado de `customers` ficou `NULL` — um `INNER JOIN` esconderia justamente esses pedidos.
+
+## Para consultar
+
+- **LEFT JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#left-join)
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

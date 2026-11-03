@@ -17,3 +17,13 @@ Use os valores **sem arredondar** na conta da variação. Ordene por `plano` e `
 **Tabelas:** `plays`, `users`
 
 **Dica:** `LAG(minutos) OVER (PARTITION BY plano ORDER BY mes)` traz o valor da linha anterior do mesmo grupo. `STRFTIME('%Y-%m', played_at)` extrai o mês.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **ROUND e divisão inteira**: [exemplos na referência](../../../docs/referencia-sql.md#round-e-divisão-inteira)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **LAG e LEAD**: [exemplos na referência](../../../docs/referencia-sql.md#lag-e-lead)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

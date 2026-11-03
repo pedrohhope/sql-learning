@@ -19,3 +19,10 @@ Ordene por `usuario`.
 **Tabelas:** `users`, `plays`, `tracks`, `artists`
 
 **Dica:** `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` numera as linhas dentro de cada grupo. Calcule numa subquery/CTE e filtre `= 1` por fora — não dá para usar window function no `WHERE`.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **ROW_NUMBER, RANK e DENSE_RANK**: [exemplos na referência](../../../docs/referencia-sql.md#row_number-rank-e-dense_rank)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

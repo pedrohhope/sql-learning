@@ -20,3 +20,13 @@ Ordene por `quartil`.
 **Tabelas:** `payments`
 
 **Dica:** Três passos: receita por cliente → `NTILE(4) OVER (ORDER BY receita DESC, customer_id)` → agrupar por quartil. O `pct_da_receita` mostra a concentração (o famoso 80/20).
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **ROUND e divisão inteira**: [exemplos na referência](../../../docs/referencia-sql.md#round-e-divisão-inteira)
+- **Subqueries e EXISTS**: [exemplos na referência](../../../docs/referencia-sql.md#subqueries-e-exists)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **NTILE**: [exemplos na referência](../../../docs/referencia-sql.md#ntile)
+- **Métricas de produto**: [exemplos na referência](../../../docs/referencia-sql.md#métricas-de-produto)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

@@ -16,3 +16,10 @@ Ordene por `quartil` e depois `minutos_totais` (maior primeiro).
 **Tabelas:** `plays`, `users`
 
 **Dica:** `NTILE(4) OVER (ORDER BY ...)` reparte as linhas ordenadas em 4 baldes do mesmo tamanho.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **NTILE**: [exemplos na referência](../../../docs/referencia-sql.md#ntile)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

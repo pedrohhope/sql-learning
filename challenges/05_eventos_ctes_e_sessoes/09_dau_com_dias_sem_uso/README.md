@@ -15,3 +15,12 @@ São **21 linhas**. Ordene por `dia`.
 **Tabelas:** `events`
 
 **Dica:** Gere o calendário com uma **CTE recursiva**: `WITH RECURSIVE calendario(dia) AS (SELECT '2025-03-01' UNION ALL SELECT DATE(dia, '+1 day') FROM calendario WHERE dia < '2025-03-21')` e faça `LEFT JOIN`.
+
+## Para consultar
+
+- **LEFT JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#left-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **WITH RECURSIVE**: [exemplos na referência](../../../docs/referencia-sql.md#with-recursive)
+- **UNION ALL**: [exemplos na referência](../../../docs/referencia-sql.md#union-all)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

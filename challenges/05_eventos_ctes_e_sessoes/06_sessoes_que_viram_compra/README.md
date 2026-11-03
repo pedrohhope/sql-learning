@@ -17,3 +17,14 @@ Ordene por `plataforma`.
 **Tabelas:** `events`, `app_users`
 
 **Dica:** Reaproveite as CTEs de sessionização e, ao agrupar por usuário + sessão, calcule `MAX(CASE WHEN event_type = 'purchase' THEN 1 ELSE 0 END)` para saber se a sessão teve compra.
+
+## Para consultar
+
+- **CASE WHEN e matrizes**: [exemplos na referência](../../../docs/referencia-sql.md#case-when-e-matrizes)
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **LAG e LEAD**: [exemplos na referência](../../../docs/referencia-sql.md#lag-e-lead)
+- **Sessionização**: [exemplos na referência](../../../docs/referencia-sql.md#sessionização)
+
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

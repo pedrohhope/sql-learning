@@ -16,3 +16,10 @@ Ordene por `dia`.
 **Tabelas:** `plays`
 
 **Dica:** `DATE(played_at)` tira a hora. Total acumulado = `SUM(...) OVER (ORDER BY dia)`. Você pode usar uma agregação dentro da window: `SUM(COUNT(*)) OVER (...)`.
+
+## Para consultar
+
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **Datas**: [exemplos na referência](../../../docs/referencia-sql.md#datas-date-strftime-e-julianday)
+- **Agregações com OVER**: [exemplos na referência](../../../docs/referencia-sql.md#agregações-com-over)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

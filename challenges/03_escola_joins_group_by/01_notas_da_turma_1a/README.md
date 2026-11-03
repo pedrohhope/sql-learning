@@ -18,3 +18,8 @@ Ordene por `aluno` e depois por `disciplina`.
 **Tabelas:** `classes` (turmas), `students` (alunos), `enrollments` (matrículas), `courses` (disciplinas), `teachers` (professores), `grades` (notas)
 
 **Dica:** O caminho é turma → aluno → matrícula → disciplina → professor, e matrícula → nota. São 6 tabelas no mesmo `FROM`.
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

@@ -16,3 +16,11 @@ Compare com a média **sem arredondar**. Ordene por `qtd_eventos` (maior primeir
 **Tabelas:** `events`, `app_users`
 
 **Dica:** Duas CTEs encadeadas: a 1ª conta eventos por usuário; a 2ª tira a média dessa contagem. Depois junte as duas (`CROSS JOIN` com a CTE de 1 linha funciona).
+
+## Para consultar
+
+- **INNER JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#inner-join)
+- **CROSS JOIN**: [exemplos na referência](../../../docs/referencia-sql.md#cross-join)
+- **GROUP BY e agregações**: [exemplos na referência](../../../docs/referencia-sql.md#group-by-count-sum-e-avg)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)

@@ -2,6 +2,7 @@ import json
 import pathlib
 import shutil
 import threading
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 
@@ -136,3 +137,45 @@ def test_servidor_http_responde(copia):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_resposta_ja_salva_vai_direto_para_o_git(copia):
+    painel = Painel(copia)
+    assert "ja_salvo" not in painel.run(CHALLENGE, CERTA)          # ainda não salvou
+    painel.save(CHALLENGE, CERTA)
+    r = painel.run(CHALLENGE, "  " + CERTA + "  \n")                 # mesma query, espaços diferentes
+    assert r["status"] == "certo" and r["ja_salvo"] is True
+    assert r["arquivo"].endswith("10_contagem_simples/answer.sql") and r["git"][0] == "git checkout main"
+
+
+def test_ja_salvo_ignora_crlf_do_windows(copia):
+    arquivo = copia / "challenges" / CHALLENGE / "answer.sql"
+    arquivo.write_bytes(("SELECT COUNT(*) AS total_produtos\r\nFROM products\r\n").encode())
+    r = Painel(copia).run(CHALLENGE, "SELECT COUNT(*) AS total_produtos\nFROM products")
+    assert r.get("ja_salvo") is True
+
+
+def test_outra_query_certa_ainda_pode_ser_salva(copia):
+    painel = Painel(copia)
+    painel.save(CHALLENGE, CERTA)
+    r = painel.run(CHALLENGE, "SELECT COUNT(id) AS total_produtos FROM products")
+    assert r["status"] == "certo" and "ja_salvo" not in r
+
+
+def test_biblioteca_do_tour_e_servida_localmente(copia):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(Painel(copia)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        with urllib.request.urlopen(base + "/vendor/driver.js.iife.js") as r:
+            assert "javascript" in r.headers["Content-Type"] and b"driver" in r.read()
+        with urllib.request.urlopen(base + "/vendor/driver.css") as r:
+            assert "text/css" in r.headers["Content-Type"]
+        for ruim in ("/vendor/../painel.py", "/vendor/outro.js", "/vendor/sub/driver.css"):
+            with pytest.raises(urllib.error.HTTPError) as e:
+                urllib.request.urlopen(base + ruim)
+            assert e.value.code == 404
+        html = urllib.request.urlopen(base + "/").read().decode()
+        assert 'src="/vendor/driver.js.iife.js"' in html and 'href="/vendor/driver.css"' in html
+    finally:
+        server.shutdown(); server.server_close()

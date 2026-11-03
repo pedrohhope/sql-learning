@@ -18,3 +18,13 @@ Ordene por `id`.
 **Tabelas:** `customers`
 
 **Dica:** `ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY created_at, id)` e fique com `= 1`. É o padrão de deduplicação mais usado em pipelines.
+
+## Para consultar
+
+- **NULL, COALESCE e NULLIF**: [exemplos na referência](../../../docs/referencia-sql.md#null-coalesce-e-nullif)
+- **Funções de texto**: [exemplos na referência](../../../docs/referencia-sql.md#texto-trim-lower-upper-e-substr)
+- **WITH (CTE)**: [exemplos na referência](../../../docs/referencia-sql.md#with-cte)
+- **ROW_NUMBER, RANK e DENSE_RANK**: [exemplos na referência](../../../docs/referencia-sql.md#row_number-rank-e-dense_rank)
+- **Deduplicação**: [exemplos na referência](../../../docs/referencia-sql.md#deduplicação)
+
+Índice completo de exemplos: [docs/referencia-sql.md](../../../docs/referencia-sql.md)
