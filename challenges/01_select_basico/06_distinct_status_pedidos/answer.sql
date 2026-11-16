@@ -1,3 +1,1 @@
-select distinct
-status
-from orders;
+-- escreva sua query aqui
