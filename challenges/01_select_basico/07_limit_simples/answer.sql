@@ -1,3 +1,1 @@
-select *
-from products
-where products.id < 6;
+-- escreva sua query aqui

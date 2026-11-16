@@ -1,3 +1,1 @@
-select distinct
-city
-from customers;
+-- escreva sua query aqui
